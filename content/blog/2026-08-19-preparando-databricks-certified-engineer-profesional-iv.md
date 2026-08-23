@@ -1,6 +1,6 @@
 +++
 Description = "Preparando databricks certified engineer professional (IV)"
-date = "2026-08-18T15:13:00Z"
+date = "2026-08-21T15:13:00Z"
 title = "Preparando databricks certified engineer professional (IV)"
 tags = ["data engineering", "databricks"]
 +++

@@ -1,7 +1,7 @@
 +++
-Description = "Preparando databricks certified engineer professional (IV)"
-date = "2026-08-18T15:13:00Z"
-title = "Preparando databricks certified engineer professional (IV)"
+Description = "Preparando databricks certified engineer professional (V)"
+date = "2026-08-22T15:13:00Z"
+title = "Preparando databricks certified engineer professional (V)"
 tags = ["data engineering", "databricks"]
 +++
 
