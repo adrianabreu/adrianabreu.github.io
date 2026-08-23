@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
-<title>Preparando databricks certified engineer professional (IV) | Adrián Abreu</title>
+<title>Preparando databricks certified engineer professional (V) | Adrián Abreu</title>
 
-<meta property='og:title' content='Preparando databricks certified engineer professional (IV) - Adrián Abreu'>
-<meta property='og:description' content='Preparando databricks certified engineer professional (IV)'>
+<meta property='og:title' content='Preparando databricks certified engineer professional (V) - Adrián Abreu'>
+<meta property='og:description' content='Preparando databricks certified engineer professional (V)'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2026-08-19-preparando-databricks-certified-engineer-profesional-iv/'>
 <meta property='og:site_name' content='Adrián Abreu'>
-<meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='data engineering'><meta property='article:tag' content='databricks'><meta property='article:published_time' content='2026-08-21T15:13:00Z'/><meta property='article:modified_time' content='2026-08-21T15:13:00Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
+<meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='data engineering'><meta property='article:tag' content='databricks'><meta property='article:published_time' content='2026-08-22T15:13:00Z'/><meta property='article:modified_time' content='2026-08-22T15:13:00Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
 <link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -104,75 +104,122 @@
 
       
     </div>
-    <h2 class="subtitle is-6">August 21, 2026</h2>
-    <h1 class="title">Preparando databricks certified engineer professional (IV)</h1>
+    <h2 class="subtitle is-6">August 22, 2026</h2>
+    <h1 class="title">Preparando databricks certified engineer professional (V)</h1>
     
     <div class="content">
-      <p>Esto es una pequeña maratón, cada día, un tema :)</p>
-<p>Hoy hablaré de dos cosas interesantes, de data modeling y cost &amp; optimization. Cambio un poco el formato porque esto más bien, será un pequeño dump de mis memorias.</p>
-<h2 id="section-6-cost--performance-optimization">Section 6: Cost &amp; Performance Optimization</h2>
-<h3 id="understand-delta-optimization-techniques-such-as-deletion-vectors-and-liquid-clustering">Understand delta optimization techniques, such as deletion vectors and liquid clustering.</h3>
-<p>Delta fue una gran ventaja sobre parquet, antes eliminar datos de una tabla, había que o reescribir la tabla entera, o al menos la partición de esta. Cuando llegó delta, esto se hacía automáticamente, muchísimo más cómodo, ¿pero te imaginas reescribir un fichero de mil millones de filas solo porque quieres eliminar 4 datos? Pues esto pasaba, al menos hasta que llegaron los <a href="https://docs.delta.io/delta-deletion-vectors/">deletion vectors</a></p>
-<p>Otro problema que había también era que había que reescribir la tabla frecuentemente para compactar los datos existentes, esto también se pudo solventar primero con el comando <code>OPTIMIZE</code> que permitía reescribir tablas y/o particiones para conseguir ficheros de 1GB.</p>
-<p>Y más tarde con <code>AUTO OPTIMIZE</code>, una feature basada en otras dos Auto Compaction y Optimized writes. Con la primera se intentan combinar los datos ya existentes cuando se pasa por la tabla aprovechando esa operación de escritura para reescribir algunos ficheros. Con optimized writes se intenta hacer una especie de autorepartition para minimizar los ficheros que salen. De hecho en la propia doc lo indican:
-<code>If you use optimized writes, Databricks recommends that you don't run coalesce(n) or repartition(n) just before a write to control the number of files written.</code></p>
-<p>Esto hace que estemos añadiendo de forma constante ficheros a la tabla, teniendo copias y copias de los datos. Estos datos se pueden limpiar usando <code>vacuum</code>. Vacuum elimina los ficheros de datos (excepto si el directorio empieza por _) cuando se pasa el periodo de <code>delta.deletedFileRetentionDuration</code>. Que por defecto es 7 días. Obviamente solo se elimina si el fichero no está en la versión actual de una tabla. Por hacer vacuum de una tabla que se creó hace un mes, no te quedas sin datos.</p>
-<p>Una mejora muy común es permitir el paralelo: <code>&quot;spark.databricks.delta.vacuum.parallelDelete.enabled&quot; to &quot;true&quot;.</code></p>
-<p>En features más avanzadas, tenemos el liquid clustering. Normalmente una tabla se balancea en tres aspectos: el particionado (cómo distribuimos los datos para que sean consistentes a medida que crezcan), la colocation (cómo usamos el zorder para redistribuir los datos dentro de los ficheros). Estas técnicas no son triviales, una tabla sobre particionada puede generar miles de ficheros pequeños y una tabla mal particionada puede causar particiones muy grandes y otras muy pequeñas.</p>
-<p>El caso de <a href="https://docs.databricks.com/aws/en/tables/data-skipping#delta-zorder">zorder</a> es aún más complejo, el zorder es una función que reescribe los datos para co-ubicarlos. Es una operación que intenta dejar ficheros balanceados en base a las columns que ponemos. Normalmente se utiliza una partición en combinación con ella:</p>
-<pre tabindex="0"><code>OPTIMIZE events
-WHERE date &gt;= current_timestamp() - INTERVAL 1 day
-ZORDER BY (eventType)
-</code></pre><p>Y una mejora sobre esto, es confiar en quien tiene más información, que es el motor. En este caso NO podemos usar ni particiones ni zorder. Lo que se busca es flexibilidad, se recomienda para tablas que tienen skew, tablas que se filtran por varios tipos de columnas y es liquid clustering. El liquid clustering usa Hilbert space-filling curves que son mejores para hacer skipping de muchas columnas, además al ejecutar el optimize es incremental, los ficheros que ya estén ordenados no tienen que volver a escribirse.</p>
-<h3 id="understand-how--why-using-unity-catalog-managed-tables-reduces-operations-overhead-and-maintenance-burden">Understand how / why using Unity Catalog managed tables reduces operations overhead and maintenance burden.</h3>
-<p>La sutil diferencia entre una tabla managed y no se basa en especificar la cláusula <code>location</code> cuando creamos una tabla. Al hacerlo, le decimos a Unity Catalog que nosotros somos responsables de esa tabla. El ejemplo más típico es que decidimos que una tabla ya no es útil y hacemos <code>DROP TABLE my_catalog.gold.a</code> ¿qué pasa con esto? Pues que solamente estamos borrando la definición de la tabla en Unity Catalog, no los datos en sí de las tablas. Estos viven en la localización que hemos definido y tenemos que gestionarlos a mano. <a href="https://docs.databricks.com/aws/en/tables/managed#drop-a-managed-table">En una tabla managed, esto no pasa, se borra todo</a>.</p>
-<p>Pero es que además tenemos cosas muy buenas como <code>Predictive Optimization</code> donde en background se ejecutará automáticamente el analyze, el vacuum y el optimize. E incluso podremos tener un <code>auto liquid clustering</code> (cluster by auto) donde la clave de clustering irá cambiando automáticamente en base a los patrones de accesos.</p>
-<h3 id="understand-the-optimization-techniques-used-by-databricks-to-ensure-the-performance-of-queries-on-large-datasets-data-skipping-file-pruning-etc">Understand the optimization techniques used by Databricks to ensure the performance of queries on large datasets (data skipping, file pruning, etc.).</h3>
-<p>Aquí una lista de mejoras:</p>
-<p>Disk Cache: En databricks si tienes que ir al storage a buscar un fichero parquet, ya que estás te quedas una copia. Lo más probable es que tengas que volver a leerlo, así que las siguientes lecturas serán más rápidas. En SQL Warehouses hay un algoritmo de caché. Se activa con <code>spark.conf.get(&quot;spark.databricks.io.cache.enabled&quot;)</code>. Para usarlo lo mejor es buscar un worker con SSD, y la mitad de ese tamaño es el que se podrá destinar a caché.</p>
-<p>Data Skipping: Al escribir en delta lake en la entrada se incluyen estadísticas sobre las columnas que contien el fichero (máximos, mínimos, nulls y totales para intentar evitar ficheros irrelevantes.
-Si tenemos una tabla externa solo cogeremos las primeras 32 columnas (incluidos campos enlazados!)</p>
-<p>Estos campos se pueden modificar usando cualquiera de estas dos propiedades:
-<code>ALTER TABLE table_name SET TBLPROPERTIES('delta.dataSkippingStatsColumns' = 'col1, col2, col3') y dataSkippingStatsColumns</code></p>
-<p>Pero al hacerlo hay que reprocesar los ficheros ya escritos, para eso podemos ejecutar:
-<code>ANALYZE TABLE table_name COMPUTE DELTA STATISTICS</code></p>
-<p>Por cierto si tenemos un campo de texto, sacar estadísticas de este es muy difícil, se recomienda excluirlo.</p>
-<p>DFP: Al margen del data skipping de antes, la idea del dynamic file pruning es extraer más datos del plan para poder filtrar dinámicamente. Un ejemplo es este, mandar un set a dos sitios para crear un filtro y no descartar los datos en el join.
-<img src="https://www.databricks.com/wp-content/uploads/2020/04/blog-dynamic-file-pruning-4.png" alt=""></p>
-<p>AQE: Esta la crem de la crem, es básicamente rehacer el plan buscando optimizaciones a medida que tenemos más información. Cuando trabajamos con spark generamos un plan lógico que genera diversos modelos de coste que dan lugar al mejor plan físico (o el que se piensa que es mejor). ¿Pero y si a medida que avanzamos en el plan físico vemos problemas? AQE permite hacer mejoras automáticas como encontrar skew data, cambiar joins a broadcast joins, combinar partitions en tareas de un tamaño más razonable. <a href="https://docs.databricks.com/aws/en/optimizations/aqe">A leer</a></p>
-<h3 id="apply-change-data-feed-cdf-to-address-specific-limitations-of-streaming-tables-and-enhance-latency">Apply Change Data Feed (CDF) to address specific limitations of streaming tables and enhance latency.</h3>
-<p>Bueno, el CDF es un pasote, de lo mejorcito que he tocado nunca. ¿Qué te da el cdf? Un histórico de cambios sobre delta. Se activa con <code>ALTER TABLE table_name SET TBLPROPERTIES (delta.enableChangeDataFeed = true)</code> y básicamente te da unas columnas de cdc: <code>_change_type</code> <code>_commit_version</code> y <code>_commit_timestamp</code>. Pongamos que lees una tabla delta en streaming y actualizas 6 filas con un merge y metes 10 nuevas. Para el read stream del consumidor, lo que ve son ficheros nuevos, no cambios. Esto hace que tengas que reprocesar muchos datos que ya tenías antes. Con esto, a cambio de espacio, eres mucho más eficiente. Al activarlo cuando escribes se crea un directorio _change_data (el vacuum sí que lo toca que está puesto en el código!) que tiene deltas, si solo haces insert no hay deltas porque ya te vale el parquet.</p>
-<h3 id="use-the-query-profile-to-analyze-the-query-and-identify-bottlenecks-such-as-bad-data-skipping-inefficient-types-of-joins-and-data-shuffling">Use the query profile to analyze the query and identify bottlenecks, such as bad data skipping, inefficient types of joins, and data shuffling.</h3>
-<p>Aquí no me pienso meter en detalle, esto ya hace unos años bajó dios y escribió <a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/">esto</a>. Os lo leéis, punto.</p>
-<h3 id="section-10-data-modeling">Section 10: Data Modeling</h3>
+      <p>Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo más motivación.</p>
+<h2 id="section-3-data-transformation-cleansing-and-quality">Section 3: Data Transformation, Cleansing, and Quality</h2>
+<h1 id="write-efficient-spark-sql-and-pyspark-code-to-apply-advanced-data-transformations-including-window-functions-joins-and-aggregations-to-manipulate-and-analyze-large-datasets">Write efficient Spark SQL and PySpark code to apply advanced data transformations, including window functions, joins, and aggregations, to manipulate and analyze large Datasets.</h1>
+<p>Aquí voy a hablar de las reglas de oro:</p>
+<p>a) Lee lo mínimo indispensable. Si hay particiones, úsalas, si no necesitas una columna, no la leas.
+b) Rompe el plan una vez. Hubo un tiempo que vi abusacar del <code>.cache()</code>. La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché.
+c) Esto es programación funcional, componer es ganar.
+d) Ordena solo si lo necesitas, que no es gratis, leñe, que tiras un shuffle.</p>
+<p>Aprovecho para hablar de un código manual algo curioso que es cuando tenemos que unir unos datos que están muy desbalanceados (skewed). Hay una técnica llamada salting que lo que hace es &ldquo;encajar&rdquo; en n buckets conocidos los datos para que esten  uniformemente distribuidos.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>events <span style="color:#f92672">=</span> spark<span style="color:#f92672">.</span>createDataFrame([
+</span></span><span style="display:flex;"><span>    (<span style="color:#ae81ff">1</span>, <span style="color:#e6db74">&#34;bot_user_123&#34;</span>, <span style="color:#e6db74">&#34;click&#34;</span>, <span style="color:#e6db74">&#34;2024-01-01&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#ae81ff">1000001</span>, <span style="color:#e6db74">&#34;regular_user_2&#34;</span>, <span style="color:#e6db74">&#34;view&#34;</span>, <span style="color:#e6db74">&#34;2024-01-01&#34;</span>),
+</span></span><span style="display:flex;"><span>], [<span style="color:#e6db74">&#34;event_id&#34;</span>, <span style="color:#e6db74">&#34;user_id&#34;</span>, <span style="color:#e6db74">&#34;event_type&#34;</span>, <span style="color:#e6db74">&#34;event_date&#34;</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>users <span style="color:#f92672">=</span> spark<span style="color:#f92672">.</span>createDataFrame([
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;bot_user_123&#34;</span>, <span style="color:#e6db74">&#34;Bot Account&#34;</span>, <span style="color:#e6db74">&#34;bot@example.com&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;regular_user_1&#34;</span>, <span style="color:#e6db74">&#34;Alice&#34;</span>, <span style="color:#e6db74">&#34;alice@example.com&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;regular_user_2&#34;</span>, <span style="color:#e6db74">&#34;Bob&#34;</span>, <span style="color:#e6db74">&#34;bob@example.com&#34;</span>),
+</span></span><span style="display:flex;"><span>], [<span style="color:#e6db74">&#34;user_id&#34;</span>, <span style="color:#e6db74">&#34;user_name&#34;</span>, <span style="color:#e6db74">&#34;email&#34;</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SALT_RANGE <span style="color:#f92672">=</span> <span style="color:#ae81ff">10</span> 
+</span></span><span style="display:flex;"><span>events_salted <span style="color:#f92672">=</span> events<span style="color:#f92672">.</span>withColumn(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;salt&#34;</span>,
+</span></span><span style="display:flex;"><span>    floor(rand() <span style="color:#f92672">*</span> SALT_RANGE)<span style="color:#f92672">.</span>cast(<span style="color:#e6db74">&#34;int&#34;</span>)
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>salt_values <span style="color:#f92672">=</span> array([lit(i) <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(SALT_RANGE)])
+</span></span><span style="display:flex;"><span>users_exploded <span style="color:#f92672">=</span> users<span style="color:#f92672">.</span>withColumn(<span style="color:#e6db74">&#34;salt&#34;</span>, explode(salt_values))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>result <span style="color:#f92672">=</span> events_salted<span style="color:#f92672">.</span>join(
+</span></span><span style="display:flex;"><span>    users_exploded,
+</span></span><span style="display:flex;"><span>    on<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;user_id&#34;</span>, <span style="color:#e6db74">&#34;salt&#34;</span>],  
+</span></span><span style="display:flex;"><span>    how<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;inner&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>Con esto nos aseguramos que los datos se distribuyen uniformemente.</p>
+<p>Otra cosa a nombrar aquí son los <code>HINTS</code> son indicaciones que podemos darle al planificador para mejorar el rendimiento de algunas operaciones. Algunos pernmiten controlar el output de particiones como:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#75715e">/*+ COALESCE(3) */</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> t;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#75715e">/*+ REPARTITION(3) */</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> t;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#75715e">/*+ REPARTITION_BY_RANGE(c) */</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> t;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#75715e">/*+ REBALANCE */</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> t;
+</span></span></code></pre></div><p>Otros son estan destinados al os join, como es el caso de &ldquo;broadcast&rdquo; que nos permite distribuir un dataset peqeuño entre todos los ejecutores para que no haya que mover los datos del grande:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#75715e">/*+ BROADCAST(t1) */</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> t1 <span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> t2 <span style="color:#66d9ef">ON</span> t1.<span style="color:#66d9ef">key</span> <span style="color:#f92672">=</span> t2.<span style="color:#66d9ef">key</span>;
+</span></span></code></pre></div><p>Podemos indicarle también que use otros tipos de join como <code>SHUFFLE_REPLICATE_NL</code>, <code>MERGE</code> and <code>SHUFFLE_HASH</code>.</p>
+<p>Pero estos join solo aplican en el caso de join directo, no join que tienen condiciones como <code>customer_date between promotion_start and promotion_end</code> (point in interval) , p1.promotion_start &lt; p2.promotion_end and p2.promotion_start &lt; p1.promotion_end.</p>
+<p>Existeu una optimizacion para cuando los join tienen valores numericos, de fecha o timestamp (y si son del mismo tipo), que lo que hace es distribuir los rangos en cubo para hacer una especie de salt. Esto se hace con el parametro: <code>SET spark.databricks.optimizer.autoRangeJoin.enabled = true;</code></p>
+<p>Pero tambien se puede hacer con una query hint:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#75715e">/*+ RANGE_JOIN(points, 10) */</span> <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> points <span style="color:#66d9ef">JOIN</span> ranges <span style="color:#66d9ef">ON</span> points.p <span style="color:#f92672">&gt;=</span> ranges.<span style="color:#66d9ef">start</span> <span style="color:#66d9ef">AND</span> points.p <span style="color:#f92672">&lt;</span> ranges.<span style="color:#66d9ef">end</span>;
+</span></span></code></pre></div><h1 id="develop-a-quarantining-process-for-bad-data-with-lakeflow-spark-declarative-pipelines-or-autoloader-in-classic-jobs">Develop a quarantining process for bad data with Lakeflow Spark Declarative Pipelines, or autoloader in classic jobs.</h1>
+<p>Esto ya databricks da todo el material, somos meros hijos de tu trabajo. Aunque yo lo hacía mano con tablas <code>_failed</code>.</p>
+<p><img src="https://docs.databricks.com/aws/en/assets/images/quarantine-flow-graph-76ab9bb57b6c26c3c5334b4193051d0f.png" alt=""></p>
+<p>Me he copiado el ejemplo, es chulísimo.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark <span style="color:#f92672">import</span> pipelines <span style="color:#66d9ef">as</span> dp
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.functions <span style="color:#f92672">import</span> expr
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>rules <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;valid_pickup_zip&#34;</span>: <span style="color:#e6db74">&#34;(pickup_zip IS NOT NULL)&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;valid_dropoff_zip&#34;</span>: <span style="color:#e6db74">&#34;(dropoff_zip IS NOT NULL)&#34;</span>,
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>quarantine_rules <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;NOT(</span><span style="color:#e6db74">{0}</span><span style="color:#e6db74">)&#34;</span><span style="color:#f92672">.</span>format(<span style="color:#e6db74">&#34; AND &#34;</span><span style="color:#f92672">.</span>join(rules<span style="color:#f92672">.</span>values()))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.view</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">raw_trips_data</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> spark<span style="color:#f92672">.</span>readStream<span style="color:#f92672">.</span>table(<span style="color:#e6db74">&#34;samples.nyctaxi.trips&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.table</span>(
+</span></span><span style="display:flex;"><span>  temporary<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>,
+</span></span><span style="display:flex;"><span>  partition_cols<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;is_quarantined&#34;</span>],
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.expect_all</span>(rules)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">trips_data_quarantine</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> (
+</span></span><span style="display:flex;"><span>    spark<span style="color:#f92672">.</span>readStream<span style="color:#f92672">.</span>table(<span style="color:#e6db74">&#34;raw_trips_data&#34;</span>)<span style="color:#f92672">.</span>withColumn(<span style="color:#e6db74">&#34;is_quarantined&#34;</span>, expr(quarantine_rules))
+</span></span><span style="display:flex;"><span>  )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.view</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">valid_trips_data</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> spark<span style="color:#f92672">.</span>read<span style="color:#f92672">.</span>table(<span style="color:#e6db74">&#34;trips_data_quarantine&#34;</span>)<span style="color:#f92672">.</span>filter(<span style="color:#e6db74">&#34;is_quarantined=false&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.view</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">invalid_trips_data</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> spark<span style="color:#f92672">.</span>read<span style="color:#f92672">.</span>table(<span style="color:#e6db74">&#34;trips_data_quarantine&#34;</span>)<span style="color:#f92672">.</span>filter(<span style="color:#e6db74">&#34;is_quarantined=true&#34;</span>)
+</span></span></code></pre></div><p>Aquí vemos que hay unas &ldquo;expectations&rdquo; que son reglas de calidad que se validan sobre los datos.</p>
+<p><img src="https://docs.databricks.com/aws/en/assets/images/expectations-flow-graph-02ab5dd2011b18ad791c67c0e8449af6.png" alt=""></p>
+<p>A cada expectation le tenemos que dar un nombre y tiene que ser un codigo sql</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">OR</span> REFRESH STREAMING <span style="color:#66d9ef">TABLE</span> customers(
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">CONSTRAINT</span> valid_customer_age EXPECT (age <span style="color:#66d9ef">BETWEEN</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">AND</span> <span style="color:#ae81ff">120</span>)
+</span></span><span style="display:flex;"><span>) <span style="color:#66d9ef">AS</span> <span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> STREAM(datasets.samples.raw_customers);
+</span></span></code></pre></div><p>Sobre un registor que no satisfaga la condición podemos hacer varias cosas dependiendo del método que elijamos:</p>
 <ul>
-<li>Design and implement scalable data models using Delta Lake to manage large datasets.</li>
-<li>Simplify data layout decisions and optimize query performance using Liquid Clustering.</li>
-<li>Identify the benefits of using liquid Clustering over Partitioning and ZOrder.</li>
-<li>Design Dimensional Models for analytical workloads, ensuring efficient querying and
-aggregation.</li>
+<li>warn (expect): se escribe en el target y se avisa en métrica.</li>
+<li>drop (expect_or_drop): no se escribe el registro pero se cuenta cuantos registros se dropean.</li>
+<li>fail (expect_or_fail): falla el pipeline.</li>
 </ul>
-<p>De los puntos dos y tres no hay mucho que hablar, ya están comentados arriba.
-Del primero, no sé qué decir</p>
-<p>Del cuarto, modelo en estrella :) Hechos por un lado, distribuidos a lo largo del tiempo y clusterizados.</p>
-<p>Para los modelos dimensionales, scd tipo 1 si solo queremos la actual, tipo 0 si es una referencia y tipo 2 si es necesario saber histórico. Estas además, se pueden hacer muy fácilmente con Spark Declarative Pipelines:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>APPLY CHANGES <span style="color:#66d9ef">INTO</span> silver.customers_scd1
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> STREAM(live.customers_cdc_clean)
-</span></span><span style="display:flex;"><span>KEYS (customer_id)
-</span></span><span style="display:flex;"><span>SEQUENCE <span style="color:#66d9ef">BY</span> update_timestamp
-</span></span><span style="display:flex;"><span>APPLY <span style="color:#66d9ef">AS</span> <span style="color:#66d9ef">DELETE</span> <span style="color:#66d9ef">WHEN</span> _change_type <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;delete&#39;</span>
-</span></span><span style="display:flex;"><span>STORED <span style="color:#66d9ef">AS</span> SCD <span style="color:#66d9ef">TYPE</span> <span style="color:#ae81ff">1</span>;
-</span></span></code></pre></div><p>Si lo ponemos tipo dos, se añade __start_at y __end_at.</p>
-<p>Se puede determinar cuando se quieren filas nuevas en tipo dos:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>APPLY CHANGES <span style="color:#66d9ef">INTO</span> silver.customers_scd2
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> STREAM(live.customers_cdc_clean)
-</span></span><span style="display:flex;"><span>KEYS (customer_id)
-</span></span><span style="display:flex;"><span>SEQUENCE <span style="color:#66d9ef">BY</span> update_timestamp
-</span></span><span style="display:flex;"><span>STORED <span style="color:#66d9ef">AS</span> SCD <span style="color:#66d9ef">TYPE</span> <span style="color:#ae81ff">2</span>
-</span></span><span style="display:flex;"><span>COLUMNS <span style="color:#f92672">*</span> <span style="color:#66d9ef">EXCEPT</span> (last_login) <span style="color:#75715e">-- Ignora cambios en esta columna para el versionado histórico
-</span></span></span><span style="display:flex;"><span>TRACK HISTORY <span style="color:#66d9ef">ON</span> (address, status, membership_tier); <span style="color:#75715e">-- Solo genera nueva fila si estas cambian
-</span></span></span></code></pre></div><p>Del punto uno, ya lo veremos, por lo pronto hemos comentado muchas técnicas que usamos para gestionar grandes volúmenes de datos.</p>
-
+<p>Los registros dropeados o con warning se pueden ver a través de la event_log table function, pero hablaremos de eso en el siguiente post. Los objetos a revisar son: <code>details:flow_progress.data_quality.expectations</code> y <code>details:flow_progress.data_quality</code>.</p>
+<p>Se pueden agrupar varias reglas en python con las funciones <code>expect_all, expect_all_or_drop, and expect_all_or_fail</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>valid_pages <span style="color:#f92672">=</span> {<span style="color:#e6db74">&#34;valid_count&#34;</span>: <span style="color:#e6db74">&#34;count &gt; 0&#34;</span>, <span style="color:#e6db74">&#34;valid_current_page&#34;</span>: <span style="color:#e6db74">&#34;current_page_id IS NOT NULL AND current_page_title IS NOT NULL&#34;</span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.table</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.expect_all</span>(valid_pages)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">raw_data</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Create a raw dataset</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.table</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.expect_all_or_drop</span>(valid_pages)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">prepared_data</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Create a cleaned and prepared dataset</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.table</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dp.expect_all_or_fail</span>(valid_pages)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">customer_facing_data</span>():
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Create cleaned and prepared to share the dataset</span>
+</span></span></code></pre></div>
       
     </div>
     
