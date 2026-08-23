@@ -11,7 +11,7 @@
 <meta property='og:description' content=''>
 <meta property='og:url' content='https://adrianabreu.com/'>
 <meta property='og:site_name' content='Adrián Abreu'>
-<meta property='og:type' content='website'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content=''><meta property='og:updated_time' content='2026-08-18T15:13:00Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
+<meta property='og:type' content='website'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content=''><meta property='og:updated_time' content='2026-08-22T15:13:00Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
 <link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -107,15 +107,14 @@
 
         
       </div>
-      <h2 class="subtitle is-6 date">August 18, 2026</h2>
-      <h1 class="title"><a href="https://adrianabreu.com/blog/2026-08-18-preparando-databricks-certified-engineer-profesional-iii/">Preparando databricks certified engineer professional (III)</a></h1>
+      <h2 class="subtitle is-6 date">August 22, 2026</h2>
+      <h1 class="title"><a href="https://adrianabreu.com/blog/2026-08-19-preparando-databricks-certified-engineer-profesional-v/">Preparando databricks certified engineer professional (V)</a></h1>
       <div class="content">
-        Esto es una pequeña maratón, cada día, un tema :)
-Hoy hablaré de dos cosas interesantes, de data modeling y cost &amp; optimization. Cambio un poco el formato porque esto más bien, será un pequeño dump de mis memorias.
-Section 6: Cost &amp; Performance Optimization Understand delta optimization techniques, such as deletion vectors and liquid clustering. Delta fue una gran ventaja sobre parquet, antes eliminar datos de una tabla, había que o reescribir la tabla entera, o al menos la partición de esta. Cuando llegó delta, esto se hacía automáticamente, muchísimo más cómodo, ¿pero te imaginas reescribir un fichero de mil millones de filas solo porque quieres eliminar 4 datos? Pues esto pasaba, al menos hasta que llegaron los deletion vectors
+        Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo más motivación.
+Section 3: Data Transformation, Cleansing, and Quality Write efficient Spark SQL and PySpark code to apply advanced data transformations, including window functions, joins, and aggregations, to manipulate and analyze large Datasets. Aquí voy a hablar de las reglas de oro: a) Lee lo mínimo indispensable. Si hay particiones, úsalas, si no necesitas una columna, no la leas. b) Rompe el plan una vez. Hubo un tiempo que vi abusacar del .cache(). La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché. c) Esto es programación funcional, componer es ganar. d) Ordena solo si lo necesitas, que no es gratis, leñe, que tiras un shuffle.
 
         
-        <a class="button is-link" href="https://adrianabreu.com/blog/2026-08-18-preparando-databricks-certified-engineer-profesional-iii/" style="height:28px">
+        <a class="button is-link" href="https://adrianabreu.com/blog/2026-08-19-preparando-databricks-certified-engineer-profesional-v/" style="height:28px">
           Read more
         </a>
         
@@ -137,7 +136,7 @@ Section 6: Cost &amp; Performance Optimization Understand delta optimization tec
 
         
       </div>
-      <h2 class="subtitle is-6 date">August 18, 2026</h2>
+      <h2 class="subtitle is-6 date">August 21, 2026</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2026-08-19-preparando-databricks-certified-engineer-profesional-iv/">Preparando databricks certified engineer professional (IV)</a></h1>
       <div class="content">
         Esto es una pequeña maratón, cada día, un tema :)
@@ -168,13 +167,14 @@ Section 6: Cost &amp; Performance Optimization Understand delta optimization tec
         
       </div>
       <h2 class="subtitle is-6 date">August 18, 2026</h2>
-      <h1 class="title"><a href="https://adrianabreu.com/blog/2026-08-19-preparando-databricks-certified-engineer-profesional-v/">Preparando databricks certified engineer professional (IV)</a></h1>
+      <h1 class="title"><a href="https://adrianabreu.com/blog/2026-08-18-preparando-databricks-certified-engineer-profesional-iii/">Preparando databricks certified engineer professional (III)</a></h1>
       <div class="content">
-        Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo más motivación.
-Section 3: Data Transformation, Cleansing, and Quality Write efficient Spark SQL and PySpark code to apply advanced data transformations, including window functions, joins, and aggregations, to manipulate and analyze large Datasets. Aquí voy a hablar de las reglas de oro: a) Lee lo mínimo indispensable. Si hay particiones, úsalas, si no necesitas una columna, no la leas. b) Rompe el plan una vez. Hubo un tiempo que vi abusacar del .cache(). La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché. c) Esto es programación funcional, componer es ganar. d) Ordena solo si lo necesitas, que no es gratis, leñe, que tiras un shuffle.
+        Esto es una pequeña maratón, cada día, un tema :)
+Hoy hablaré de dos cosas interesantes, de data modeling y cost &amp; optimization. Cambio un poco el formato porque esto más bien, será un pequeño dump de mis memorias.
+Section 6: Cost &amp; Performance Optimization Understand delta optimization techniques, such as deletion vectors and liquid clustering. Delta fue una gran ventaja sobre parquet, antes eliminar datos de una tabla, había que o reescribir la tabla entera, o al menos la partición de esta. Cuando llegó delta, esto se hacía automáticamente, muchísimo más cómodo, ¿pero te imaginas reescribir un fichero de mil millones de filas solo porque quieres eliminar 4 datos? Pues esto pasaba, al menos hasta que llegaron los deletion vectors
 
         
-        <a class="button is-link" href="https://adrianabreu.com/blog/2026-08-19-preparando-databricks-certified-engineer-profesional-v/" style="height:28px">
+        <a class="button is-link" href="https://adrianabreu.com/blog/2026-08-18-preparando-databricks-certified-engineer-profesional-iii/" style="height:28px">
           Read more
         </a>
         
