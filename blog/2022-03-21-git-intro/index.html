@@ -18,13 +18,7 @@ My laptop is broke! I need the data there is a whole month of work there!'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Git'><meta property='article:published_time' content='2022-03-21T22:28:32Z'/><meta property='article:modified_time' content='2022-03-21T22:28:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2022-03-21-git-intro/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2022-03-21-git-intro/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -160,7 +154,7 @@ But this will be really slow to regenerate the state at some point since all ope
 <p>Just install it following the official docs and also do the intiial config <a href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">https://git-scm.com/book/en/v2/Getting-Started-Installing-Git</a></p>
 <p>From the second link we just need to set our name and email:
 <a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup</a></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>$ git config --global user.name <span style="color:#e6db74">&#34;John Doe&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>$ git config --global user.name <span style="color:#e6db74">&#34;John Doe&#34;</span>
 </span></span><span style="display:flex;"><span>$ git config --global user.email johndoe@example.com
 </span></span></code></pre></div><h3 id="first-how-we-do-create-a-git-repository">First, how we do create a git repository?</h3>
 <p>Just get into a folder (that may already contain some files) and type in the console &ldquo;git init&rdquo;. That will create the magic &ldquo;.git&rdquo; directory (the point before git indicates that it is a hidden directory).</p>
@@ -179,22 +173,22 @@ But this will be really slow to regenerate the state at some point since all ope
 </ul>
 <p>Lets summarize the areas:</p>
 <table>
-	<thead>
-			<tr>
-					<th>working area</th>
-					<th> staging area</th>
-					<th>commit area</th>
-					<th>stash area</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>where the untracked changes reside my &ldquo;bare&rdquo; filesystem</td>
-					<td>it holds the changes I decided to add</td>
-					<td>the &ldquo;stored&rdquo; changes applied to my files</td>
-					<td>the trsh bin</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>working area</th>
+          <th> staging area</th>
+          <th>commit area</th>
+          <th>stash area</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>where the untracked changes reside my &ldquo;bare&rdquo; filesystem</td>
+          <td>it holds the changes I decided to add</td>
+          <td>the &ldquo;stored&rdquo; changes applied to my files</td>
+          <td>the trsh bin</td>
+      </tr>
+  </tbody>
 </table>
 <p>When we take the first paths there are 3 possibilities:</p>
 <ol>
@@ -247,7 +241,7 @@ commit1 --&gt; commit2 --&gt; commit3 --&gt; commit4 [HEAD]
 <p>First you need to create a branch with <code>git branch &lt;branch name&gt;</code>. Then you must <em>change</em> to that branch, checking it. <code>git checkout &lt;branch name&gt;</code>.</p>
 <p>This operation is sooo common that there is a shorcut: <code>git checkout -b &lt;branch name&gt;</code>.</p>
 <p>So for case <strong>2</strong> (did you forget it?), we need to generate a new branch with the previous command it will contain the current commits. Then we can <strong>reset</strong> the branch were we add those changes so everything is ok and nobody will ever know. (<em>How would they know?</em>)</p>
-<h4 id="ok-so-now-i-have-several-changes-on-my-branch-featurex-and-i-want-them-on-master-what-do-i-need-to-do">Ok, so now I have several changes on my branch <em>feature/X</em> and I want them on master, what do I need to do?</h4>
+<h4 id="ok-so-now-i-have-several-changes-on-my-branch-_featurex_-and-i-want-them-on-master-what-do-i-need-to-do">Ok, so now I have several changes on my branch <em>feature/X</em> and I want them on master, what do I need to do?</h4>
 <p>On a team you will do a pull request, and that operations is automating the following commands:</p>
 <p><code>git checkout master</code></p>
 <p><code>git diff feature/X</code></p>
@@ -272,15 +266,13 @@ If the pull request is approved it will perform:</p>
 <p>This may have been a bit intense for a 101, but for sure you&rsquo;re more than ready for the typical git workflow! :) Most people only use this during several years.</p>
 <p>Good luck! I promise to iterate over these tutorial.</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

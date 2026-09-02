@@ -14,13 +14,7 @@ Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, 
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Analytics'><meta property='article:tag' content='SQL'><meta property='article:published_time' content='2020-08-11T18:52:32Z'/><meta property='article:modified_time' content='2020-08-11T18:52:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2020-08-11-spark-windows-functions/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2020-08-11-spark-windows-functions/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -117,71 +111,71 @@ Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, 
 <p>Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, para ello se quiere que cada día estén tanto las ventas acumuladas como los registros acumulados.</p>
 <p>Asumamos que no hay ninguna dimensión de fecha y que solo contamos con estos datos, no es necesario mostrar datos en fechas en los que no ha ocurrido nada.</p>
 <table>
-	<thead>
-			<tr>
-					<th>DateKey</th>
-					<th>Users</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1</td>
-					<td>2</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>1</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>DateKey</th>
+          <th>Users</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>2</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>1</td>
+      </tr>
+  </tbody>
 </table>
 <table>
-	<thead>
-			<tr>
-					<th>DateKey</th>
-					<th>Sales</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1</td>
-					<td>2</td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>3</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>5</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>DateKey</th>
+          <th>Sales</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>2</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>3</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>5</td>
+      </tr>
+  </tbody>
 </table>
 <p>Y lo que queremos obtener sería algo como esto:</p>
 <table>
-	<thead>
-			<tr>
-					<th>DateKey</th>
-					<th>AccumulatedSales</th>
-					<th>AccumulatedUsers</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1</td>
-					<td>2</td>
-					<td>2</td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>5</td>
-					<td>2</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>10</td>
-					<td>3</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>DateKey</th>
+          <th>AccumulatedSales</th>
+          <th>AccumulatedUsers</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>2</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>5</td>
+          <td>2</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>10</td>
+          <td>3</td>
+      </tr>
+  </tbody>
 </table>
 <p>Para este problema con las herramientas habituales acababa generando un “monstruo” de tabla temporal que superaba con creces el tamaño de la tabla final, solo para tener acceso a otras filas mientras trabajaba con ellas.</p>
 <p>Y aquí es donde entran las funciones de ventana.  Pero dada la complejidad del concepto, voy a intentar profundizar en ello lo mejor posible.</p>
@@ -202,51 +196,51 @@ Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, 
 <p><img src="/images/windowsparts.png" alt="Partes de una función de ventana"></p>
 <p>Y con esto definido podemos usar una windows function para resolver el problema.</p>
 <p>Lo primero que haremos será simplemente unir los dos usuarios:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> df <span style="color:#66d9ef">=</span> sales<span style="color:#f92672">.</span>join<span style="color:#f92672">(</span>users<span style="color:#f92672">,</span> <span style="color:#a6e22e">Seq</span><span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">),</span> <span style="color:#960050;background-color:#1e0010">“</span>left<span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">)</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> df <span style="color:#66d9ef">=</span> sales<span style="color:#f92672">.</span>join<span style="color:#f92672">(</span>users<span style="color:#f92672">,</span> <span style="color:#a6e22e">Seq</span><span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">),</span> <span style="color:#960050;background-color:#1e0010">“</span>left<span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">)</span>
 </span></span></code></pre></div><p>Ahora, tendriamos todos los datos tal que así:</p>
 <table>
-	<thead>
-			<tr>
-					<th>DateKey</th>
-					<th>Sales</th>
-					<th>Users</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1</td>
-					<td>2</td>
-					<td>2</td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>3</td>
-					<td>null</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>5</td>
-					<td>1</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>DateKey</th>
+          <th>Sales</th>
+          <th>Users</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>2</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>3</td>
+          <td>null</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>5</td>
+          <td>1</td>
+      </tr>
+  </tbody>
 </table>
 <p>Para poder general una función de ventana, tenemos que importar el paquete: <code>org.apache.spark.sql.expressions.Window</code></p>
 <p>Nos interesa una ventana en la que cuya partición englobe a todas las filas, es decir, que no haya particionado.</p>
 <p>Ahora ordenaremos las filas por datekey de manera ascendente</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>partitionBy<span style="color:#f92672">().</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">)</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>partitionBy<span style="color:#f92672">().</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">)</span>
 </span></span></code></pre></div><p>Realmente esto es equivalente a su valor por defecto de no poner el partitionBy, quedando así:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">)</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">)</span>
 </span></span></code></pre></div><p>Y por ultimos nos falta definir el frame que determine que filas hemos de coger. Como no hay duplicados será indistinto. [3]</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">).</span>rangeBetween<span style="color:#f92672">(</span><span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>unboundedPreceding<span style="color:#f92672">,</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>currentRow<span style="color:#f92672">)</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">).</span>rangeBetween<span style="color:#f92672">(</span><span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>unboundedPreceding<span style="color:#f92672">,</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>currentRow<span style="color:#f92672">)</span>
 </span></span></code></pre></div><p>Y de nuevo, nos encontramos utilizando el valor por defecto de framing.<br>
 Si revisamos un plan de ejecución podemos ver el <em>windowsspecdefinition</em>:</p>
 <pre tabindex="0"><code>windowspecdefinition(day1#50 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, unboundedpreceding$(), currentrow$())) AS
 </code></pre><p>Y con la versión simplificada</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">)</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> w1 <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Window</span><span style="color:#f92672">.</span>orderBy<span style="color:#f92672">(</span>col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">).</span>asc<span style="color:#f92672">)</span>
 </span></span></code></pre></div><p>Obtenemos el mismo plan</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span>specifiedwindowframe<span style="color:#f92672">(</span><span style="color:#a6e22e">RangeFrame</span><span style="color:#f92672">,</span> unboundedpreceding$<span style="color:#f92672">(),</span> currentrow$<span style="color:#f92672">()))</span> <span style="color:#a6e22e">AS</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span>specifiedwindowframe<span style="color:#f92672">(</span><span style="color:#a6e22e">RangeFrame</span><span style="color:#f92672">,</span> unboundedpreceding$<span style="color:#f92672">(),</span> currentrow$<span style="color:#f92672">()))</span> <span style="color:#a6e22e">AS</span>
 </span></span></code></pre></div><p>Ahora podemos aplicar a nuestro dataframe la funcion de ventana a través de un select por ejemplo.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span>df<span style="color:#f92672">.</span>select<span style="color:#f92672">(</span> 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span>df<span style="color:#f92672">.</span>select<span style="color:#f92672">(</span> 
 </span></span><span style="display:flex;"><span>    col<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span><span style="color:#a6e22e">DateKey</span><span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">)</span> 
 </span></span><span style="display:flex;"><span>    sum<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span>sales<span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">)</span> over w1 as <span style="color:#e6db74">&#34;AccumulatedSales&#34;</span> 
 </span></span><span style="display:flex;"><span>    sum<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">“</span>users<span style="color:#960050;background-color:#1e0010">”</span><span style="color:#f92672">)</span> over w1 as <span style="color:#e6db74">&#34;AccumulatedUsers&#34;</span> 
@@ -257,15 +251,13 @@ Si revisamos un plan de ejecución podemos ver el <em>windowsspecdefinition</em>
 <p>[2] <a href="https://www.vldb.org/pvldb/vol8/p1058-leis.pdf">https://www.vldb.org/pvldb/vol8/p1058-leis.pdf</a></p>
 <p>[3] <a href="https://www.sqlpassion.at/archive/2015/01/22/sql-server-windowing-functions-rows-vs-range/">https://www.sqlpassion.at/archive/2015/01/22/sql-server-windowing-functions-rows-vs-range/</a></p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

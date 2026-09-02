@@ -14,13 +14,7 @@ O si realmente ha seguido el flujo de acciones que esperabamos (con un diagrama 
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Analytics'><meta property='article:tag' content='Firebase'><meta property='article:published_time' content='2021-05-06T11:49:36Z'/><meta property='article:modified_time' content='2021-05-06T11:49:36Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2021-05-06-exporting-firebase-data/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2021-05-06-exporting-firebase-data/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -127,38 +121,36 @@ O si realmente ha seguido el flujo de acciones que esperabamos (con un diagrama 
 <pre tabindex="0"><code> select * from `&lt;dataset_id&gt;.&lt;project_id&gt;`.INFORMATION_SCHEMA.PARTITIONS
 </code></pre><p>Podemos ver la información de cuando se ha modificado cada unas de las tablas.</p>
 <table>
-	<thead>
-			<tr>
-					<th>table_name</th>
-					<th>last_modified_time</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>events_20210503</td>
-					<td>2021-05-06 04:52:03.173 UTC</td>
-			</tr>
-			<tr>
-					<td>events_20210504</td>
-					<td>2021-05-06 04:52:05.184 UTC</td>
-			</tr>
-			<tr>
-					<td>events_20210505</td>
-					<td>2021-05-06 04:53:20.333 UTC</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>table_name</th>
+          <th>last_modified_time</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>events_20210503</td>
+          <td>2021-05-06 04:52:03.173 UTC</td>
+      </tr>
+      <tr>
+          <td>events_20210504</td>
+          <td>2021-05-06 04:52:05.184 UTC</td>
+      </tr>
+      <tr>
+          <td>events_20210505</td>
+          <td>2021-05-06 04:53:20.333 UTC</td>
+      </tr>
+  </tbody>
 </table>
 <p>Y con esto podemos confirmar que firebase puede actualizar las tablas con hasta 3 días de diferencia. Y lo hace aproximadamente a las 05 UTC. (Y ya no es ciencia infusa).</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

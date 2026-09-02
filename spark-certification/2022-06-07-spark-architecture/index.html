@@ -17,9 +17,9 @@ Inside each node there is a node manager which is responsible to track each node
 
 
 
-	
-		
-			
+  
+    
+      
 
 
 
@@ -82,21 +82,15 @@ r
 r
 
 
-		
-	
+    
+  
 
 When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:'>
 <meta property='og:url' content='https://adrianabreu.com/spark-certification/2022-06-07-spark-architecture/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Spark-Certification'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Certification'><meta property='article:tag' content='Data Engineer'><meta property='article:published_time' content='2022-06-07T17:02:32Z'/><meta property='article:modified_time' content='2022-06-07T17:02:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/spark-certification/2022-06-07-spark-architecture/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/spark-certification/2022-06-07-spark-architecture/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -198,14 +192,14 @@ When we run a Spark application we generate processes inside the cluster where o
 
 
 <div class="goat svg-container ">
-	
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			font-family="Menlo,Lucida Console,monospace"
-			
-				viewBox="0 0 328 105"
-			>
-			<g transform='translate(8,16)'>
+  
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      font-family="Menlo,Lucida Console,monospace"
+      
+        viewBox="0 0 328 105"
+      >
+      <g transform='translate(8,16)'>
 <path d='M 0,16 L 136,16' fill='none' stroke='currentColor'></path>
 <path d='M 176,16 L 208,16' fill='none' stroke='currentColor'></path>
 <path d='M 136,32 L 176,32' fill='none' stroke='currentColor'></path>
@@ -268,8 +262,8 @@ When we run a Spark application we generate processes inside the cluster where o
 <text text-anchor='middle' x='312' y='84' fill='currentColor' style='font-size:1em'>r</text>
 </g>
 
-		</svg>
-	
+    </svg>
+  
 </div>
 <p>When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:</p>
 <ul>
@@ -280,14 +274,14 @@ When we run a Spark application we generate processes inside the cluster where o
 
 
 <div class="goat svg-container ">
-	
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			font-family="Menlo,Lucida Console,monospace"
-			
-				viewBox="0 0 200 89"
-			>
-			<g transform='translate(8,16)'>
+  
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      font-family="Menlo,Lucida Console,monospace"
+      
+        viewBox="0 0 200 89"
+      >
+      <g transform='translate(8,16)'>
 <path d='M 80,16 L 152,16' fill='none' stroke='currentColor'></path>
 <path d='M 80,16 L 80,48' fill='none' stroke='currentColor'></path>
 <path d='M 152,16 L 152,48' fill='none' stroke='currentColor'></path>
@@ -317,8 +311,8 @@ When we run a Spark application we generate processes inside the cluster where o
 <text text-anchor='middle' x='184' y='68' fill='currentColor' style='font-size:1em'>s</text>
 </g>
 
-		</svg>
-	
+    </svg>
+  
 </div>
 <p>Who are that Driver and those Workers? That depends on the <strong>Execution Mode</strong> selected during the application submission.</p>
 <p>There 3 kinds:</p>
@@ -333,14 +327,14 @@ When we run a Spark application we generate processes inside the cluster where o
 
 
 <div class="goat svg-container ">
-	
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			font-family="Menlo,Lucida Console,monospace"
-			
-				viewBox="0 0 328 105"
-			>
-			<g transform='translate(8,16)'>
+  
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      font-family="Menlo,Lucida Console,monospace"
+      
+        viewBox="0 0 328 105"
+      >
+      <g transform='translate(8,16)'>
 <path d='M 0,48 L 16,48' fill='none' stroke='currentColor'></path>
 <path d='M 32,80 L 40,80' fill='none' stroke='currentColor'></path>
 <path d='M 0,32 L 0,48' fill='none' stroke='currentColor'></path>
@@ -409,20 +403,18 @@ When we run a Spark application we generate processes inside the cluster where o
 <text text-anchor='middle' x='312' y='84' fill='currentColor' style='font-size:1em'>)</text>
 </g>
 
-		</svg>
-	
+    </svg>
+  
 </div>
 <p>So we will have <strong>Tasks</strong> running in our Executors <strong>Cores</strong> (alias <strong>slots</strong> alias <strong>threads</strong> -it is quite confusing that they are called  cores as they are not related to phsyical cores). We can now the number of cores with <code>sc.defaultParallelism</code></p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

@@ -14,13 +14,7 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Analytics'><meta property='article:tag' content='SQL'><meta property='article:published_time' content='2019-02-05T14:43:32Z'/><meta property='article:modified_time' content='2019-02-05T14:43:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2019-02-05-data-i-introduccion-al-datawarehouse/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2019-02-05-data-i-introduccion-al-datawarehouse/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -146,28 +140,28 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 <h3 id="fact-table-tabla-de-hechos">Fact Table (Tabla de hechos):</h3>
 <p>Esta es la tabla primaria de un modelo dimensional. Aquí se almacenan las medidas del negocio. Si ponemos un ejemplo como el del libro, en el sector de ventas, podríamos definir la tabla de hecho de ventas como:</p>
 <table>
-	<thead>
-			<tr>
-					<th>Daily Sales Fact Table</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Date Key FK</td>
-			</tr>
-			<tr>
-					<td>Product Key FK</td>
-			</tr>
-			<tr>
-					<td>Store Key FK</td>
-			</tr>
-			<tr>
-					<td>Quantity Sold</td>
-			</tr>
-			<tr>
-					<td>Dollar Sales Amount</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Daily Sales Fact Table</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Date Key FK</td>
+      </tr>
+      <tr>
+          <td>Product Key FK</td>
+      </tr>
+      <tr>
+          <td>Store Key FK</td>
+      </tr>
+      <tr>
+          <td>Quantity Sold</td>
+      </tr>
+      <tr>
+          <td>Dollar Sales Amount</td>
+      </tr>
+  </tbody>
 </table>
 <p>Y lo que vemos en cada fila es una medida de un producto vendiéndose en una tienda. Cada una de las medidas que componen la tabla es una <strong>dimensión</strong>.</p>
 <p>Como nota, los <strong>hechos</strong> más útiles son numéricos y sumables, como la cantidad de dólares de una venta. Los que no son sumables tienen que ser convertidos en conteos o medias y los semiaditivos no encajaran en algunas dimensiones.</p>
@@ -177,34 +171,34 @@ Para las claves primarias no debería hacer falta añadir un ROWID, aunque es po
 <h3 id="dimension-table-tabla-de-dimensiones">Dimension Table (Tabla de dimensiones):</h3>
 <p>Las tablas de dimensiones contienen los descriptores del negocio. Una buena tabla de dimensiones tiene varias columnas que actúan como atributos y que son descripciones textuales. Por ejemplo, en el caso anterior, para un producto, podemos tener:</p>
 <table>
-	<thead>
-			<tr>
-					<th>Product Dimension Table</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Product Key</td>
-			</tr>
-			<tr>
-					<td>Product Description</td>
-			</tr>
-			<tr>
-					<td>Brand Description</td>
-			</tr>
-			<tr>
-					<td>Category Description</td>
-			</tr>
-			<tr>
-					<td>Weight</td>
-			</tr>
-			<tr>
-					<td>Storage</td>
-			</tr>
-			<tr>
-					<td>&hellip;.</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Product Dimension Table</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Product Key</td>
+      </tr>
+      <tr>
+          <td>Product Description</td>
+      </tr>
+      <tr>
+          <td>Brand Description</td>
+      </tr>
+      <tr>
+          <td>Category Description</td>
+      </tr>
+      <tr>
+          <td>Weight</td>
+      </tr>
+      <tr>
+          <td>Storage</td>
+      </tr>
+      <tr>
+          <td>&hellip;.</td>
+      </tr>
+  </tbody>
 </table>
 <p>Los mejores atributos son textutales y discretos. Deberían ser palabras reales y no criptogramas, o códigos. La idea es facilitar de cara al usuario del negocio el entendimiento del modelo.</p>
 <p>Las tablas de dimensiones, además, están altamente desnormalizadas y a veces representan información de forma redundante. Por ejemplo en la tabla anterior para cada producto almacenamos su categoría y marca, pero lo hacemos en pos de mejorar la facilidad de uso y el rendimiento.</p>
@@ -213,15 +207,13 @@ Para las claves primarias no debería hacer falta añadir un ROWID, aunque es po
 <h3 id="snowflake-model-modelo-de-copo-de-nieve">Snowflake Model (Modelo de copo de nieve)</h3>
 <p>Si en vez de mantener las tablas de dimensiones denormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminados redudancia acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representan un gran beneficio en el tamaño total de la base de datos.</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

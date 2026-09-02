@@ -14,13 +14,7 @@ Transformations are operations on top of the data that modify the data but do no
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Spark-Certification'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Certification'><meta property='article:tag' content='Data Engineer'><meta property='article:published_time' content='2022-06-08T17:02:32Z'/><meta property='article:modified_time' content='2022-06-08T17:02:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/spark-certification/2022-06-08-spark-execution/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/spark-certification/2022-06-08-spark-execution/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -131,14 +125,14 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 
 
 <div class="goat svg-container ">
-	
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			font-family="Menlo,Lucida Console,monospace"
-			
-				viewBox="0 0 184 137"
-			>
-			<g transform='translate(8,16)'>
+  
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      font-family="Menlo,Lucida Console,monospace"
+      
+        viewBox="0 0 184 137"
+      >
+      <g transform='translate(8,16)'>
 <path d='M 16,16 L 32,16' fill='none' stroke='currentColor'></path>
 <path d='M 104,16 L 144,16' fill='none' stroke='currentColor'></path>
 <path d='M 16,32 L 32,32' fill='none' stroke='currentColor'></path>
@@ -173,60 +167,60 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 <text text-anchor='middle' x='168' y='116' fill='currentColor' style='font-size:1em'>W</text>
 </g>
 
-		</svg>
-	
+    </svg>
+  
 </div>
 <p>As we need to move the data we need two stages.  The group by operation will be subdivided into smaller stages and will delimit the two stages.</p>
 <table>
-	<thead>
-			<tr>
-					<th>1</th>
-					<th>read</th>
-					<th></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>2</td>
-					<td>select</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>filter</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>groupBy 1</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>4a</td>
-					<td>shuffle write</td>
-					<td>STAGE 1</td>
-			</tr>
-			<tr>
-					<td>4b</td>
-					<td>shuffle read</td>
-					<td>STAGE 2</td>
-			</tr>
-			<tr>
-					<td>4c</td>
-					<td>groupBy 2</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>5</td>
-					<td>filter</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>6</td>
-					<td>write</td>
-					<td></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>1</th>
+          <th>read</th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2</td>
+          <td>select</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>filter</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>groupBy 1</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>4a</td>
+          <td>shuffle write</td>
+          <td>STAGE 1</td>
+      </tr>
+      <tr>
+          <td>4b</td>
+          <td>shuffle read</td>
+          <td>STAGE 2</td>
+      </tr>
+      <tr>
+          <td>4c</td>
+          <td>groupBy 2</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>filter</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>write</td>
+          <td></td>
+      </tr>
+  </tbody>
 </table>
 <p>That is, then each piece of data will be considered a <strong>partition</strong> and will be assigned to a task. That&rsquo;s how spark performs the computation and achieves parallelism. But who does this?</p>
 <p>The <strong>Catalyst Optimizer</strong></p>
@@ -234,14 +228,14 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 
 
 <div class="goat svg-container ">
-	
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			font-family="Menlo,Lucida Console,monospace"
-			
-				viewBox="0 0 976 153"
-			>
-			<g transform='translate(8,16)'>
+  
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      font-family="Menlo,Lucida Console,monospace"
+      
+        viewBox="0 0 976 153"
+      >
+      <g transform='translate(8,16)'>
 <path d='M 224,0 L 328,0' fill='none' stroke='currentColor'></path>
 <path d='M 736,0 L 840,0' fill='none' stroke='currentColor'></path>
 <path d='M 224,48 L 328,48' fill='none' stroke='currentColor'></path>
@@ -424,8 +418,8 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 <text text-anchor='middle' x='960' y='68' fill='currentColor' style='font-size:1em'>N</text>
 </g>
 
-		</svg>
-	
+    </svg>
+  
 </div>
 <p>It converts the query into a tree which we can call the <strong>unresolved logical plan</strong>.</p>
 <p>That plain is validated against the metadata catalog and it checks that all the column exists and there are no typos. As result, we get the <strong>logical plan</strong>.</p>
@@ -434,15 +428,13 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 <p>Usually, that was the end of the cycle but with spark 3.0 there is also a new feature called <strong>Adaptative Query Executions</strong> that allows the code to use runtime statistics and reevaluated the logical plan considering this (for example is there are skew joins).</p>
 <p>We can get the logical plan programmatically for an execution using the <strong>explain</strong> method on a dataframe call.</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

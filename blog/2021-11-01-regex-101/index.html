@@ -11,43 +11,37 @@
 Last year I participated in some small code problems and practised some regex. I got used to it and feel quite good at it.
 And today I had to use it again. I had the following dataframe:
 
-	
-			
-					product
-					attributes
-			
-	
-	
-			
-					1
-					(SIZE-36)
-			
-			
-					2
-					(COLOR-RED)
-			
-			
-					3
-					(SIZE-38, COLOR-BLUE)
-			
-			
-					4
-					(COLOR-GREEN, SIZE-39)
-			
-	
+  
+      
+          product
+          attributes
+      
+  
+  
+      
+          1
+          (SIZE-36)
+      
+      
+          2
+          (COLOR-RED)
+      
+      
+          3
+          (SIZE-38, COLOR-BLUE)
+      
+      
+          4
+          (COLOR-GREEN, SIZE-39)
+      
+  
 
 A wonderful set of string merged with properties that could vary. And we wanted one column for each:'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2021-11-01-regex-101/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Regex'><meta property='article:tag' content='Spark'><meta property='article:published_time' content='2021-11-05T16:39:32Z'/><meta property='article:modified_time' content='2021-11-05T16:39:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2021-11-01-regex-101/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2021-11-01-regex-101/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -141,67 +135,67 @@ A wonderful set of string merged with properties that could vary. And we wanted 
 <p>Last year I participated in some small code problems and practised some regex. I got used to it and feel quite good at it.</p>
 <p>And today I had to use it again. I had the following dataframe:</p>
 <table>
-	<thead>
-			<tr>
-					<th>product</th>
-					<th>attributes</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1</td>
-					<td>(SIZE-36)</td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>(COLOR-RED)</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>(SIZE-38, COLOR-BLUE)</td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>(COLOR-GREEN, SIZE-39)</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>product</th>
+          <th>attributes</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>(SIZE-36)</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>(COLOR-RED)</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>(SIZE-38, COLOR-BLUE)</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>(COLOR-GREEN, SIZE-39)</td>
+      </tr>
+  </tbody>
 </table>
 <p>A wonderful set of string merged with properties that could vary. And we wanted one column for each:</p>
 <table>
-	<thead>
-			<tr>
-					<th>product</th>
-					<th>attributes</th>
-					<th>size</th>
-					<th>color</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1</td>
-					<td>(SIZE-36)</td>
-					<td>36</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>(COLOR-RED)</td>
-					<td></td>
-					<td>RED</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>(SIZE-38, COLOR-BLUE)</td>
-					<td>38</td>
-					<td>BLUE</td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>(COLOR-GREEN, SIZE-39)</td>
-					<td>39</td>
-					<td>GREEN</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>product</th>
+          <th>attributes</th>
+          <th>size</th>
+          <th>color</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>(SIZE-36)</td>
+          <td>36</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>(COLOR-RED)</td>
+          <td></td>
+          <td>RED</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>(SIZE-38, COLOR-BLUE)</td>
+          <td>38</td>
+          <td>BLUE</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>(COLOR-GREEN, SIZE-39)</td>
+          <td>39</td>
+          <td>GREEN</td>
+      </tr>
+  </tbody>
 </table>
 <p>So&hellip; the solution seemed quite straightforward. I went to regex101 and start typing&hellip; I want everything behind my keyword  and the &lsquo;-&rsquo; until I found a comma or a closing )</p>
 <p>And I ended up with this regexp for color:
@@ -229,15 +223,13 @@ exploded_variants
 .withColumn(&#34;COLOR&#34;, regexp_extract(col(&#34;attributes&#34;), regex(&#39;COLOR&#39;), 1))
 .withColumn(&#34;SIZE&#34;, regexp_extract(col(&#34;attributes&#34;), regex(&#39;SIZE&#39;), 1))
 </code></pre>
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

@@ -14,13 +14,7 @@ Los que venimos de otros entornos tendemos a pensar en esas complicadas librerí
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Analytics'><meta property='article:tag' content='SQL'><meta property='article:published_time' content='2020-09-02T10:12:32Z'/><meta property='article:modified_time' content='2020-09-02T10:12:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2020-09-02-calcular-el-domingo-correspondiente/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2020-09-02-calcular-el-domingo-correspondiente/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -117,7 +111,7 @@ Los que venimos de otros entornos tendemos a pensar en esas complicadas librerí
 <p>Los que venimos de otros entornos tendemos a pensar en esas complicadas librerías de fechas (moment.js, jodatime, etc). Incluso alguien podría pensar en extraer los datos del dataframe y procesarlo en local.</p>
 <p>Sin embargo, el coste de rendimiento de hacer un collect() es inviable y lo mejor que podemos hacer es aplicar una solución en spark sql.</p>
 <p>Como ejemplo, partadamos de que tenemos un dataframe muy sencillo.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> table <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Seq</span><span style="color:#f92672">[(</span><span style="color:#66d9ef">String</span><span style="color:#f92672">)](</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> table <span style="color:#66d9ef">=</span> <span style="color:#a6e22e">Seq</span><span style="color:#f92672">[(</span><span style="color:#66d9ef">String</span><span style="color:#f92672">)](</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;2020-09-01&#34;</span><span style="color:#f92672">),</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;2020-08-27&#34;</span><span style="color:#f92672">),</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;2020-09-06&#34;</span><span style="color:#f92672">)</span>
@@ -125,69 +119,67 @@ Los que venimos de otros entornos tendemos a pensar en esas complicadas librerí
 </span></span></code></pre></div><p>Y que queremos para ese datekey, calcular el domingo correspondiente.</p>
 <p>El output esperado sería:</p>
 <table>
-	<thead>
-			<tr>
-					<th>datekey</th>
-					<th>sunday</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>2020-09-01</td>
-					<td>2020-09-06</td>
-			</tr>
-			<tr>
-					<td>2020-08-27</td>
-					<td>2020-08-30</td>
-			</tr>
-			<tr>
-					<td>2020-09-06</td>
-					<td>2020-09-06</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>datekey</th>
+          <th>sunday</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2020-09-01</td>
+          <td>2020-09-06</td>
+      </tr>
+      <tr>
+          <td>2020-08-27</td>
+          <td>2020-08-30</td>
+      </tr>
+      <tr>
+          <td>2020-09-06</td>
+          <td>2020-09-06</td>
+      </tr>
+  </tbody>
 </table>
 <p>La mejor forma de solucionr esto es utilizar una expresión de sql.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> org.apache.spark.sql.functions.expr
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> org.apache.spark.sql.functions.expr
 </span></span></code></pre></div><p>Ahora crearemos una nueva columna, y vamos a usar dos funciones, primero la función <strong>dayofweek</strong>
 que nos dará en número en que día de la semana estamos de 1 a 7.</p>
 <p>Y luego <strong>date_add</strong>, que nos permite añadir días a la fecha actual.</p>
 <p>Si estamos en un domingo (1) no tenemos que añadir nada, si no tendremos que añadir lo suficiente para llegar a &ldquo;8&rdquo; que sería el domingo siguiente.</p>
 <p>Es decir tenemos que añadir 8-dayofweek del día actual. ¿Y cómo solventamos el caso del domingo? Bueno, en el caso del domingo añadiríamos &ldquo;7&rdquo; para obtener el domingo siguiente, pero lo que queremos es añadir 0, para mantener el mismo día. Para esto podemos usar el operador de módulo. Aplicando el módulo de 7 ya conseguimos lo que queremos.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> x <span style="color:#66d9ef">=</span> table<span style="color:#f92672">.</span>withColumn<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;sunday&#34;</span><span style="color:#f92672">,</span> expr<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;date_add(datekey, (8-dayofweek(datekey))%7)&#34;</span><span style="color:#f92672">))</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">val</span> x <span style="color:#66d9ef">=</span> table<span style="color:#f92672">.</span>withColumn<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;sunday&#34;</span><span style="color:#f92672">,</span> expr<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;date_add(datekey, (8-dayofweek(datekey))%7)&#34;</span><span style="color:#f92672">))</span>
 </span></span></code></pre></div><p>Y el resultado:</p>
 <table>
-	<thead>
-			<tr>
-					<th>datekey</th>
-					<th>sunday</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>2020-09-01</td>
-					<td>2020-09-06</td>
-			</tr>
-			<tr>
-					<td>2020-08-27</td>
-					<td>2020-08-30</td>
-			</tr>
-			<tr>
-					<td>2020-09-06</td>
-					<td>2020-09-06</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>datekey</th>
+          <th>sunday</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2020-09-01</td>
+          <td>2020-09-06</td>
+      </tr>
+      <tr>
+          <td>2020-08-27</td>
+          <td>2020-08-30</td>
+      </tr>
+      <tr>
+          <td>2020-09-06</td>
+          <td>2020-09-06</td>
+      </tr>
+  </tbody>
 </table>
 <p>De esta manera tan sencilla hemos podido calcular el día que nos interesa utilizar para agregar los datos.</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

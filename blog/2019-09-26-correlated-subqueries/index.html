@@ -13,13 +13,7 @@ Tanto es así que llevo un par de días peleando con una pieza de código que me
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Analytics'><meta property='article:tag' content='SQL'><meta property='article:published_time' content='2019-09-26T20:43:32Z'/><meta property='article:modified_time' content='2019-09-26T20:43:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -115,30 +109,30 @@ Tanto es así que llevo un par de días peleando con una pieza de código que me
 <p>Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:</p>
 <p>Si para la tabla actual tenemos los siguientes datos</p>
 <table>
-	<thead>
-			<tr>
-					<th>datekey</th>
-					<th>sales</th>
-					<th>profit</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>2019-09-01</td>
-					<td>12</td>
-					<td>38.10</td>
-			</tr>
-			<tr>
-					<td>2019-09-15</td>
-					<td>10</td>
-					<td>27.05</td>
-			</tr>
-			<tr>
-					<td>2019-09-29</td>
-					<td>5</td>
-					<td>16</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>datekey</th>
+          <th>sales</th>
+          <th>profit</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2019-09-01</td>
+          <td>12</td>
+          <td>38.10</td>
+      </tr>
+      <tr>
+          <td>2019-09-15</td>
+          <td>10</td>
+          <td>27.05</td>
+      </tr>
+      <tr>
+          <td>2019-09-29</td>
+          <td>5</td>
+          <td>16</td>
+      </tr>
+  </tbody>
 </table>
 <p>Y aplicamos el cálculo obtendríamos:</p>
 <div class="table-responsive">
@@ -150,7 +144,7 @@ Tanto es así que llevo un par de días peleando con una pieza de código que me
 </table>
 </div>
 <p>En un primer momento, el código que se usó para resolver el problema fue tal que este:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> <span style="color:#f92672">*</span>,
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> <span style="color:#f92672">*</span>,
 </span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">select</span> <span style="color:#66d9ef">max</span>(sales) <span style="color:#66d9ef">from</span> fact_table f <span style="color:#66d9ef">where</span> f.datekey <span style="color:#f92672">=</span> historic.datekey_14_ago) <span style="color:#66d9ef">as</span> sales_14_days_ago,
 </span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">select</span> <span style="color:#66d9ef">max</span>(profit) <span style="color:#66d9ef">from</span> fact_table f <span style="color:#66d9ef">where</span> f.datekey <span style="color:#f92672">=</span> historic.datekey_14_ago) <span style="color:#66d9ef">as</span> profit_14_days_ago
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">from</span> (
@@ -179,7 +173,7 @@ Project [datekey#1509, sales#1510L, profit#1511, datekey_14_ago#1572, max(sales)
          +- Filter isnotnull(datekey#1509)
             +- Relation[datekey#1509,sales#1510L,profit#1511] orc
 </code></pre><p>Y en el optimized logical plan al final lo que tenemos un <strong>join por columna</strong> y una <strong>función de agrupacion por columna</strong>. Como vemos que se usa la misma condición para unir vamos a reescribir la query con un join:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> historic.<span style="color:#f92672">*</span>,
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> historic.<span style="color:#f92672">*</span>,
 </span></span><span style="display:flex;"><span>f.sales <span style="color:#66d9ef">as</span> sales_14_days_ago,
 </span></span><span style="display:flex;"><span>f.profit <span style="color:#66d9ef">as</span> profit_14_days_ago
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">from</span> (
@@ -200,15 +194,13 @@ Project [datekey#1509, sales#1510L, profit#1511, datekey_14_ago#1872, sales#1878
 </code></pre><p>Como vemos aquí solo se produce un único join y se evita todo tipo de funciones de agrupación que son realmente costosas obteniendo el mismo resultado.</p>
 <p>En definitiva, las correlated subqueries acaban transformandose en joins y su rendimiento puede ser bastante inferior al de realizar la operación de join directamente.</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>

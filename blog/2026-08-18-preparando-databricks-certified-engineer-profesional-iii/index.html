@@ -12,13 +12,7 @@
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='data engineering'><meta property='article:tag' content='databricks'><meta property='article:published_time' content='2026-08-18T15:13:00Z'/><meta property='article:modified_time' content='2026-08-18T15:13:00Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="canonical" href="https://adrianabreu.com/blog/2026-08-18-preparando-databricks-certified-engineer-profesional-iii/">
-<meta name="msapplication-TileColor" content="#da532c">
+<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2026-08-18-preparando-databricks-certified-engineer-profesional-iii/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
@@ -152,7 +146,7 @@ aggregation.</li>
 Del primero, no sé qué decir</p>
 <p>Del cuarto, modelo en estrella :) Hechos por un lado, distribuidos a lo largo del tiempo y clusterizados.</p>
 <p>Para los modelos dimensionales, scd tipo 1 si solo queremos la actual, tipo 0 si es una referencia y tipo 2 si es necesario saber histórico. Estas además, se pueden hacer muy fácilmente con Spark Declarative Pipelines:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>APPLY CHANGES <span style="color:#66d9ef">INTO</span> silver.customers_scd1
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>APPLY CHANGES <span style="color:#66d9ef">INTO</span> silver.customers_scd1
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> STREAM(live.customers_cdc_clean)
 </span></span><span style="display:flex;"><span>KEYS (customer_id)
 </span></span><span style="display:flex;"><span>SEQUENCE <span style="color:#66d9ef">BY</span> update_timestamp
@@ -160,24 +154,22 @@ Del primero, no sé qué decir</p>
 </span></span><span style="display:flex;"><span>STORED <span style="color:#66d9ef">AS</span> SCD <span style="color:#66d9ef">TYPE</span> <span style="color:#ae81ff">1</span>;
 </span></span></code></pre></div><p>Si lo ponemos tipo dos, se añade __start_at y __end_at.</p>
 <p>Se puede determinar cuando se quieren filas nuevas en tipo dos:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>APPLY CHANGES <span style="color:#66d9ef">INTO</span> silver.customers_scd2
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>APPLY CHANGES <span style="color:#66d9ef">INTO</span> silver.customers_scd2
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> STREAM(live.customers_cdc_clean)
 </span></span><span style="display:flex;"><span>KEYS (customer_id)
 </span></span><span style="display:flex;"><span>SEQUENCE <span style="color:#66d9ef">BY</span> update_timestamp
 </span></span><span style="display:flex;"><span>STORED <span style="color:#66d9ef">AS</span> SCD <span style="color:#66d9ef">TYPE</span> <span style="color:#ae81ff">2</span>
 </span></span><span style="display:flex;"><span>COLUMNS <span style="color:#f92672">*</span> <span style="color:#66d9ef">EXCEPT</span> (last_login) <span style="color:#75715e">-- Ignora cambios en esta columna para el versionado histórico
-</span></span></span><span style="display:flex;"><span>TRACK HISTORY <span style="color:#66d9ef">ON</span> (address, status, membership_tier); <span style="color:#75715e">-- Solo genera nueva fila si estas cambian
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>TRACK HISTORY <span style="color:#66d9ef">ON</span> (address, status, membership_tier); <span style="color:#75715e">-- Solo genera nueva fila si estas cambian
 </span></span></span></code></pre></div><p>Del punto uno, ya lo veremos, por lo pronto hemos comentado muchas técnicas que usamos para gestionar grandes volúmenes de datos.</p>
 
-      
     </div>
     
   </div>
 </section>
-
 <section class="section">
   <div class="container has-text-centered">
-    <p>2017-2024 Adrián Abreu powered by Hugo and Kiss Theme</p>
+    <p>2017-2026 Adrián Abreu</p>
     
   </div>
 </section>
