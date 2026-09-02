@@ -16,6 +16,14 @@ Hoy hablaré de dos cosas interesantes, de data modeling y cost & optimization. 
 
 Delta fue una gran ventaja sobre parquet, antes eliminar datos de una tabla, había que o reescribir la tabla entera, o al menos la partición de esta. Cuando llegó delta, esto se hacía automáticamente, muchísimo más cómodo, ¿pero te imaginas reescribir un fichero de mil millones de filas solo porque quieres eliminar 4 datos? Pues esto pasaba, al menos hasta que llegaron los [deletion vectors](https://docs.delta.io/delta-deletion-vectors/)
 
+Quiero hacer hincapié en un comando específico, que es 
+
+```sql
+REORG TABLE ... APPLY (PURGE)
+```
+
+Que es un comando específico para reescribir los ficheros sin las filas que se han borrado. Es
+
 Otro problema que había también era que había que reescribir la tabla frecuentemente para compactar los datos existentes, esto también se pudo solventar primero con el comando `OPTIMIZE` que permitía reescribir tablas y/o particiones para conseguir ficheros de 1GB.
 
 Y más tarde con `AUTO OPTIMIZE`, una feature basada en otras dos Auto Compaction y Optimized writes. Con la primera se intentan combinar los datos ya existentes cuando se pasa por la tabla aprovechando esa operación de escritura para reescribir algunos ficheros. Con optimized writes se intenta hacer una especie de autorepartition para minimizar los ficheros que salen. De hecho en la propia doc lo indican:
