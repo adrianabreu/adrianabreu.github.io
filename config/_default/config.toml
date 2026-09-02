@@ -31,6 +31,9 @@ post = "/:year/:month/:day/:slug"
 [taxonomies]
 tag ="tags"
 
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
 [minify]
 disableHTML = true
 
