@@ -14,15 +14,540 @@ When reading from Kafka you usually get 1 task per partition, so if you have 6 p
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='Spark'><meta property='article:tag' content='Databricks'><meta property='article:tag' content='Structured Streaming'><meta property='article:published_time' content='2023-10-27T12:06:32Z'/><meta property='article:modified_time' content='2023-10-27T12:06:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
 
-<link rel="stylesheet" href="/css/style.css"/><link rel="canonical" href="https://adrianabreu.com/blog/2023-10-27-tweaking-spark-kafka/">
+<link rel="preconnect" href="https://api.tinybird.co" crossorigin>
+<link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossorigin>
+<style>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  min-width: 300px;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  text-rendering: optimizeLegibility;
+  background-color: #fff;
+}
+
+body {
+  margin: 0;
+  color: #42464c;
+  font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro",
+    "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.428571428571429;
+}
+
+img,
+.highlight,
+.highlight pre {
+  max-width: 100%;
+}
+
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #2077b2;
+  text-decoration: none;
+}
+
+a:hover,
+strong,
+table th {
+  color: #222324;
+}
+
+ul {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+code,
+pre {
+  font-family: "Source Code Pro", Monaco, Inconsolata, monospace;
+  line-height: 1.25;
+}
+
+pre,
+pre code {
+  background-color: #f5f7fa;
+  color: #42464c;
+}
+
+pre {
+  margin: 0;
+  overflow: auto;
+  white-space: pre;
+}
+
+pre code {
+  display: block;
+  overflow-x: auto;
+  padding: 16px 20px;
+}
+
+hr {
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #d3d6db;
+  margin: 40px 0;
+}
+
+.container {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section {
+  background-color: #fff;
+  padding: 40px 20px;
+}
+
+.has-text-centered {
+  text-align: center;
+}
+
+.is-pulled-right {
+  float: right;
+}
+
+.is-marginless {
+  margin: 0 !important;
+}
+
+.nav {
+  align-items: stretch;
+  background-color: #fff;
+  display: flex;
+  min-height: 50px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 445px) {
+  #nav-main {
+    display: grid;
+    grid-template-columns: auto;
+  }
+}
+
+.nav-left,
+.nav-right {
+  align-items: stretch;
+  display: flex;
+  flex-basis: 0;
+  flex-grow: 1;
+}
+
+.nav-left {
+  justify-content: flex-start;
+}
+
+.nav-right {
+  justify-content: flex-end;
+}
+
+.nav-item {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+a.nav-item {
+  color: #42464c;
+}
+
+a.nav-item:hover {
+  color: #222324;
+}
+
+.nav .level-item {
+  margin-left: 10px;
+}
+
+.title,
+.subtitle {
+  margin: 0;
+  font-weight: 300;
+  word-break: break-word;
+}
+
+.title {
+  color: #222324;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.title:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.title a {
+  color: #222324;
+}
+
+.title.is-4 {
+  font-size: 24px;
+}
+
+.title.is-5 {
+  font-size: 18px;
+}
+
+.subtitle {
+  color: #69707a;
+  font-size: 18px;
+  line-height: 1.125;
+}
+
+.subtitle.is-4 {
+  font-size: 24px;
+}
+
+.subtitle.is-6 {
+  font-size: 14px;
+}
+
+.subtitle:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+.subtitle.tags,
+.subtitle.date {
+  line-height: 1.5em;
+}
+
+div.subtitle.tags {
+  margin-bottom: 0;
+}
+
+article + article {
+  margin-top: 40px;
+}
+
+.icon {
+  display: inline-block;
+  height: 24px;
+  width: 24px;
+  text-align: center;
+  vertical-align: top;
+}
+
+.icon.is-small {
+  height: 16px;
+  width: 16px;
+}
+
+.level-item {
+  stroke: currentColor;
+  fill: none;
+  position: relative;
+  top: 0.11em;
+}
+
+.level {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.level.is-mobile {
+  display: flex;
+}
+
+.button {
+  appearance: none;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d3d6db;
+  border-radius: 3px;
+  color: #222324;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 14px;
+  height: 32px;
+  justify-content: center;
+  line-height: 24px;
+  padding: 0 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.button:hover {
+  border-color: #aeb1b5;
+}
+
+.button.is-link {
+  background-color: transparent;
+  border-color: transparent;
+  color: #42464c;
+  text-decoration: underline;
+}
+
+.button.is-link:hover {
+  background-color: #d3d6db;
+  color: #222324;
+}
+
+.hero {
+  align-items: stretch;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero.is-fullheight {
+  min-height: 100vh;
+}
+
+.hero.is-fullheight .hero-body {
+  align-items: center;
+  display: flex;
+}
+
+.hero.is-fullheight .hero-body > .container {
+  flex-grow: 1;
+}
+
+.title.notfound {
+  font-size: 20vw;
+}
+
+.content {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6 {
+  color: #b52323;
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.content h1:not(:first-child),
+.content h2:not(:first-child),
+.content h3:not(:first-child),
+.content h4:not(:first-child),
+.content h5:not(:first-child),
+.content h6:not(:first-child) {
+  margin-top: 40px;
+}
+
+.content h1 {
+  font-size: 24px;
+}
+
+.content h2 {
+  font-size: 22px;
+}
+
+.content h3 {
+  font-size: 20px;
+}
+
+.content h4 {
+  font-size: 18px;
+}
+
+.content h5 {
+  font-size: 17px;
+}
+
+.content h6 {
+  font-size: 16px;
+}
+
+.content p {
+  text-align: justify;
+}
+
+.content a:not(.button) {
+  border-bottom: 1px solid #d3d6db;
+}
+
+.content a:not(.button):visited {
+  color: #847bb9;
+}
+
+.content a:not(.button):hover {
+  border-bottom-color: #2077b2;
+}
+
+.content ol,
+.content ul {
+  margin: 1em 2em;
+}
+
+.content ol {
+  list-style: decimal;
+}
+
+.content ul {
+  list-style: disc;
+}
+
+.content ul ul {
+  list-style-type: circle;
+  margin-top: 0.5em;
+}
+
+.content li + li {
+  margin-top: 0.25em;
+}
+
+.content blockquote {
+  background-color: #f5f7fa;
+  border-left: 5px solid #d3d6db;
+  margin: 0;
+  padding: 1.5em;
+}
+
+.content ol:not(:last-child),
+.content p:not(:last-child),
+.content pre:not(:last-child),
+.content table:not(:last-child),
+.content ul:not(:last-child),
+.content blockquote:not(:last-child) {
+  margin-bottom: 1.5em;
+}
+
+.content table td,
+.content table th {
+  border: 1px solid #d3d6db;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.content p > code,
+.content > code {
+  font-size: 90%;
+  padding: 2px 4px;
+  margin: 0 2px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #f8f8f8;
+  color: #42464c;
+}
+
+.content pre code {
+  font-size: 90%;
+  padding: 1em;
+  line-height: 1.5;
+}
+
+.content li pre,
+.content li table {
+  margin-bottom: 1.5em;
+}
+
+.highlight {
+  overflow: hidden;
+}
+
+.highlight pre {
+  margin: 0;
+}
+
+img[src$="#c"] {
+  display: block;
+  margin: 0.7rem auto;
+}
+
+img[src$="#l"] {
+  float: left;
+  margin: 0.7rem;
+}
+
+img[src$="#r"] {
+  float: right;
+  margin: 0.7rem;
+}
+
+.search-dialog {
+  width: min(640px, calc(100vw - 48px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e6e8eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(17, 17, 17, 0.18);
+}
+
+.search-dialog::backdrop {
+  background: rgba(17, 17, 17, 0.4);
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-bottom: 1px solid #eceef1;
+  font: inherit;
+  font-size: 16px;
+  outline: 0;
+}
+
+.search-results {
+  max-height: 320px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.search-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #222324;
+}
+
+.search-item:hover,
+.search-item.is-active {
+  background: #f5f7fa;
+}
+
+.search-item-meta,
+.search-empty {
+  color: #69707a;
+  font-size: 12px;
+}
+
+.search-empty {
+  padding: 24px 12px;
+  text-align: center;
+}
+</style><link rel="canonical" href="https://adrianabreu.com/blog/2023-10-27-tweaking-spark-kafka/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
-<script
-    defer
-    src="https://unpkg.com/@tinybirdco/flock.js"
-    data-token="p.eyJ1IjogImUzY2IxNjA4LThmYjEtNDBjNC04NzNlLTFmNjE3ZmI2NGMzMCIsICJpZCI6ICI1NzQ5MDAyMC02Yjg1LTQ2YjEtYWVmOS1lNzMwMjYwYmM1YmQiLCAiaG9zdCI6ICJldV9zaGFyZWQifQ.bcYOUv9CsZ5Fg6UoqxSZk-SYZ6Z_mdrzjbEiE4TPcAA">
-</script>
 </head>
 <body>
 <section class="section">
@@ -82,7 +607,6 @@ When reading from Kafka you usually get 1 task per partition, so if you have 6 p
     </nav>
 
   </div>
-  <script src="/js/navicon-shift.js"></script>
 </section>
 <section class="section">
   <div class="container">
@@ -210,6 +734,16 @@ When reading from Kafka you usually get 1 task per partition, so if you have 6 p
 })();
 </script>
 
+<script>
+window.addEventListener("load", function () {
+  var s = document.createElement("script");
+  s.src = "https://unpkg.com/@tinybirdco/flock.js";
+  s.async = true;
+  s.dataset.token = "p.eyJ1IjogImUzY2IxNjA4LThmYjEtNDBjNC04NzNlLTFmNjE3ZmI2NGMzMCIsICJpZCI6ICI1NzQ5MDAyMC02Yjg1LTQ2YjEtYWVmOS1lNzMwMjYwYmM1YmQiLCAiaG9zdCI6ICJldV9zaGFyZWQifQ.bcYOUv9CsZ5Fg6UoqxSZk-SYZ6Z_mdrzjbEiE4TPcAA";
+  document.head.appendChild(s);
+});
+</script>
 </body>
 </html>
+
 
