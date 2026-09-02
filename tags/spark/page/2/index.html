@@ -374,6 +374,24 @@ C l u s t e r M a n a g e r N N N o o o d d d e e e M M M a a a n n n a a a g g 
     
   </div>
 </section>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search articles" data-index="/index.json">
+  <input id="search-input" class="search-input" type="search" placeholder="Search articles" autocomplete="off" spellcheck="false">
+  <ul id="search-results" class="search-results" role="listbox"></ul>
+</dialog>
+<script>
+(() => {
+  const phone = window.matchMedia("(max-width: 768px)").matches
+    || /Mobi|Android|iPhone|iPod/i.test(navigator.userAgent);
+  if (phone) {
+    document.getElementById("search-dialog")?.remove();
+    return;
+  }
+  const script = document.createElement("script");
+  script.src = "\/js\/search.js";
+  document.body.appendChild(script);
+})();
+</script>
+
 </body>
 </html>
 
