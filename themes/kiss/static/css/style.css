@@ -123,9 +123,11 @@ hr {
   z-index: 2;
 }
 
-.nav-shifted {
-  display: grid;
-  grid-template-columns: auto;
+@media (max-width: 445px) {
+  #nav-main {
+    display: grid;
+    grid-template-columns: auto;
+  }
 }
 
 .nav-left,

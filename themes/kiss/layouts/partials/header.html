@@ -11,7 +11,9 @@
 {{ if .Site.Params.Info.enableSocial }}
 {{- partial "social/opengraph" . -}}
 {{ end }}
-<link rel="stylesheet" href="{{ "css/style.css" | relURL }}"/>
+<link rel="preconnect" href="https://api.tinybird.co" crossorigin>
+<link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossorigin>
+<style>{{ readFile "themes/kiss/static/css/style.css" | safeCSS }}</style>
 {{- range .Site.Params.Assets.customCSS -}}
 <link rel='stylesheet' href='{{ . | absURL }}'>
 {{- end -}}
@@ -19,10 +21,5 @@
 <meta name="theme-color" content="#ffffff">
 <meta property="og:image" content="/preview.png" />
 <meta name="twitter:image" content="/preview.png" />
-<script
-    defer
-    src="https://unpkg.com/@tinybirdco/flock.js"
-    data-token="p.eyJ1IjogImUzY2IxNjA4LThmYjEtNDBjNC04NzNlLTFmNjE3ZmI2NGMzMCIsICJpZCI6ICI1NzQ5MDAyMC02Yjg1LTQ2YjEtYWVmOS1lNzMwMjYwYmM1YmQiLCAiaG9zdCI6ICJldV9zaGFyZWQifQ.bcYOUv9CsZ5Fg6UoqxSZk-SYZ6Z_mdrzjbEiE4TPcAA">
-</script>
 </head>
 <body>

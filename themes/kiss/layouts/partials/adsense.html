@@ -1,10 +1,11 @@
 {{ if not (in (printf "%#v" .Site.BaseURL) "localhost") }}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8210822241309658"></script>
+<script>
+window.addEventListener("load", function () {
+  var s = document.createElement("script");
+  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8210822241309658";
+  s.async = true;
+  s.crossOrigin = "anonymous";
+  document.head.appendChild(s);
+});
 </script>
-{{ else }}
-<div class="row">
-<div class="col-md-11 col-md-offset-1 card">
-<p>Adsense is unavailable while serving on localhost or 127.0.0.1</p>
-</div>
-</div>
 {{ end }}

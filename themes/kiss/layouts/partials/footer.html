@@ -7,5 +7,15 @@
   </div>
 </section>
 {{ partial "search" . }}
+<script>
+window.addEventListener("load", function () {
+  var s = document.createElement("script");
+  s.src = "https://unpkg.com/@tinybirdco/flock.js";
+  s.async = true;
+  s.dataset.token = "p.eyJ1IjogImUzY2IxNjA4LThmYjEtNDBjNC04NzNlLTFmNjE3ZmI2NGMzMCIsICJpZCI6ICI1NzQ5MDAyMC02Yjg1LTQ2YjEtYWVmOS1lNzMwMjYwYmM1YmQiLCAiaG9zdCI6ICJldV9zaGFyZWQifQ.bcYOUv9CsZ5Fg6UoqxSZk-SYZ6Z_mdrzjbEiE4TPcAA";
+  document.head.appendChild(s);
+});
+</script>
 </body>
 </html>
+
