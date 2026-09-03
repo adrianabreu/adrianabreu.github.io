@@ -49,7 +49,7 @@ project/
 build.sbt
 ```
 
-En el fichero **build.properties** podemos definir a nivel de proyecto que versión de sbt usar.
+En el fichero **build.properties** podemos definir a nivel de proyecto qué versión de sbt usar.
 
 El fichero **build.sbt** contiene definiciones de proyectos. Los proyectos están definidos por el tipo [Project](https://github.com/sbt/sbt/blob/develop/main/src/main/scala/sbt/Project.scala) y se configura mediante un dsl de sbt para las settings del estilo clave-valor.
 
@@ -102,9 +102,9 @@ lazy val root = (project in file("."))
   )
 {{</ highlight >}}
 
-Las dependencias pueden tener varios modos: "Compile", "Provided", "Test". Esta parte de la documentación refleja las implicaciones que tiene. Las dependencias compile se incoporarán a la build del proyecto, las provided se asumen que están en el entorno, etcétera. Recomiendo [esta parte de la documentación]( https://www.scala-sbt.org/1.x/docs/Scopes.html#Scoping+by+the+configuration+axis) sobre ello.
+Las dependencias pueden tener varios modos: "Compile", "Provided", "Test". Esta parte de la documentación refleja las implicaciones que tiene. Las dependencias compile se incorporarán a la build del proyecto, las provided se asumen que están en el entorno, etcétera. Recomiendo [esta parte de la documentación]( https://www.scala-sbt.org/1.x/docs/Scopes.html#Scoping+by+the+configuration+axis) sobre ello.
 
-A la hora de descargar las librerías es probable que querramos utilizar algún repositorio privado (gitlab por ejemplo). En este caso para añadir un repositorio de tipo maven, basta con añadir un elemento a la key resolvers.
+A la hora de descargar las librerías es probable que queramos utilizar algún repositorio privado (gitlab por ejemplo). En este caso para añadir un repositorio de tipo maven, basta con añadir un elemento a la key resolvers.
 
 ```
 lazy val root = (project in file("."))
@@ -148,4 +148,4 @@ lazy val etl = (project in file("etl"))
 
 Un proyecto puede depender de otro, por ejemplo, la etl depende del schema, simplemente añadiendo el dependsOn ya tenemos los proyectos vinculados entre sí.
 
-Los proyectos se vinculan automáticamente, ya que el sbt al no detectar ningún proyecto en el directorio raiz ("."), lo que hace es generar un proyecto root que se encarga de agregar los subproyectos entre sí.
+Los proyectos se vinculan automáticamente, ya que el sbt al no detectar ningún proyecto en el directorio raíz ("."), lo que hace es generar un proyecto root que se encarga de agregar los subproyectos entre sí.

@@ -75,7 +75,7 @@ df.write\
 .save("path/query_history")
 ```
 
-Then we can query stuff like and get insights!
+Then we can query stuff like this and get insights!
 
 ```sql
 select user_name, rows_produced, array_distinct(regexp_extract_all(query_text, "\'(\\w+(?:_\\w+\%*){1,2}+)\'+", 1)) as devices_names, query_text

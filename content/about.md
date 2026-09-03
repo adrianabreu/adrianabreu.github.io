@@ -5,7 +5,7 @@ type = "page"
 layout = "about"
 +++
 
-If you want to reach me you can do through:
+If you want to reach me you can do so through:
 
 **[Github](https://github.com/adrianabreu)**
 

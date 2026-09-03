@@ -41,7 +41,7 @@ The Triggerer kept reporting healthy heartbeats to MWAA while silently failing t
 
 No OpenLineage. The baseline 3.2.1 Triggerer was operating within safe bounds. We only crossed the threshold when metadata listeners and a batch of newly enabled deferrable Airbyte tasks landed at the same time during peak hours.
 
-Our dev environment never saw it, in the workload on dev is way lower.
+Our dev environment never saw it, as the workload on dev is way lower.
 
 ## What we tried
 

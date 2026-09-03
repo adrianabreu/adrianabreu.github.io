@@ -5,7 +5,7 @@ title = "Correlated subqueries"
 tags = ["spark", "sql"]
 +++
 
-Llevo un par de meses viendo como la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había "endemoniado" al join considerarlo perjudicial.
+Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había "endemoniado" al join considerarlo perjudicial.
 
 Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se "colapsen" los datos de hace 14 días. Será mejor con un ejemplo:
 
@@ -44,8 +44,8 @@ from (
 
 Esto me rompió absolutamente todos los esquemas. Algunos compañeros lo veían absolutamente normal y otros estaban igual que yo.
 Investigando esta tarde encontré el nombre de este tipo de operación: [correlated subqueries](https://en.wikipedia.org/wiki/Correlated_subquery). 
-Y aquí se explica muy bien, la consulta se evalua **para cada fila** del conjunto resultando y ya se apunta 
-a que es una método que puede ser lento aunque yo estaba interesado en como Spark realizaba este cálculo.
+Y aquí se explica muy bien, la consulta se evalúa **para cada fila** del conjunto resultante y ya se apunta 
+a que es un método que puede ser lento aunque yo estaba interesado en cómo Spark realizaba este cálculo.
 
 Y me encontré con este pequeño plan de ejecución:
 ```
@@ -66,7 +66,7 @@ Project [datekey#1509, sales#1510L, profit#1511, datekey_14_ago#1572, max(sales)
             +- Relation[datekey#1509,sales#1510L,profit#1511] orc
 ```
 
-Y en el optimized logical plan al final lo que tenemos un **join por columna** y una **función de agrupacion por columna**. Como vemos que se usa la misma condición para unir vamos a reescribir la query con un join:
+Y en el optimized logical plan al final lo que tenemos es un **join por columna** y una **función de agrupación por columna**. Como vemos que se usa la misma condición para unir vamos a reescribir la query con un join:
 
 {{< highlight sql >}}
 select historic.*,
@@ -95,4 +95,4 @@ Project [datekey#1509, sales#1510L, profit#1511, datekey_14_ago#1872, sales#1878
 
 Como vemos aquí solo se produce un único join y se evita todo tipo de funciones de agrupación que son realmente costosas obteniendo el mismo resultado.
 
-En definitiva, las correlated subqueries acaban transformandose en joins y su rendimiento puede ser bastante inferior al de realizar la operación de join directamente.
+En definitiva, las correlated subqueries acaban transformándose en joins y su rendimiento puede ser bastante inferior al de realizar la operación de join directamente.

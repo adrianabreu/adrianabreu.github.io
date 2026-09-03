@@ -6,7 +6,7 @@ tags = ["spark"]
 aliases = ["/spark-certification/2022-07-21-passed-certification/", "/spark-certification/"]
 +++
 
-Yesterday I took (and passed with more than 90% yay!) the [Associate Spark Developer Certificaton](https://databricks.com/learn/certification/apache-spark-developer-associate). And before I forget I want to share my experience:
+Yesterday I took (and passed with more than 90% yay!) the [Associate Spark Developer Certification](https://databricks.com/learn/certification/apache-spark-developer-associate). And before I forget I want to share my experience:
 
 In general:
 - First of all, I needed to install Windows as there was no Linux support for the control software used during the exam.
@@ -21,7 +21,7 @@ About the exam:
 3. The provided API is a pdf. You better practice with the one given before or you may have a bad time looking for the functions and the column functions.
 4. Most questions should be read carefully as they are quite simple and the correct answer may depend on a single word in the question.
 
-If you are used to working with the spark API you should be able to pass it too. Here is a list of the post I've published (I know that there are some typos I found myself while practicing but god knows I deserve some rest!)
+If you are used to working with the spark API you should be able to pass it too. Here is a list of the posts I've published (I know that there are some typos I found myself while practicing but god knows I deserve some rest!)
 
 1. [Spark Architecture](/blog/2022-06-07-spark-architecture)
 2. [Spark Execution](/blog/2022-06-08-spark-execution)

@@ -5,9 +5,9 @@ title = "Acceso al keyvault mediante certificados"
 tags = ["azure"]
 +++
 
-En el proceso de migración de una aplicación de webjob a azure batch, nos encontramos con la problemática de gestionar los secretos. El servicio de batch se encarga de recoger una aplicación de un storage y hacer ejecuciones de ellas (tasks) en unas máquinas concretas (pool).
+En el proceso de migración de una aplicación de webjob a azure batch, nos encontramos con la problemática de gestionar los secretos. El servicio de batch se encarga de recoger una aplicación de un storage y hacer ejecuciones de ella (tasks) en unas máquinas concretas (pool).
 
-Para poder gestionar los secretos de la aplicación, estos estaban guardados en keyvault. Y teníamos que acceder de forma segura a ello. Por eso optamos por utilizar la autenticación via certificado. La idea de este tutorial es reproducir los mismos pasos que he usado yo para poder usar este certificado.
+Para poder gestionar los secretos de la aplicación, estos estaban guardados en keyvault. Y teníamos que acceder de forma segura a ellos. Por eso optamos por utilizar la autenticación vía certificado. La idea de este tutorial es reproducir los mismos pasos que he usado yo para poder usar este certificado.
 
 El objetivo es conseguir recuperar este secreto desde keyvault:
 
@@ -78,4 +78,4 @@ Y este es el resultado:
 
 Voilá.
 
-Espero que esto os haya servido :) Para cualquier duda o sugerencia podeis contactarme por twitter o email.
+Espero que esto os haya servido :) Para cualquier duda o sugerencia podéis contactarme por twitter o email.

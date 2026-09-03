@@ -5,9 +5,9 @@ title = "Jugando con Data Factory"
 tags = ["azure"]
 +++
 
-Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo habia usado para algunas migraciones de datos.
+Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo había usado para algunas migraciones de datos.
 
-Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitabamos simplificar la solución implementada para migrar datos.
+Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitábamos simplificar la solución implementada para migrar datos.
 
 Una representación sencilla de la arquitectura actual sería:
 
@@ -15,13 +15,13 @@ Una representación sencilla de la arquitectura actual sería:
 
 En un flujo muy sencillo sería esto:
 1. La etl escribe un fichero csv con spark en un directorio de un blob storage.
-2. La primera function filtra los ficheros de spark que no son part- y se encarga de notificar a una function que actua de gateway para el batch con que fichero queremos enviar, el nombre original, el path y el nombre que queremos darle.
+2. La primera function filtra los ficheros de spark que no son part- y se encarga de notificar a una function que actúa de gateway para el batch con qué fichero queremos enviar, el nombre original, el path y el nombre que queremos darle.
 3. Esta function de gateway se encarga de realizar las llamadas necesarias a la api de Azure para generar una tarea en el batch.
 4. El batch se encarga de comprimir el fichero y enviarlo al sftp del cliente, recuperando las credenciales según el tipo de fichero que se trate. 
 
 Este proceso nos permitía trabajar con dos versiones del proyecto en lo que hacíamos la migración a la nueva versión. Ahora que la nueva versión ya está consolidada y hemos conseguido además que el cliente utilice un formato de compresión que podemos escribir directamente desde spark sin recurrir al batch, es el momento de cambiar la arquitectura de transferencia de datos.
 
-Pues todas esta arquitectura se ha simplificado en: **Data Factory.**
+Pues toda esta arquitectura se ha simplificado en: **Data Factory.**
 
 ![Arquitectura actual](/images/data-factory/simplified-architecture.png)
 
@@ -77,7 +77,7 @@ Configuramos dos datasets, uno de origen asociado al storage que reciba dos par�
 
 Y otro de sink. Sin parámetros.
 
-Configuramos la acitvity de copy data con ambos y estaría casi todo, nos falta saber que fichero queremos leer. Marcamos la opción en el source de 'File path in dataset' y nos dedicamos a configurar dos parámetros para la pipeline que usaremos aquí.
+Configuramos la activity de copy data con ambos y estaría casi todo, nos falta saber qué fichero queremos leer. Marcamos la opción en el source de 'File path in dataset' y nos dedicamos a configurar dos parámetros para la pipeline que usaremos aquí.
 
 ```json
         "parameters": {
@@ -90,7 +90,7 @@ Configuramos la acitvity de copy data con ambos y estaría casi todo, nos falta 
         }
 ```
 
-La idea es que esta pipeline la dispare un blob trigger asociado al storage. Este blob trigger presenta dos parametros de folderPath y fileName. 
+La idea es que esta pipeline la dispare un blob trigger asociado al storage. Este blob trigger presenta dos parámetros de folderPath y fileName. 
 
 ```
 sourcePath - @trigger().outputs.body.folderPath
@@ -102,7 +102,7 @@ Ahora configuraremos el blob trigger. Añadimos un sufijo para que no nos molest
 ![Arquitectura actual](/images/data-factory/trigger-conf.png)
 
 
-Ya tenemos nuestra pipeline en marcha, si subimos un fichero podremos monitorizar como este se envia al ftp.
+Ya tenemos nuestra pipeline en marcha, si subimos un fichero podremos monitorizar cómo este se envía al ftp.
 
 
 Sin embargo, antes comenté que dependiendo del fichero tenía que usar unas credenciales u otras. Y aquí es donde la cosa se complica
@@ -111,7 +111,7 @@ Para que entendamos el problema, quiero que el fichero que acabe en **PL_POC.csv
 
 Así que necesitamos hacer dos cosas, primero tenemos que parametrizar el linked service del ftp para que acepte parámetros, y segundo, tenemos que buscar las credenciales que corresponden.
 
-Para lo primero tenems que hacer uso de las dynamic properties de los linked services, cuyo problema es que solo se puede hacer directamente desde el json, no tiene ayuda visual como el resto. Dejo aquí un json de ejemplo:
+Para lo primero tenemos que hacer uso de las dynamic properties de los linked services, cuyo problema es que solo se puede hacer directamente desde el json, no tiene ayuda visual como el resto. Dejo aquí un json de ejemplo:
 
 ```json
 {
@@ -146,7 +146,7 @@ Para lo primero tenems que hacer uso de las dynamic properties de los linked ser
 ```
 Como vemos declaramos un parámetro en la sección de parameters y lo referenciamos usando el **@linkedService()**
 
-Ahora podemos ponerle un parámetro a nuestro dataset de sink y pasarselo al linked service:
+Ahora podemos ponerle un parámetro a nuestro dataset de sink y pasárselo al linked service:
 
 ![Linked Service Param in Sink](/images/data-factory/linkedservice-param.png)
 
@@ -183,7 +183,7 @@ Ahora en el output del filter tenemos solo los elementos que han pasado el crite
 
 ```
 
-Como vemos en el resultado del filtro tenemos acceso a un objeto que tiene un valor númerico con el número de resultados que han pasado el filtro.
+Como vemos en el resultado del filtro tenemos acceso a un objeto que tiene un valor numérico con el número de resultados que han pasado el filtro.
 
 Ahora podemos añadir un if que se encargue de validar de que haya un resultado, quedando así la pipeline:
 
@@ -191,7 +191,7 @@ Ahora podemos añadir un if que se encargue de validar de que haya un resultado,
 
 Ahora, como último paso me he encontrado con una degradación del rendimiento, en la solución creada en Azure Batch el tiempo estimado para enviar 2GB era de ~30 minutos. En mi primera prueba, he acabado tardando 2 horas aproximadamente.
 
-Hay una sección dedicada a esto en la documentación de microsoft. Básicamente monitorzando la actividad me di cuenta de que el problema estaba en el sink write, y recurriendo a esta guia de microsoft movi el integration runtime de región a East US, donde estaba alojado el sftp de destino.
+Hay una sección dedicada a esto en la documentación de microsoft. Básicamente monitorizando la actividad me di cuenta de que el problema estaba en el sink write, y recurriendo a esta guía de microsoft moví el integration runtime de región a East US, donde estaba alojado el sftp de destino.
 
 ¿El resultado? Un tiempo de 25 minutos, mejor que en mi solución del batch.
 

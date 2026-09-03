@@ -1,13 +1,13 @@
 +++
 Description = ""
 date = "2022-07-25T07:28:32Z"
-title = "Pusing data to tinybird for free"
+title = "Pushing data to tinybird for free"
 tags = ["python"]
 +++
 
 So my azure subscription expired and I ended up losing the function I was using to feed my real-time data on analytics (part of the [Transportes Insulares de Tenerife SA](https://github.com/adrianabreu/titsa-gtfs-api) analysis I was making). 
 
-And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a quest and a post. So, it was quite straightforward.
+And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a request and a post. So, it was quite straightforward.
 
 **Note: I tried to make this using a shell script and I even parse part of the XML answer but boy, I needed to add minutes to a timestamp and that was screaming how a bad idea this was**.
 
@@ -78,7 +78,7 @@ poetry export -f requirements.txt --output requirements.txt
 pip3 install -r requirements.txt --target load_realtime
 ```
 
-Then we can use the inbuilt zipapp for generating that .py
+Then we can use the inbuilt zipapp for generating that .pyz
 
 `python3 -m zipapp load_realtime`
 

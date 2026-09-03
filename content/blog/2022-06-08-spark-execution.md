@@ -13,7 +13,7 @@ Transformations are operations on top of the data that modify the data but do no
 
 Actions are responsible for triggering computations and delimiting a job (you get a job per action), which means that the workers must perform some action and yield the result back to the driver, for example, triggering a count, collecting the data, or writing the data.
 
-Now that we know that we know that the typical DE code would be like this:
+Now that we know that the typical DE code would be like this:
 
 1. Read
 2. Select
@@ -69,12 +69,12 @@ QUERY -> UNRESOLVED LOGICAL PLAN --> LOGICAL PLAN --> OPTIMIZED LOGICAL PLAN -> 
 
 It converts the query into a tree which we can call the **unresolved logical plan**.
 
-That plain is validated against the metadata catalog and it checks that all the column exists and there are no typos. As result, we get the **logical plan**.
+That plan is validated against the metadata catalog and it checks that all the columns exist and there are no typos. As a result, we get the **logical plan**.
 
-Then using the engine rules that plan is rewrote as an **optimized logical plan**.
+Then using the engine rules that plan is rewritten as an **optimized logical plan**.
 
-That plan can be executed in several ways physically. So we will get a **physical plan** for each way than will be evaluated against a cost model. The best cost model will be the **selected physical plan.**
+That plan can be executed in several ways physically. So we will get a **physical plan** for each way that will be evaluated against a cost model. The best cost model will be the **selected physical plan.**
 
-Usually, that was the end of the cycle but with spark 3.0 there is also a new feature called **Adaptative Query Executions** that allows the code to use runtime statistics and reevaluated the logical plan considering this (for example is there are skew joins).
+Usually, that was the end of the cycle but with spark 3.0 there is also a new feature called **Adaptive Query Execution** that allows the code to use runtime statistics and reevaluate the logical plan considering this (for example if there are skew joins).
 
 We can get the logical plan programmatically for an execution using the **explain** method on a dataframe call.

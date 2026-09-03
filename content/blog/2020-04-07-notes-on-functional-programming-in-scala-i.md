@@ -7,13 +7,13 @@ tags = ["scala"]
 
 Hace unos días pude comprarme el [libro de Paul Chiusano y Rúnar Bjarnason: Functional Programming in scala](https://www.amazon.es/Functional-Programming-Scala-Paul-Chiusano/dp/1617290653) y no puedo estar más contento con él.
 
-Como ya es costumbre, aprovecho para dejar mis notas sobre el libro en el blog. No se trata de un resumen del mismo sino curiosidades que sé que volveré a consultar en un futuro. Intentaré que no queden post excesivamente largos haciendo un por capítulo. Igualmente, recomiendo a todo el mundo adquirir "el libro rojo de Scala" y echarle un vistazo.
+Como ya es costumbre, aprovecho para dejar mis notas sobre el libro en el blog. No se trata de un resumen del mismo sino curiosidades que sé que volveré a consultar en un futuro. Intentaré que no queden posts excesivamente largos haciendo uno por capítulo. Igualmente, recomiendo a todo el mundo adquirir "el libro rojo de Scala" y echarle un vistazo.
 
 ## Getting started with functional programming
 
 ### Loops as functions
 
-La idea de mantener todo como una función es permitir hacer las composiciones y la testabilidad a lo largo del código, para ello se suele crear un función interna llamada *loop* o *go* por convenio que se encargará de hacer el bucle. 
+La idea de mantener todo como una función es permitir hacer las composiciones y la testabilidad a lo largo del código, para ello se suele crear una función interna llamada *loop* o *go* por convenio que se encargará de hacer el bucle. 
 
 Aprovecho para dejar el ejemplo más común de recursividad y así vemos la diferencia de hacerlo como un bucle interno, el factorial.
 
@@ -38,14 +38,14 @@ def factorial(n: Int): Int = {
 {{</ highlight >}}
 
 Como vemos, la función de loop interna se asemeja mucho a un bucle normal. Y la diferencia
-con el factorial normal es, que el factorial normal necesita llegar hasta final para resolver la cascada de llamadas mientras que loop se resuelve sus parámetros en cada iteración.
+con el factorial normal es, que el factorial normal necesita llegar hasta el final para resolver la cascada de llamadas mientras que loop se resuelve sus parámetros en cada iteración.
 
 **Tail call optimisation**: Uno de los mayores problemas de la recursividad es que al ser necesario mantener el stack de llamadas de la función para valores muy grandes podemos acabar en un stackoverflow error.
-Cuando el compilador detecta que las llamadas recursivas se hacen al final, es capaz de convertirlo en bucles iterativos que no requieren mantener el stack. Si queremos forzar una función como recursiva y que el compilador falle si no lo es podemos usar la anotación *tailrec*. La verdad es que detectar esto en casos complejos, es realmente dificil y un post muy interesante sobre eso es [este](https://blog.richdougherty.com/2009/04/tail-calls-tailrec-and-trampolines.html).
+Cuando el compilador detecta que las llamadas recursivas se hacen al final, es capaz de convertirlo en bucles iterativos que no requieren mantener el stack. Si queremos forzar una función como recursiva y que el compilador falle si no lo es podemos usar la anotación *tailrec*. La verdad es que detectar esto en casos complejos, es realmente difícil y un post muy interesante sobre eso es [este](https://blog.richdougherty.com/2009/04/tail-calls-tailrec-and-trampolines.html).
 
 ### Higher-order Functions
 
-Este concepto siempre me había resultado difícil de entender en el mundo de Redux, pero la verdad es que en Scala es muy intuitivo. Las HoF son functiones que aceptan funciones como parámetros. En Scala es muy intuitivo declarar una función como párametro. Por ejemplo pongamos que queremos validar un "predicado" para numeros enteros, el tipo del predicado sería Int => Boolean. Y una función de comprobación podría ser:
+Este concepto siempre me había resultado difícil de entender en el mundo de Redux, pero la verdad es que en Scala es muy intuitivo. Las HoF son funciones que aceptan funciones como parámetros. En Scala es muy intuitivo declarar una función como parámetro. Por ejemplo pongamos que queremos validar un "predicado" para números enteros, el tipo del predicado sería Int => Boolean. Y una función de comprobación podría ser:
 
 {{< highlight scala >}}
 
@@ -53,11 +53,11 @@ def check(n: Int, p: Int => Boolean): Boolean = p(n)
 
 {{</ highlight >}}
 
-**Nota**: Es común encontrarse con nombres de una sola letra como f,g o h para los parámetros de las HoF, esto es porque se supone que la función no sabe nada de lo que hace el parámetros, solo de su tipo.
+**Nota**: Es común encontrarse con nombres de una sola letra como f,g o h para los parámetros de las HoF, esto es porque se supone que la función no sabe nada de lo que hace el parámetro, solo de su tipo.
 
 ### Anonymous functions or literal functions
 
-El uso de las HoF se vería bastante limitado si tuviesemos que pasar funciones funciones ya existentes. En base al ejemplo anterior:
+El uso de las HoF se vería bastante limitado si tuviésemos que pasar funciones ya existentes. En base al ejemplo anterior:
 
 {{< highlight scala >}}
 

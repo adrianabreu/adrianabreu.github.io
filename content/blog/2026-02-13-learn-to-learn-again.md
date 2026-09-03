@@ -15,21 +15,21 @@ Las pequeñas funcionalidades que iban saliendo para permitir el 2-way (to git a
 
 Mientras en twitter la gente construía prototipos con supabase en un fin de semana y sacaban pecho, mi trabajo era a grosso modo, "achicar" agua del barco.
 
-Pasé semanas luchando para estandarizar el proyecto, encontrando errores criticos como filtrar las credenciales de supabase al navegador o renderizar 300k filas en cliente y causar un out of memory. 
+Pasé semanas luchando para estandarizar el proyecto, encontrando errores críticos como filtrar las credenciales de supabase al navegador o renderizar 300k filas en cliente y causar un out of memory. 
 
-No es que me molesten estos errores, me molesta la capacidad de generarlos recurremente y la falta del bucle: ha pasado esto, aprendemos, seguimos.
+No es que me molesten estos errores, me molesta la capacidad de generarlos recurrentemente y la falta del bucle: ha pasado esto, aprendemos, seguimos.
 
-Con cursor la cosa mejoró bastante, primero simplemente añadiendo el contexto de los fichero de referencia acabé con un flujo bastante sólido. Mis chats eran de una longitud pequeña y la velocidad de crucero se alcanzó rápido. El único drawback era que:
-A) Las cosas no se hacian siempre igual 
+Con cursor la cosa mejoró bastante, primero simplemente añadiendo el contexto de los ficheros de referencia acabé con un flujo bastante sólido. Mis chats eran de una longitud pequeña y la velocidad de crucero se alcanzó rápido. El único drawback era que:
+A) Las cosas no se hacían siempre igual 
 B) A veces hacía algo mal y no había forma de evitarlo
 
 Refinando rules se acabó ese problema. No estuvo nada mal.
 
 NextJS no me acaba de encajar, especialmente para una aplicación intensiva en formularios. En el código generado por v0 el 90% era "use client" y poca estandarización.
 
-Por otro lado better-auth y drizzle fueron una absoluta pasada. No puedo dejar de recomendarlas y pensar que era el batteries powered que necesitaba.
+Por otro lado better-auth y drizzle fueron una absoluta pasada. No puedo dejar de recomendarlas y pensar que era el batteries included que necesitaba.
 
-Pero en definitiva, mi cruce con el AI generated code fue una cruzada intensiva y frustante que me ha hecho muy escéptico de todo. 
+Pero en definitiva, mi cruce con el AI generated code fue una cruzada intensiva y frustrante que me ha hecho muy escéptico de todo. 
 
 Pero un vídeo hace poco hablaba de usar un LLM para revisar el aprendizaje de un lenguaje y la verdad es que me gustaría incluir Rust en mi toolkit de 2026. Primero porque creo que en un futuro mediano será relevante, segundo porque en la apuesta de duckdb vs rust, me interesa más la aproximación estilo lenguaje como datafusion que la aproximación de puro SQL. (Y ojo, que este año tengo planes de probarlo bien).
 

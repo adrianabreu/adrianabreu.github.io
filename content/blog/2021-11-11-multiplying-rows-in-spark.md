@@ -15,7 +15,7 @@ And we have an advertising campaign definition like this:
 | FakeBank002 | 40 | 20 |
 | FakeBank003 | 30 | 20 | 
 
-And then our BI teams defines the schema they want for their dashboards.
+And then our BI team defines the schema they want for their dashboards.
 
 | campaign_id | type | cash |
 | ----------- | ---- | ---- |
@@ -43,10 +43,10 @@ campaignDf
 )
 ```
 
-Well it does what we want but if we don't cache this, Spark will compute the same dataframe twice and it will dupllicate efforts and perform poorly. And well, we're not doing anything quite special with any of them, so... Let's rewrite it.
+Well it does what we want but if we don't cache this, Spark will compute the same dataframe twice and it will duplicate efforts and perform poorly. And well, we're not doing anything quite special with any of them, so... Let's rewrite it.
 
 We want to multiply our current rows, there is an operation that does it and that's the `explode`. 
-So what we need is to add a column with and array thas has both values and explode it.
+So what we need is to add a column with an array that has both values and explode it.
 
 ```campaignDf.withColumn("type", explode(array(lit("inviter"), lit("receiver"))))
 ```
@@ -62,7 +62,7 @@ So now we have duplicated our rows and have something like this:
 | FakeBank003 | inviter | 30 | 20 |
 | FakeBank003 | receiver | 30 | 20 |
 
-Now what remains is quite straight forward, we just need to pick one column or another based on the the type we have and we will get with the desired result. 
+Now what remains is quite straightforward, we just need to pick one column or another based on the type we have and we will get the desired result. 
 
 ```
 campaignDf

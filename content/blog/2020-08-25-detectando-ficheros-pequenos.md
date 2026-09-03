@@ -1,19 +1,19 @@
 +++
 Description = ""
 date = "2020-08-25T17:22:32Z"
-title = "Detectando ficheros pequenos Spark"
+title = "Detectando ficheros pequeños Spark"
 tags = ["spark"]
 +++
 
-Uno de los mayores problemas de rendimiento que podemos encontrar en los datalake es tener que mover una enorme cantidad de ficheros pequeños, por el overhead que eso representa en las transacciones. 
-Este post de databricks recomendada https://forums.databricks.com/questions/101/what-is-an-optimal-size-for-file-partitions-using.html que se crearan ficheros de 1GB parquet.
+Uno de los mayores problemas de rendimiento que podemos encontrar en los datalakes es tener que mover una enorme cantidad de ficheros pequeños, por el overhead que eso representa en las transacciones. 
+Este post de databricks recomienda https://forums.databricks.com/questions/101/what-is-an-optimal-size-for-file-partitions-using.html que se crearán ficheros de 1GB parquet.
 
-Sin embargo mucha gente no sabe como detectar esto. Hace poco estuve jugando con un notebook y usando simplemente las herramientas del dbutils pude clasificar los ficheros que tenia en las entidades del datalake en múltiples categorías, así podría estimar cuantos ficheros había en un rango de tiempo.
+Sin embargo mucha gente no sabe cómo detectar esto. Hace poco estuve jugando con un notebook y usando simplemente las herramientas del dbutils pude clasificar los ficheros que tenía en las entidades del datalake en múltiples categorías, así podría estimar cuántos ficheros había en un rango de tiempo.
 
 Lo que hice fue clasificar los ficheros en tres categorías:
 
 - Pequeños: Serían aquellos ficheros inferiores a 10MB.
-- Mediamos: Aquellos entre 10MB y 30MB.
+- Medianos: Aquellos entre 10MB y 30MB.
 - Grandes: Superiores a 30MB.
 
 Nota: Este ajuste se hizo en base al tipo de dato que se trataba.
@@ -61,7 +61,7 @@ object EntityFilesInfo {
 
 **¡No os olvidéis de poner el path de datalake que corresponda así como la estructura que mejor se ajuste a vuestras entidades!**
 
-Como veis es muy sencillo, nuestra entidad está particionada por días y lo único que hacemos es recorrer cada uno de los path que generamos a partir de un rango temporal. Así, contamos cuantos ficheros hay de cada tipo. Además se hace una pequeña validación para que no haya problemas de encontrar algún path inválido.
+Como veis es muy sencillo, nuestra entidad está particionada por días y lo único que hacemos es recorrer cada uno de los path que generamos a partir de un rango temporal. Así, contamos cuántos ficheros hay de cada tipo. Además se hace una pequeña validación para que no haya problemas de encontrar algún path inválido.
 
 Un ejemplo de uso, sería este:
 
@@ -75,7 +75,7 @@ Y este sería su output:
 res12: FilesCategory = Small: 52 Medium: 34 Big: 105, percentage of files smaller than 30mb is 45 %
 ```
 
-Y ahora que hemos detectado el problema, simplemente tenemos que "compactar" estos ficheros. Para ello nos basta simplemente con leer las carpetas y repartir los datos de forma balanceada. Para esto podemos usar na función de ventana que se encargue de hacer shuffling.
+Y ahora que hemos detectado el problema, simplemente tenemos que "compactar" estos ficheros. Para ello nos basta simplemente con leer las carpetas y repartir los datos de forma balanceada. Para esto podemos usar una función de ventana que se encargue de hacer shuffling.
 
 ```scala
 
@@ -101,6 +101,6 @@ df
 No hay mucho que explicar, seleccionamos los datos y los distribuimos con un row_number y un repartition. Esto nos generará dataframes balanceados que guardaremos en otro sitio.
 
 Es recomendable hacerlo así para validar la integridad de los datos, luego podremos hacer un swap y un
-`msck repair`para dejar la tabla funcioando de nuevo.
+`msck repair`para dejar la tabla funcionando de nuevo.
 
 Igualmente si tenemos delta, podemos hacer un **vacuum** que hará el mantenimiento del datalake automáticamente: https://docs.delta.io/latest/delta-utility.html#vacuum

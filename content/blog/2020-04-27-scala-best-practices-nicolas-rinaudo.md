@@ -16,7 +16,7 @@ Por supuesto siempre recomiendo ver la charla, pero he querido condensar (aún m
 def asOption[A](a: A) = Some(a)
 {{</ highlight >}}
 
-Un método como este, si va a ser público, debería tener especificado el tipo que devuelve, porque el compilador, en vez de inferir que es un Option[A] va a inferior que su tipo es Some[A] y aunque no es gran cosa esto (Some es un subtype de Option) un cambio menor puede romper el contrato de una librería.
+Un método como este, si va a ser público, debería tener especificado el tipo que devuelve, porque el compilador, en vez de inferir que es un Option[A] va a inferir que su tipo es Some[A] y aunque no es gran cosa esto (Some es un subtype de Option) un cambio menor puede romper el contrato de una librería.
 
 ## Sealed traits
 
@@ -26,7 +26,7 @@ sealed trait Foo
 class Bar extends Foo
 {{</ highlight >}}
 
-Cuando definimos un sealed trait específicamos que todo subtipo directo estará especificado en el mismo fichero. El problema es que Bar es una class, y se puede heredar desde cualquier otro lugar, lo cual puede dar un comportamiento inesperado. La solución a esto es hacer que Bar sea final o sealed.
+Cuando definimos un sealed trait especificamos que todo subtipo directo estará especificado en el mismo fichero. El problema es que Bar es una class, y se puede heredar desde cualquier otro lugar, lo cual puede dar un comportamiento inesperado. La solución a esto es hacer que Bar sea final o sealed.
 
 
 {{< highlight scala >}}
@@ -48,13 +48,13 @@ object Status {
 }
 {{</ highlight >}}
 
-Este código parecer perfectamente razonable, el problema es que si creamos una lista
+Este código parece perfectamente razonable, el problema es que si creamos una lista
 
 {{< highlight scala >}}
 List(Status.Ok, Status.Nok)
 {{</ highlight >}}
 
-En vez de obtener el tipo List[Status] obtenemos un tipo mucho más complejo, y este tipo ocurre porque ambos miembros son case object, asi que cuando el compilador busca los tipos más comunes, encuentra todos esos tipos. La solución sería hacer que el trait herede de ambos, para ser el tipo más cercano en la jerarquía. Así evitamos que detalles de implementación lleguen al usuario.
+En vez de obtener el tipo List[Status] obtenemos un tipo mucho más complejo, y este tipo ocurre porque ambos miembros son case object, así que cuando el compilador busca los tipos más comunes, encuentra todos esos tipos. La solución sería hacer que el trait herede de ambos, para ser el tipo más cercano en la jerarquía. Así evitamos que detalles de implementación lleguen al usuario.
 
 {{< highlight scala >}}
 sealed trait Status extends Product with Serializable
@@ -76,7 +76,7 @@ class Bar(i: Int, s: String) extends Foo(i)
 new Bar(1, "foo") == new Bar(1, "bar") // true
 {{</ highlight >}}
 
-Este ejemplo describe un comportamiento muy muy interesante y que está relacionado con que las case classes deben ser final. Al crear una case class se sobreescribe el método equals y esto hace que la clase Bar que exiente de Foo, tenga el método equals de la case class Foo, haciendo que cuando comparemos Bar realmente estemos comaprando Foo.
+Este ejemplo describe un comportamiento muy muy interesante y que está relacionado con que las case classes deben ser final. Al crear una case class se sobreescribe el método equals y esto hace que la clase Bar que extiende de Foo, tenga el método equals de la case class Foo, haciendo que cuando comparemos Bar realmente estemos comparando Foo.
 
 ## Exceptions
 
@@ -86,7 +86,7 @@ def parseInt(str: String): Int = str.toInt
 
 {{</ highlight >}}
 
-Las excepciones no son referential transparent, con lo cual no debemos lanzarlas. Si es posible se recomienda utilizar las clases Either (para computaciones que pueden fallar) Option (para tratar valores que pueden no existir) y si hay que utilizar excepciones, utilizar Try.
+Las excepciones no son referentially transparent, con lo cual no debemos lanzarlas. Si es posible se recomienda utilizar las clases Either (para computaciones que pueden fallar) Option (para tratar valores que pueden no existir) y si hay que utilizar excepciones, utilizar Try.
 
 ## Errors
 
@@ -113,6 +113,6 @@ is.map(n => return n + 1)
 
 {{</ highlight >}}
 
-Este ejemplo es realmente complicado de enseñar, se desrecomienda usar return proqeu genera error a la hora de inferir los tipos en el compilador, el codigo de arriba genera un extraño bucle de List[Int] -> Int -> List[Nothing] -> Int -> List[Nothing] -> Int... 
+Este ejemplo es realmente complicado de enseñar, se desrecomienda usar return porque genera error a la hora de inferir los tipos en el compilador, el código de arriba genera un extraño bucle de List[Int] -> Int -> List[Nothing] -> Int -> List[Nothing] -> Int... 
 
-Estos han sido los detalles que más me han gustado y parecido relevantes de la charla, espero que alguien lo encuentro tan útil como yo :)
+Estos han sido los detalles que más me han gustado y parecido relevantes de la charla, espero que alguien lo encuentre tan útil como yo :)

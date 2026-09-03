@@ -12,7 +12,7 @@ I had hoped for a more robust product that would align with our needs. Previousl
 To summarize a tale of horror:
 * The scalability of KSQL clusters proved to be a significant issue. Increasing CSUs required recreating the cluster, resulting in the loss of all created tables and streams.
 
-* KSQL **always** needs written permission on the schema registry. All my queries used a predefined schema, so it didn't need it. Still, it's mandatory. If you fuck up the query it will overwrite the schema.
+* KSQL **always** needs write permission on the schema registry. All my queries used a predefined schema, so it didn't need it. Still, it's mandatory. If you fuck up the query it will overwrite the schema.
 
 * You can't delete dependent streams in cascade. You must do this manually.
 
@@ -26,4 +26,4 @@ It's well announced that now confluent is working in [flink](https://www.conflue
 
 Overall, my preference still lies with Spark for this task, and my experience with ksql has been quite disappointing.
 
-UPDATE Narch 2024: https://www.confluent.io/es-es/blog/serverless-flink-confluent-cloud-generally-available/
+UPDATE March 2024: https://www.confluent.io/es-es/blog/serverless-flink-confluent-cloud-generally-available/

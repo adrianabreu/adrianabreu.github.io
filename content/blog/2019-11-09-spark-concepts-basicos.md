@@ -5,18 +5,18 @@ title = "Conceptos básicos de Spark"
 tags = ["spark"]
 +++
 
-**Nota del autor**: Todos los contenidos de este artículo son extractos del libro "The Data Engineer's Guide to Apache Spark" que puedes descargar desde la pagina de databricks: https://databricks.com/lp/ebook/data-engineer-spark-guide 
+**Nota del autor**: Todos los contenidos de este artículo son extractos del libro "The Data Engineer's Guide to Apache Spark" que puedes descargar desde la página de databricks: https://databricks.com/lp/ebook/data-engineer-spark-guide 
 
  
 ## Preludio: 
 
  
 ### Cluster: 
-Un cluster no es más que un conjunto de máquinas trabajando de forma coordinada. Un cluster de Spark se compone de nodos. Uno actúa como DRIVER y es el punto de entrada para el código del usuario. Los otros actúan como EXECUTOR que seran los encargados de realizar las operaciones. 
+Un cluster no es más que un conjunto de máquinas trabajando de forma coordinada. Un cluster de Spark se compone de nodos. Uno actúa como DRIVER y es el punto de entrada para el código del usuario. Los otros actúan como EXECUTOR que serán los encargados de realizar las operaciones. 
     
 
 ### Spark Session: 
-Es el objeto que tenemos para controlar nuestra aplicación de Spark. En Scala la variable "spark" representa este valor. Podemos generar esta sesión de SparkSession a traves de un "builder". (Aquí podremos inyectar configuraciones, etcétera).
+Es el objeto que tenemos para controlar nuestra aplicación de Spark. En Scala la variable "spark" representa este valor. Podemos generar esta sesión de SparkSession a través de un "builder". (Aquí podremos inyectar configuraciones, etcétera).
 
 **Nota**: Spark Session apareció como estándar en Spark 2.0, antes de esto se utilizaba un "Spark Context" que nos permitía solamente crear RDD's. Si queríamos hacer algo con sql había que instanciar un sqlContext, para hive un hiveContext...  Para más información, este artículo lo describe muy bien: https://medium.com/@achilleus/spark-session-10d0d66d1d24 
 
@@ -41,7 +41,7 @@ Son la primera aproximación que se hizo para computar datos de forma distribuid
  
 
 ### Particiones: 
-A diferencia de una partición de Hive (una carpeta con datos que podemos "esquivar" al hacer consultas) estas particiones son trozos de datos. Una serie de filas que residen en la misma máquina fisica. Para ajustar el numero de particiones disponemos de los métodos repartition y coalesce. La información sobre el impacto que tiene esto puede ver en Conceptos de Ejecución -> Tareas.
+A diferencia de una partición de Hive (una carpeta con datos que podemos "esquivar" al hacer consultas) estas particiones son trozos de datos. Una serie de filas que residen en la misma máquina física. Para ajustar el número de particiones disponemos de los métodos repartition y coalesce. La información sobre el impacto que tiene esto puede verse en Conceptos de Ejecución -> Tareas.
     
 
 ### Transformaciones:  
@@ -57,13 +57,13 @@ Son las instrucciones que hacen que se computen las transformaciones previas.  L
 
  
 ### Jobs: 
-Una acción desencadena un job para computar las operaciones. No es mas que una unidad de organización lógica. 
+Una acción desencadena un job para computar las operaciones. No es más que una unidad de organización lógica. 
 
 ### Stages: 
-Son "pasos" en una ejecución, basicamente agrupan tareas y resolven dependencias entre sí.  
+Son "pasos" en una ejecución, básicamente agrupan tareas y resuelven dependencias entre sí.  
 
 ### Tasks: 
-Es la unidad de ejecución de cualquier worker y la que trabaja con los datos directamente haciendo uso de los recursos. Esta directamente relacionada con el concepto de partición.  
+Es la unidad de ejecución de cualquier worker y la que trabaja con los datos directamente haciendo uso de los recursos. Está directamente relacionada con el concepto de partición.  
 
  
 ## Extra

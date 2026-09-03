@@ -15,7 +15,7 @@ Hace unos meses fue el [Databricks Learning Festival]() donde por completar unos
 
 Por supuesto me dejo la parte divertida: mantener miles de millones de eventos diarios en kafka, hacer frameworks que imitaban a las delta live tables a menor coste y tunear hasta el mínimo detalle mientras se hacían miles de reportes sobre las tablas de billing.
 
-Ahora me encuentro con una docena de tecnologías nuevas que simplifican el trabajo, y con la necesidad de hacer muchas notas. El examen está actualizado en julio de 2026. Voy a usar databricks free en la medida de lo posible para intentar valida casi todos los conceptos. E intentaré publicar el repo con los ejercicios de ejemplo acompañando esto. 
+Ahora me encuentro con una docena de tecnologías nuevas que simplifican el trabajo, y con la necesidad de hacer muchas notas. El examen está actualizado en julio de 2026. Voy a usar databricks free en la medida de lo posible para intentar validar casi todos los conceptos. E intentaré publicar el repo con los ejercicios de ejemplo acompañando esto. 
 
 Para estudiar simplemente se coge la guia de referencia:
 - Developing Code for Data Processing using Python and SQL – 22%

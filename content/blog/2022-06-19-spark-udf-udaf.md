@@ -6,7 +6,7 @@ tags = ["spark"]
 aliases = ["/spark-certification/2022-06-19-spark-udf-udaf/", "/spark-certification/2022-06-19-spark-udf-udaf"]
 +++
 
-Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and return one or more columns.
+Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and returns one or more columns.
 
 When we have a function we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine so there's a little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result to the JVM.
 
@@ -38,12 +38,12 @@ Here we are defining the return type which is not necessary but is a best practi
 
 ## UDAF
 
-When dealing with aggregations we can also define functions to compute calculations over groups of input data. UDAF is only available on Scala and Java and is much more complicated than UDF. (please beware that there are udaf for datasets and dataframes).
+When dealing with aggregations we can also define functions to compute calculations over groups of input data. UDAF is only available on Scala and Java and is much more complicated than UDF. (please be aware that there are udaf for datasets and dataframes).
 
 First, we need to extend a base class known as **Aggregator**, and define three components:
 
 - IN type
-- BUFFer type
+- BUFFER type
 - OUT type
 
 Then we need to define the operations if it was a fold map operation, we need to define the initial value (aka method zero), the merge value, and the reduce value. 
@@ -102,7 +102,7 @@ object ElementWiseArraySum extends Aggregator[Seq[Int], Seq[Int], Seq[Int]] {
 spark.udf.register("elementWiseSum", functions.udaf(ElementWiseArraySum))
 ```
 
-The most complicated part to understand is the ExpressionEncoder. We need to provide an enconder for moving the data between the JVM and Spark. There are a series of encoders defined in the Encoder package but those are just primitive Scala types. We need to define an ExpressionEncoder for more complex types or a product type if we are talking about a case class.
+The most complicated part to understand is the ExpressionEncoder. We need to provide an encoder for moving the data between the JVM and Spark. There are a series of encoders defined in the Encoder package but those are just primitive Scala types. We need to define an ExpressionEncoder for more complex types or a product type if we are talking about a case class.
 
 Now we can use our udf:
 

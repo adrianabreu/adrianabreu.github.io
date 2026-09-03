@@ -5,7 +5,7 @@ title = "Reading firebase data"
 tags = ["databricks", "spark"]
 +++
 
-Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we use it to detect where the people left at the initial app wizard. (We could measure it).
+Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
 
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 
@@ -27,7 +27,7 @@ I prefer to extract the metadata from both tables and ensure that the events tab
 
 # Shifted hours 
 
-If you parse the timestamp of the rows you will find that for a given day there are two shifter hours from the day before, like:
+If you parse the timestamp of the rows you will find that for a given day there are two shifted hours from the day before, like:
 
 | hours | day |
 | ----- | --- |

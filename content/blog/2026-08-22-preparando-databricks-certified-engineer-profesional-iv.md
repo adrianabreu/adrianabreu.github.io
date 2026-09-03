@@ -5,7 +5,7 @@ title = "Preparando databricks certified engineer professional (V)"
 tags = ["databricks"]
 +++
 
-Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo más motivación. 
+Seguimos repasando y estudiando, ha habido drama con Snowflake, así que tengo más motivación. 
 
 
 ## Section 3: Data Transformation, Cleansing, and Quality
@@ -14,11 +14,11 @@ Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo m�
 Aquí voy a hablar de las reglas de oro:
 
 a) Lee lo mínimo indispensable. Si hay particiones, úsalas, si no necesitas una columna, no la leas.
-b) Rompe el plan una vez. Hubo un tiempo que vi abusacar del `.cache()`. La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché. 
+b) Rompe el plan una vez. Hubo un tiempo que vi abusar del `.cache()`. La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché. 
 c) Esto es programación funcional, componer es ganar. 
 d) Ordena solo si lo necesitas, que no es gratis, leñe, que tiras un shuffle. 
 
-Aprovecho para hablar de un código manual algo curioso que es cuando tenemos que unir unos datos que están muy desbalanceados (skewed). Hay una técnica llamada salting que lo que hace es "encajar" en n buckets conocidos los datos para que esten  uniformemente distribuidos.
+Aprovecho para hablar de un código manual algo curioso que es cuando tenemos que unir unos datos que están muy desbalanceados (skewed). Hay una técnica llamada salting que lo que hace es "encajar" en n buckets conocidos los datos para que estén uniformemente distribuidos.
 ```python
 events = spark.createDataFrame([
     (1, "bot_user_123", "click", "2024-01-01"),
@@ -48,7 +48,7 @@ result = events_salted.join(
 
 Con esto nos aseguramos que los datos se distribuyen uniformemente. 
 
-Otra cosa a nombrar aquí son los `HINTS` son indicaciones que podemos darle al planificador para mejorar el rendimiento de algunas operaciones. Algunos pernmiten controlar el output de particiones como:
+Otra cosa a nombrar aquí son los `HINTS`: son indicaciones que podemos darle al planificador para mejorar el rendimiento de algunas operaciones. Algunos permiten controlar el output de particiones como:
 
 ```sql
 SELECT /*+ COALESCE(3) */ * FROM t;
@@ -57,7 +57,7 @@ SELECT /*+ REPARTITION_BY_RANGE(c) */ * FROM t;
 SELECT /*+ REBALANCE */ * FROM t;
 ```
 
-Otros son estan destinados al os join, como es el caso de "broadcast" que nos permite distribuir un dataset peqeuño entre todos los ejecutores para que no haya que mover los datos del grande:
+Otros están destinados a los join, como es el caso de "broadcast" que nos permite distribuir un dataset pequeño entre todos los ejecutores para que no haya que mover los datos del grande:
 
 ```sql
 SELECT /*+ BROADCAST(t1) */ * FROM t1 INNER JOIN t2 ON t1.key = t2.key;
@@ -67,9 +67,9 @@ Podemos indicarle también que use otros tipos de join como `SHUFFLE_REPLICATE_N
 
 Pero estos join solo aplican en el caso de join directo, no join que tienen condiciones como `customer_date between promotion_start and promotion_end` (point in interval) , p1.promotion_start < p2.promotion_end and p2.promotion_start < p1.promotion_end.
 
-Existeu una optimizacion para cuando los join tienen valores numericos, de fecha o timestamp (y si son del mismo tipo), que lo que hace es distribuir los rangos en cubo para hacer una especie de salt. Esto se hace con el parametro: `SET spark.databricks.optimizer.autoRangeJoin.enabled = true;`
+Existe una optimización para cuando los join tienen valores numéricos, de fecha o timestamp (y si son del mismo tipo), que lo que hace es distribuir los rangos en cubo para hacer una especie de salt. Esto se hace con el parámetro: `SET spark.databricks.optimizer.autoRangeJoin.enabled = true;`
 
-Pero tambien se puede hacer con una query hint:
+Pero también se puede hacer con una query hint:
 
 ```sql
 SELECT /*+ RANGE_JOIN(points, 10) */ *
@@ -78,7 +78,7 @@ FROM points JOIN ranges ON points.p >= ranges.start AND points.p < ranges.end;
 
 # Develop a quarantining process for bad data with Lakeflow Spark Declarative Pipelines, or autoloader in classic jobs.
 
-Esto ya databricks da todo el material, somos meros hijos de tu trabajo. Aunque yo lo hacía mano con tablas `_failed`. 
+Esto ya databricks da todo el material, somos meros hijos de tu trabajo. Aunque yo lo hacía a mano con tablas `_failed`. 
 
 ![](https://docs.databricks.com/aws/en/assets/images/quarantine-flow-graph-76ab9bb57b6c26c3c5334b4193051d0f.png)
 
@@ -121,7 +121,7 @@ Aquí vemos que hay unas "expectations" que son reglas de calidad que se validan
 
 ![](https://docs.databricks.com/aws/en/assets/images/expectations-flow-graph-02ab5dd2011b18ad791c67c0e8449af6.png)
 
-A cada expectation le tenemos que dar un nombre y tiene que ser un codigo sql
+A cada expectation le tenemos que dar un nombre y tiene que ser un código sql
 
 ```sql
 CREATE OR REFRESH STREAMING TABLE customers(
@@ -129,7 +129,7 @@ CREATE OR REFRESH STREAMING TABLE customers(
 ) AS SELECT * FROM STREAM(datasets.samples.raw_customers);
 ```
 
-Sobre un registor que no satisfaga la condición podemos hacer varias cosas dependiendo del método que elijamos:
+Sobre un registro que no satisfaga la condición podemos hacer varias cosas dependiendo del método que elijamos:
 * warn (expect): se escribe en el target y se avisa en métrica. 
 * drop (expect_or_drop): no se escribe el registro pero se cuenta cuantos registros se dropean.
 * fail (expect_or_fail): falla el pipeline. 

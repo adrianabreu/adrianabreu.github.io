@@ -13,7 +13,7 @@ We also decided to embrace a 2 layer permission grant, using Access Roles (AR) a
 
 e.g the data engineering team with `FR_DATA_ENGINEERING` can have `AR_DB_BRONZE_READ`, `AR_DB_SILVER_READWRITE` and `AR_DB_GOLD_READWRITE`
 
-Conceptually it was a solid model, in fact it is recommend across internet, check:
+Conceptually it was a solid model, in fact it is recommended across internet, check:
 - https://docs.snowflake.com/en/user-guide/security-access-control-considerations#aligning-object-access-with-business-functions
 - https://select.dev/posts/snowflake-roles
 
@@ -21,14 +21,14 @@ Conceptually it was a solid model, in fact it is recommend across internet, chec
 
 # Future Grants
 
-Coming from Databricks I find quite hard to justify some decisions in snowflake, in fact future grants is one of them.
+Coming from Databricks I find it quite hard to justify some decisions in snowflake, in fact future grants is one of them.
 
 Usually if you define select on the container, you can see everything that exists within that container.
 
 In snowflake no, you can define select on all existing objects at some point, with
 `GRANT SELECT ON ALL TABLES IN SCHEMA d1.s1 TO ROLE r1;`
 
-But new created tables (like created from created and replace or swapped tables) won't have that permission. So you need to use futures.
+But newly created tables (like created from create or replace or swapped tables) won't have that permission. So you need to use futures.
 
 `GRANT SELECT ON FUTURE TABLES IN SCHEMA d1.s1 TO ROLE r1;`
 
@@ -80,7 +80,7 @@ When migrating users to the new terraform version my `default_secondary_roles` v
 
 I could take advantage of that for solving the future grant problem, users can be in both roles, and that means if the new ones are not properly provisioned we can fallback to the old roles managed by permifrost.
 
-I created a new warehouse, assign it to the new FR and told the user he can use it.
+I created a new warehouse, assigned it to the new FR and told the user he can use it.
 
 And suddenly he complains that he can't access the table.
 
@@ -88,7 +88,7 @@ I debugged everything, all containers have permission on the old role.
 
 I can select the wh, it works.
 
-And then a colleague suggest, may he be using a dashboard?
+And then a colleague suggested, may he be using a dashboard?
 
 And that's it
 

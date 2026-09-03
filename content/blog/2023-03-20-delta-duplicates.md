@@ -6,14 +6,14 @@ tags = ["databricks", "spark"]
 +++
 
 Long time without writing!
-On highlights: I left my job at **Schwarz It** in December last year, and now I'm a full-time employee at Wallbox! I'm really happy with my new job, and I've experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
+On highlights: I left my job at **Schwarz IT** in December last year, and now I'm a full-time employee at Wallbox! I'm really happy with my new job, and I've experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
 
 ## Context
 
 One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high, we are talking over 2 billion rows per day. So the analytic model doesn't handle that level of granularity. 
 The analyst created a table that will make a window of 5 minutes, select some specific sensors and write there those values as a column. To keep the data consistent they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place.
 
-And that was failing. I went there, saw the bug, fix it. And hell was unleashed.
+And that was failing. I went there, saw the bug, fixed it. And hell was unleashed.
 
 Suddenly there were dups in the table. 
 
@@ -29,7 +29,7 @@ Second, thanks to the metadata the rows were not _exactly_ identical, and I coul
 
 So I started to question myself, can delta cause duplicates?
 
-Seem so. [And with that in mind, I ran into the concept of non-deterministic ETLS](https://www.confessionsofadataguy.com/databricks-delta-lake-merge-duplicates-deterministic-vs-non-deterministic-etl/)
+Seem so. [And with that in mind, I ran into the concept of non-deterministic ETLs](https://www.confessionsofadataguy.com/databricks-delta-lake-merge-duplicates-deterministic-vs-non-deterministic-etl/)
 
 There are two delta passes, and the data has to be the same in both or duplicates will appear. (There is an inner and an outer join and both will be unioned).
 
@@ -37,7 +37,7 @@ But that cannot be possible. There wasn't anything that fragile in the code for 
 
 A single spill to the disk was causing the duplicates.
 
-In my case there was a quite complicated way of getting the **last** value of a group with involved collecting all of the values in an array, ordering them, and looking for element_at -1. I rewrote it as a window function for all the rows using the proper framing and the dups were gone.
+In my case there was a quite complicated way of getting the **last** value of a group which involved collecting all of the values in an array, ordering them, and looking for element_at -1. I rewrote it as a window function for all the rows using the proper framing and the dups were gone.
 
 I've just summarized days of breaking my head in front of the table.
 

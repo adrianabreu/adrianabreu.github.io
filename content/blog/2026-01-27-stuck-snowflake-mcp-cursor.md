@@ -5,7 +5,7 @@ title = "Stuck connecting snowflake integrated mcp and cursor"
 tags = ["snowflake"]
 +++
 
-Lately I'm not exactly enjoying my job. Snowflake step curve from a data engineer perspective is really hard.
+Lately I'm not exactly enjoying my job. Snowflake steep curve from a data engineer perspective is really hard.
 
 Yesterday my boss asked me to test the Snowflake integrated MCP from Cursor. He’d been looking into Snowflake OAuth access, so I went to check the resources. Once again—as of January 27th, 2026—the Terraform resource for this still doesn't exist (though the data source does, for some reason).
 
@@ -28,4 +28,4 @@ Snowflake rejects this because the URL must be https (or http if you toggle a sp
 
 I’ve written to support and I’ll probably post in the Snowflake community forum.
 
-Update 2026-01-28: Support says that the recommended pat is to use a PAT token, after complaining about the 24 hour token duration without a network policy and the fail to log in with it if you are not in the allowed list, their answer is to create a Service User and create PAts from it (current maximum is 15).
+Update 2026-01-28: Support says that the recommended path is to use a PAT token, after complaining about the 24 hour token duration without a network policy and the failure to log in with it if you are not in the allowed list, their answer is to create a Service User and create PATs from it (current maximum is 15).

@@ -9,7 +9,7 @@ I've been subscribed to https://www.dataengineeringweekly.com/p/data-engineering
 
 Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data and it was ok too.
 
-Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn't receive any update. I ran an optimization operation (the table tiny) and the metadata didn't update either.
+Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn't receive any update. I ran an optimization operation (the table is tiny) and the metadata didn't update either.
 
 I was looking for some "refresh metadata" alike and found this command: 
 ```MSCK REPAIR TABLE MY_TABLE SYNC METADATA```.

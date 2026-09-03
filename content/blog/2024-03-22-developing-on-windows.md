@@ -7,10 +7,10 @@ tags = ["spark", "scala"]
 
 Over the years, I've been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn't work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I'm looking at you, and it hurts).
 
-I've triend  Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I've heard of WSL2 and WSLg, I decided to give it another shot.
+I've tried  Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I've heard of WSL2 and WSLg, I decided to give it another shot.
 
 
-Here is my experience preparing my just formatted windows pc to work with sala and spark.
+Here is my experience preparing my just formatted windows pc to work with scala and spark.
 
 Installing WSL2: Enable WSL2 Feature: Open PowerShell in administrator mode and run the command `wsl --install`.
 

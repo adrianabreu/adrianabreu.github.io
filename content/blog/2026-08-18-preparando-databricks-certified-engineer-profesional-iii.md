@@ -25,9 +25,9 @@ Esto hace que estemos añadiendo de forma constante ficheros a la tabla, teniend
 
 Una mejora muy común es permitir el paralelo: `"spark.databricks.delta.vacuum.parallelDelete.enabled" to "true".`
 
-En features más avanzadas, tenemos el liquid clustering. Normalmente una tabla se balancea en tres aspectos: el particionado (cómo distribuimos los datos para que sean consistentes a medida que crezcan), la colocation (cómo usamos el zorder para redistribuir los datos dentro de los ficheros). Estas técnicas no son triviales, una tabla sobre particionada puede generar miles de ficheros pequeños y una tabla mal particionada puede causar particiones muy grandes y otras muy pequeñas.
+En features más avanzadas, tenemos el liquid clustering. Normalmente una tabla se balancea en tres aspectos: el particionado (cómo distribuimos los datos para que sean consistentes a medida que crezcan), la colocation (cómo usamos el zorder para redistribuir los datos dentro de los ficheros). Estas técnicas no son triviales, una tabla sobre-particionada puede generar miles de ficheros pequeños y una tabla mal particionada puede causar particiones muy grandes y otras muy pequeñas.
 
-El caso de [zorder](https://docs.databricks.com/aws/en/tables/data-skipping#delta-zorder) es aún más complejo, el zorder es una función que reescribe los datos para co-ubicarlos. Es una operación que intenta dejar ficheros balanceados en base a las columns que ponemos. Normalmente se utiliza una partición en combinación con ella:
+El caso de [zorder](https://docs.databricks.com/aws/en/tables/data-skipping#delta-zorder) es aún más complejo, el zorder es una función que reescribe los datos para co-ubicarlos. Es una operación que intenta dejar ficheros balanceados en base a las columnas que ponemos. Normalmente se utiliza una partición en combinación con ella:
 
 ```
 OPTIMIZE events
@@ -53,7 +53,7 @@ Disk Cache: En databricks si tienes que ir al storage a buscar un fichero parque
 DFP: Al margen del data skipping de antes, la idea del dynamic file pruning es extraer más datos del plan para poder filtrar dinámicamente. Un ejemplo es este, mandar un set a dos sitios para crear un filtro y no descartar los datos en el join.
 ![](https://www.databricks.com/wp-content/uploads/2020/04/blog-dynamic-file-pruning-4.png)
 
-AQE: Esta la crem de la crem, es básicamente rehacer el plan buscando optimizaciones a medida que tenemos más información. Cuando trabajamos con spark generamos un plan lógico que genera diversos modelos de coste que dan lugar al mejor plan físico (o el que se piensa que es mejor). ¿Pero y si a medida que avanzamos en el plan físico vemos problemas? AQE permite hacer mejoras automáticas como encontrar skew data, cambiar joins a broadcast joins, combinar partitions en tareas de un tamaño más razonable. [A leer](https://docs.databricks.com/aws/en/optimizations/aqe)
+AQE: Esta es la crème de la crème, es básicamente rehacer el plan buscando optimizaciones a medida que tenemos más información. Cuando trabajamos con spark generamos un plan lógico que genera diversos modelos de coste que dan lugar al mejor plan físico (o el que se piensa que es mejor). ¿Pero y si a medida que avanzamos en el plan físico vemos problemas? AQE permite hacer mejoras automáticas como encontrar skew data, cambiar joins a broadcast joins, combinar partitions en tareas de un tamaño más razonable. [A leer](https://docs.databricks.com/aws/en/optimizations/aqe)
 Data Skipping: Cuando escribimos en una tabla delta se guardan estadísticas por fichero (como parquet pero en general) donde se ponen máximos, mínimos, nulls y totales para intentar evitar ficheros irrelevantes.
 Si tenemos una tabla externa solo cogeremos las primeras 32 columnas (incluidos campos enlazados!)
 

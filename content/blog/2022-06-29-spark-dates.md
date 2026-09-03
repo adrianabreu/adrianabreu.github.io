@@ -30,14 +30,14 @@ amount = "amount"
 df = spark.createDataFrame(data, [ts, store_id, amount])
 ```
 
-We need to parse that data into a readable date as the first number is an epoch or _unix_time_. Using the function from_unixttime this is quite simple:
+We need to parse that data into a readable date as the first number is an epoch or _unix_time_. Using the function from_unixtime this is quite simple:
 
 ```python
 from pyspark.sql.functions import (from_unixtime, col)
 display(df.withColumn("date_parsed", from_unixtime(col(ts))))
 ```
 
-Not we need to perform different aggregations, we want the sum of the amount per store on:
+Now we need to perform different aggregations, we want the sum of the amount per store on:
 
 - Quarter of the year
 - Month

@@ -77,4 +77,4 @@ Aaaand
 
 It's really easy to use and I hope to dig a bit more into it in the future.
 
-If we wanted to add some column to an existing dataframe we could just use and **udf**.
+If we wanted to add some column to an existing dataframe we could just use an **udf**.

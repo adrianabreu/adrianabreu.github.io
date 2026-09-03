@@ -7,13 +7,13 @@ tags = ["spark", "sql"]
 
 A la hora de publicar reportes es común agrupar los datos por semanas. Otro motivo es alinearse con el negocio donde los cierres pueden producirse en días concretos, por ejemplo, un domingo. 
 
-En esos casos si tenemos los datos particionados por días nos interesa saber a que domingo correspondería cada uno de los datos.
+En esos casos si tenemos los datos particionados por días nos interesa saber a qué domingo correspondería cada uno de los datos.
 
 Los que venimos de otros entornos tendemos a pensar en esas complicadas librerías de fechas (moment.js, jodatime, etc). Incluso alguien podría pensar en extraer los datos del dataframe y procesarlo en local.
 
 Sin embargo, el coste de rendimiento de hacer un collect() es inviable y lo mejor que podemos hacer es aplicar una solución en spark sql.
 
-Como ejemplo, partadamos de que tenemos un dataframe muy sencillo.
+Como ejemplo, partamos de que tenemos un dataframe muy sencillo.
 
 ```scala
 val table = Seq[(String)](
@@ -32,14 +32,14 @@ El output esperado sería:
 | 2020-08-27 | 2020-08-30 |
 | 2020-09-06 | 2020-09-06 |
 
-La mejor forma de solucionr esto es utilizar una expresión de sql. 
+La mejor forma de solucionar esto es utilizar una expresión de sql. 
 
 ```scala
 import org.apache.spark.sql.functions.expr
 ```
 
 Ahora crearemos una nueva columna, y vamos a usar dos funciones, primero la función **dayofweek**
-que nos dará en número en que día de la semana estamos de 1 a 7. 
+que nos dará el número en qué día de la semana estamos de 1 a 7. 
 
 Y luego **date_add**, que nos permite añadir días a la fecha actual.
 

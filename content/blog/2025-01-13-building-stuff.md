@@ -14,7 +14,7 @@ I took advantage of a great Black Friday deal from [OVH](https://www.ovh.com/) t
 
 For guidance, I followed this excellent video tutorial by Dreams of Code: [Setting up a production ready VPS is a lot easier than I thought](https://www.youtube.com/watch?v=F-9KWQByeU0).
 
-**Disclaimer**: For a more accesible guide, check his source code on GitHub: [dreamsofcode-io/guestbook](https://github.com/dreamsofcode-io/guestbook)
+**Disclaimer**: For a more accessible guide, check his source code on GitHub: [dreamsofcode-io/guestbook](https://github.com/dreamsofcode-io/guestbook)
 
 Let's dive in.
 

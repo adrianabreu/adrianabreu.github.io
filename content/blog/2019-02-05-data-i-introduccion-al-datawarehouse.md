@@ -38,11 +38,11 @@ El resultado de esta transformación puede estar en tablas, pero no tiene por qu
 Por último, hay que cargar estos datos en las tablas dimensionales de cada data mart (en el siguiente apartado se explica lo que es un data mart).
 
 ### Data Presentation:
-En esta zona los datos se organizan, se almacenan y se hacen accesibles los usuarios para que los consulten, escriban informes o accedan aplicaciones de análisis.
+En esta zona los datos se organizan, se almacenan y se hacen accesibles a los usuarios para que los consulten, escriban informes o accedan a aplicaciones de análisis.
 
 Normalmente nos referimos a la zona de presentación como una serie de data marts. Un data mart representa los datos de un proceso del negocio.
 
-Los datos en esta zona deben estar en esquemas dimensionales. Ahora explicaremos en que consiste esto.
+Los datos en esta zona deben estar en esquemas dimensionales. Ahora explicaremos en qué consiste esto.
 
 ## Conceptos adicionales:
 
@@ -79,7 +79,7 @@ Como nota, los **hechos** más útiles son numéricos y sumables, como la cantid
 Todas las tablas de hechos tienen dos o más claves foráneas (Foreign Key), actuando como relaciones muchos a muchos. La tabla en sí misma normalmente tiene una clave primaria formada por un subconjunto de sus claves foráneas, que se suele denominar clave compuesta.
 
 *"Toda tabla de hechos en un modelo dimensional tiene una clave compuesta, y toda tabla con una clave compuesta es una tabla de hechos en un modelo dimensional"*.
-Para las claves primarias no debería hacer falta añadir un ROWID, aunque es posible, que por el tipo de negocio si que puedan entrar dos filas idénticas en la tabla de hecho y por tanto ahí tiene sentido añadirlo.
+Para las claves primarias no debería hacer falta añadir un ROWID, aunque es posible, que por el tipo de negocio sí que puedan entrar dos filas idénticas en la tabla de hecho y por tanto ahí tiene sentido añadirlo.
 
 ### Dimension Table (Tabla de dimensiones):
 
@@ -95,7 +95,7 @@ Las tablas de dimensiones contienen los descriptores del negocio. Una buena tabl
 | Storage |
 | .... |
 
-Los mejores atributos son textutales y discretos. Deberían ser palabras reales y no criptogramas, o códigos. La idea es facilitar de cara al usuario del negocio el entendimiento del modelo.
+Los mejores atributos son textuales y discretos. Deberían ser palabras reales y no criptogramas, o códigos. La idea es facilitar de cara al usuario del negocio el entendimiento del modelo.
 
 Las tablas de dimensiones, además, están altamente desnormalizadas y a veces representan información de forma redundante. Por ejemplo en la tabla anterior para cada producto almacenamos su categoría y marca, pero lo hacemos en pos de mejorar la facilidad de uso y el rendimiento.
 
@@ -103,4 +103,4 @@ Las tablas de dimensiones, además, están altamente desnormalizadas y a veces r
 Cuando unimos las tablas de hechos con las tablas de dimensiones, formamos una estructura característica denominada *star join schema*. Entre sus mejoras encontramos su simplicidad de cara al usuario donde pueden reconocer su negocio y además donde la escasa cantidad de joins hace que sean altamente escalables.
 
 ### Snowflake Model (Modelo de copo de nieve)
-Si en vez de mantener las tablas de dimensiones denormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminados redudancia acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representan un gran beneficio en el tamaño total de la base de datos.
+Si en vez de mantener las tablas de dimensiones denormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminamos redundancia acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representan un gran beneficio en el tamaño total de la base de datos.
