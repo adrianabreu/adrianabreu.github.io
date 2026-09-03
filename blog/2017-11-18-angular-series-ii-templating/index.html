@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Angular Series II - Templating | Adrián Abreu</title>
-
-<meta property='og:title' content='Angular Series II - Templating - Adrián Abreu'>
+<meta name="description" content="Continuando con el artículo del otro día sobre proyección de contenido aquí pretendo mostrar otra forma de pasar contenido: las templates. ¿Qué es una template? Es un pedazo de html envuelto entre entre etiquetas ng-template tal que así:
+&amp;lt;ng-template&amp;gt; &amp;lt;div class=”as-template”&amp;gt; I won’t be rendered &amp;lt;/div&amp;gt; &amp;lt;/ng-template&amp;gt; Si esto lo ponemos en un componente, tal como en el siguiente ejemplo en el navegador aparecerá: NADA.
+¿Por qué? Porque las plantillas de angular no se renderizan al ser evaluadas. Se renderizan donde una directiva les indique."><meta property='og:title' content='Angular Series II - Templating - Adrián Abreu'>
 <meta property='og:description' content='Continuando con el artículo del otro día sobre proyección de contenido aquí pretendo mostrar otra forma de pasar contenido: las templates.
 ¿Qué es una template? Es un pedazo de html envuelto entre entre etiquetas ng-template tal que así:
 &lt;ng-template&gt;

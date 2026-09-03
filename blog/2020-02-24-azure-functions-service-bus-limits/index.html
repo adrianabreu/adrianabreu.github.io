@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Límites en azure functions para procesos de larga duración | Adrián Abreu</title>
-
-<meta property='og:title' content='Límites en azure functions para procesos de larga duración - Adrián Abreu'>
+<meta name="description" content="Estas últimas semanas he tenido que implementar ciertas mejoras en un proyecto. El objetivo era muy simple, conectar el proyecto a una aplicación de datawarehousing existente, y de forma externa, realizar agregados y luego aplicar cierto procesamiento para un servicio en particular.
+Además había una serie de requisitos extras:
+El procesamiento iba a ser reutilizado por otro proyecto. Y requería comprimir y cifrar archivos grandes. La primera parte tenía que simplemente, Había una deadline muy cercana para este proyecto. Con todas estas limitaciones, la solución propuesta fue esta:"><meta property='og:title' content='Límites en azure functions para procesos de larga duración - Adrián Abreu'>
 <meta property='og:description' content='Estas últimas semanas he tenido que implementar ciertas mejoras en un proyecto. El objetivo era muy simple, conectar el proyecto a una aplicación de datawarehousing existente, y de forma externa, realizar agregados y luego aplicar cierto procesamiento para un servicio en particular.
 Además había una serie de requisitos extras:
 

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Spark Architecture | Adrián Abreu</title>
-
-<meta property='og:title' content='Spark Architecture - Adrián Abreu'>
+<meta name="description" content="Spark works on top of a cluster supervised by a cluster manager. The later is responsible of:
+Tracking resource allocation across all applications running on the cluster. Monitoring the health of all the nodes. Inside each node there is a node manager which is responsible to track each node health and resources and inform the cluster manager.
+C l u s t e r M a n a g e r N N N o o o d d d e e e M M M a a a n n n a a a g g g e e e r r r When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:"><meta property='og:title' content='Spark Architecture - Adrián Abreu'>
 <meta property='og:description' content='Spark works on top of a cluster supervised by a cluster manager. The later is responsible of:
 
 Tracking resource allocation across all applications running on the cluster.
