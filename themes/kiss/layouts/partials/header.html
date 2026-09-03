@@ -8,6 +8,9 @@
 {{ else }}
 <title>{{ .Site.Params.Info.homeTitle }}</title>
 {{ end }}
+{{- with (partial "data/description" . | plainify | strings.TrimSpace) -}}
+<meta name="description" content="{{ . }}">
+{{- end -}}
 {{ if .Site.Params.Info.enableSocial }}
 {{- partial "social/opengraph" . -}}
 {{ end }}
