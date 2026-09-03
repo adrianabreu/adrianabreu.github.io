@@ -613,13 +613,9 @@ img[src$="#r"] {
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/analytics/">#Analytics</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
-
-  
-  | <a class="subtitle is-6" href="/tags/spark/">#Spark</a>
-  
 
 
         
@@ -643,13 +639,9 @@ campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeB
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/regex/">#Regex</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
-
-  
-  | <a class="subtitle is-6" href="/tags/spark/">#Spark</a>
-  
 
 
         
@@ -674,15 +666,9 @@ product attributes 1 (SIZE-36) 2 (COLOR-RED) 3 (SIZE-38, COLOR-BLUE) 4 (COLOR-GR
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/spark/">#Spark</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
-
-  
-  | <a class="subtitle is-6" href="/tags/analytics/">#Analytics</a>
-  
-  | <a class="subtitle is-6" href="/tags/firebase/">#Firebase</a>
-  
 
 
         
@@ -706,14 +692,37 @@ O si realmente ha seguido el flujo de acciones que esperabamos (con un diagrama 
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/spark/">#Spark</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
+
+
+
+
+        
+      </div>
+      <h2 class="subtitle is-6 date">September 29, 2020</h2>
+      <h1 class="title"><a href="https://adrianabreu.com/blog/2020-12-29-spark-joins/">Tipos de join en spark</a></h1>
+      <div class="content">
+        Hace unos días tuve la fortuna (o desgracia) de implementar la lógica más compleja de todo el dominio. El resultado, como esperaba, una etl que falaba por recursos constantementes. El problema:
+Caused by: org.apache.spark.SparkException: Could not execute broadcast in 300 secs. You can increase the timeout for broadcasts via spark.sql.broadcastTimeout or disable broadcast join by setting spark.sql.autoBroadcastJoinThreshold to -1 Lo primero fue revisar el plan de ejecución para ver que estaba sucediendo.
+
+        
+        <a class="button is-link" href="https://adrianabreu.com/blog/2020-12-29-spark-joins/" style="height:28px">
+          Read more
+        </a>
+        
+      </div>
+    </article>
+    
+    <article>
+      <div class="subtitle tags is-6 is-pulled-right">
+        
+        
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
 
   
-  | <a class="subtitle is-6" href="/tags/analytics/">#Analytics</a>
-  
-  | <a class="subtitle is-6" href="/tags/sql/">#SQL</a>
+  | <a class="subtitle is-6" href="/tags/sql/">#sql</a>
   
 
 
@@ -738,15 +747,9 @@ Los que venimos de otros entornos tendemos a pensar en esas complicadas librerí
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/spark/">#Spark</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
-
-  
-  | <a class="subtitle is-6" href="/tags/analytics/">#Analytics</a>
-  
-  | <a class="subtitle is-6" href="/tags/datalake/">#Datalake</a>
-  
 
 
         
@@ -769,14 +772,12 @@ Sin embargo mucha gente no sabe como detectar esto. Hace poco estuve jugando con
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/spark/">#Spark</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
 
   
-  | <a class="subtitle is-6" href="/tags/analytics/">#Analytics</a>
-  
-  | <a class="subtitle is-6" href="/tags/sql/">#SQL</a>
+  | <a class="subtitle is-6" href="/tags/sql/">#sql</a>
   
 
 
@@ -801,7 +802,7 @@ Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, 
       <div class="subtitle tags is-6 is-pulled-right">
         
         
-<a class="subtitle is-6" href="/tags/spark/">#Spark</a>
+<a class="subtitle is-6" href="/tags/spark/">#spark</a>
 
 
 
@@ -816,38 +817,6 @@ Preludio: Cluster: Un cluster no es más que un conjunto de máquinas trabajando
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2019-11-09-spark-concepts-basicos/" style="height:28px">
-          Read more
-        </a>
-        
-      </div>
-    </article>
-    
-    <article>
-      <div class="subtitle tags is-6 is-pulled-right">
-        
-        
-<a class="subtitle is-6" href="/tags/spark/">#Spark</a>
-
-
-
-  
-  | <a class="subtitle is-6" href="/tags/docker/">#Docker</a>
-  
-
-
-        
-      </div>
-      <h2 class="subtitle is-6 date">November 9, 2019</h2>
-      <h1 class="title"><a href="https://adrianabreu.com/blog/2019-11-10-empezando-en-spark-con-docker/">Empezando en Spark con Docker</a></h1>
-      <div class="content">
-        A pesar de haber leído guías tan buenas como:
-https://medium.com/@bogdan.cojocar/how-to-run-scala-and-spark-in-the-jupyter-notebook-328a80090b3b
-https://medium.com/@singhpraveen2010/install-apache-spark-and-configure-with-jupyter-notebook-in-10-minutes-ae120ebca597
-Se me ha hecho cuesta arriba el poder conectar un notebook de jupyter y utilizar Scala. Entre configurar el apache toree para poder usar scala en los notebooks y algún error luego en spark al usarlo desde IntelliJ, me he acabado rindiendo.
-Nota del autor: Como disclaimer esto ocurre probablemente porque estoy en Manjaro y mi version de Scala es incompatible. Esta clase de problemas en su día las solucionaba fijando una versión, sin embargo, creo que teniendo una herramienta tan potente como es Docker estoy reinventando la rueda par un problema ya resuelto. Además de que voy a probarlo también en un windows para ver que es una solución agnóstical SO.
-
-        
-        <a class="button is-link" href="https://adrianabreu.com/blog/2019-11-10-empezando-en-spark-con-docker/" style="height:28px">
           Read more
         </a>
         
