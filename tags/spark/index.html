@@ -628,7 +628,7 @@ img[src$="#r"] {
       <h1 class="title"><a href="https://adrianabreu.com/blog/2024-03-22-developing-on-windows/">Developing on windows</a></h1>
       <div class="content">
         Over the years, I&rsquo;ve been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn&rsquo;t work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I&rsquo;m looking at you, and it hurts).
-I&rsquo;ve triend Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.
+I&rsquo;ve tried Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2024-03-22-developing-on-windows/" style="height:28px">
@@ -716,7 +716,7 @@ When reading from Kafka you usually get 1 task per partition, so if you have 6 p
       <h2 class="subtitle is-6 date">March 20, 2023</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2023-03-20-delta-duplicates/">Duplicates with delta, how can it be?</a></h1>
       <div class="content">
-        Long time without writing! On highlights: I left my job at Schwarz It in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
+        Long time without writing! On highlights: I left my job at Schwarz IT in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
 Context One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high, we are talking over 2 billion rows per day. So the analytic model doesn&rsquo;t handle that level of granularity. The analyst created a table that will make a window of 5 minutes, select some specific sensors and write there those values as a column. To keep the data consistent they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place.
 
         
@@ -800,7 +800,7 @@ But at my job, we have a lot of jobs. Each ETL can be easily launched at *30 wit
       <h2 class="subtitle is-6 date">July 21, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-21-passed-certification/">Associate Spark Developer Certification</a></h1>
       <div class="content">
-        Yesterday I took (and passed with more than 90% yay!) the Associate Spark Developer Certificaton. And before I forget I want to share my experience:
+        Yesterday I took (and passed with more than 90% yay!) the Associate Spark Developer Certification. And before I forget I want to share my experience:
 In general:
 First of all, I needed to install Windows as there was no Linux support for the control software used during the exam. Secondly, you need to disable both the antivirus and the firewall before joining. I didn&rsquo;t disable the antivirus and the technician contacted me as there was a problem with the webcam despite I was able to see myself. It is a controlled window started by the software, not a browser page (I had a good zoom on the example docs they provide, and well not the same on the software window). You can mark the questions for reviewing them later. About the exam:
 
@@ -830,7 +830,7 @@ First of all, I needed to install Windows as there was no Linux support for the 
       <h2 class="subtitle is-6 date">July 1, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-01-reading-firebase-data/">Reading firebase data</a></h1>
       <div class="content">
-        Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we use it to detect where the people left at the initial app wizard. (We could measure it).
+        Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.
 

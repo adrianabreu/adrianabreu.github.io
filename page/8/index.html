@@ -627,7 +627,7 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">September 26, 2019</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/">Correlated subqueries</a></h1>
       <div class="content">
-        Llevo un par de meses viendo como la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join considerarlo perjudicial.
+        Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join considerarlo perjudicial.
 Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:
 
         
@@ -670,9 +670,9 @@ Investigando la bibliografía, me han recomendado en Reddit: The Data Warehouse 
       <h2 class="subtitle is-6 date">December 17, 2017</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2017-12-17-angular-series-iii-dynamic-components/">Angular Series III - Dynamic components</a></h1>
       <div class="content">
-        Antes de terminar repasando el tema de templating, quiero hacer un inciso. Existen ciertos casos donde el templating es insuficiente y lo que necesitamos es simplemente escoger dinámicamente que componente vamos a renderizar.
+        Antes de terminar repasando el tema de templating, quiero hacer un inciso. Existen ciertos casos donde el templating es insuficiente y lo que necesitamos es simplemente escoger dinámicamente qué componente vamos a renderizar.
 Esto está documentado en la documentación de angular bajo el nombre de Dynamic Components.
-¿Cómo funcionan estos dynamics components? Explicado mal y pronto, la idea es: Escoger un elemento de la vista que actue de contenedor e inyectar el componente debe ir ahí.
+¿Cómo funcionan estos dynamics components? Explicado mal y pronto, la idea es: Escoger un elemento de la vista que actúe de contenedor e inyectar el componente que debe ir ahí.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2017-12-17-angular-series-iii-dynamic-components/" style="height:28px">
@@ -689,7 +689,7 @@ Esto está documentado en la documentación de angular bajo el nombre de Dynamic
       <h2 class="subtitle is-6 date">November 18, 2017</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2017-11-18-angular-series-ii-templating/">Angular Series II - Templating</a></h1>
       <div class="content">
-        Continuando con el artículo del otro día sobre proyección de contenido aquí pretendo mostrar otra forma de pasar contenido: las templates. ¿Qué es una template? Es un pedazo de html envuelto entre entre etiquetas ng-template tal que así:
+        Continuando con el artículo del otro día sobre proyección de contenido aquí pretendo mostrar otra forma de pasar contenido: las templates. ¿Qué es una template? Es un pedazo de html envuelto entre etiquetas ng-template tal que así:
 &lt;ng-template&gt; &lt;div class=”as-template”&gt; I won’t be rendered &lt;/div&gt; &lt;/ng-template&gt; Si esto lo ponemos en un componente, tal como en el siguiente ejemplo en el navegador aparecerá: NADA.
 ¿Por qué? Porque las plantillas de angular no se renderizan al ser evaluadas. Se renderizan donde una directiva les indique.
 
@@ -726,7 +726,7 @@ Para ello he recurrido a mi aplicación favorita: Chuck Norris client app. (Ya l
       <h2 class="subtitle is-6 date">October 8, 2017</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2017-10-08-breve-sumario/">Un breve sumario</a></h1>
       <div class="content">
-        El mes de septiembre ha sido un poco caótico, pero ya creo que me he adaptado a la rutina. Por lo pronto he empezado con el blog, ahora el auto despliegue va mucho mejor, estoy utilizando CircleCI en vez de Wecker.
+        El mes de septiembre ha sido un poco caótico, pero ya creo que me he adaptado a la rutina. Por lo pronto he empezado con el blog, ahora el auto despliegue va mucho mejor, estoy utilizando CircleCI en vez de Wercker.
 Por otra parte, el diseño del blog se ha separado por mucho del tema original, y no contento con esto he mejorado el desarrollo del tema permitiendo el uso de Sass.
 
         
@@ -744,7 +744,7 @@ Por otra parte, el diseño del blog se ha separado por mucho del tema original, 
       <h2 class="subtitle is-6 date">October 8, 2017</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2017-10-08-solid-principles/">SOLID Principles</a></h1>
       <div class="content">
-        SRP: Single Responsability Principle Una pieza de software debería tener una única razón para cambiar.
+        SRP: Single Responsibility Principle Una pieza de software debería tener una única razón para cambiar.
 Si una clase tiene más de una &ldquo;responsabilidad&rdquo; (razón de cambio), un cambio en algún requisito podría ser muy difícil de modelar. Ya que al cumplir con esta responsabilidad podríamos estar incumpliendo otras.
 Esto hace que el diseño sea realmente frágil y esté acoplado: es decir, se va a romper de formas inesperadas.
 Es importante ver que esta regla aunque es general no implica que tengamos que desgranar siempre todas las clases. Por ejemplo si una de mis clases se gestiona en base a una lógica establecida en la constitución española, no creo que esa lógica vaya a cambiar, con lo cual no es una razón de cambio y no pasa nada porque esté ahí.

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Spark DataSources | Adrián Abreu</title>
-<meta name="description" content="As estated in the structured api section, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to DataFrames.
+<meta name="description" content="As stated in the structured api section, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to DataFrames.
 First, all the supported sources are listed here: https://spark.apache.org/docs/latest/sql-data-sources.html
 And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical format on open-source data)."><meta property='og:title' content='Spark DataSources - Adrián Abreu'>
-<meta property='og:description' content='As estated in the structured api section, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to DataFrames.
+<meta property='og:description' content='As stated in the structured api section, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to DataFrames.
 First, all the supported sources are listed here: https://spark.apache.org/docs/latest/sql-data-sources.html
 And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical format on open-source data).'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-06-11-spark-data-sources/'>
@@ -625,11 +625,11 @@ img[src$="#r"] {
     <h1 class="title">Spark DataSources</h1>
     
     <div class="content">
-      <p>As estated in the <a href="/blog/2022-06-10-spark-structured-api">structured api section</a>, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to <strong>DataFrames</strong>.</p>
+      <p>As stated in the <a href="/blog/2022-06-10-spark-structured-api">structured api section</a>, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to <strong>DataFrames</strong>.</p>
 <p>First, all the supported sources are listed here: <a href="https://spark.apache.org/docs/latest/sql-data-sources.html">https://spark.apache.org/docs/latest/sql-data-sources.html</a></p>
 <p>And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical format on open-source data).</p>
-<p>There are two main options available to almost all datasources, the mode and the schema. This mode performs different functions if it for read or write. For reading it allow us to choose an strategy for dealing with malformed data. We could abort the read (FAILFAST), ignore them or put them under some specific path. And for writing it allow us to specify what to do when there is data in the destination path: Overwrite all data? Append Only?.</p>
-<p>The schema allow us to specify before-hand how the data should be. And while we can infer the schema from the files, there is a cost on it, let&rsquo;s review it.</p>
+<p>There are two main options available to almost all datasources, the mode and the schema. This mode performs different functions if it is for read or write. For reading it allows us to choose a strategy for dealing with malformed data. We could abort the read (FAILFAST), ignore them or put them under some specific path. And for writing it allows us to specify what to do when there is data in the destination path: Overwrite all data? Append Only?.</p>
+<p>The schema allows us to specify before-hand how the data should be. And while we can infer the schema from the files, there is a cost on it, let&rsquo;s review it.</p>
 <p>I&rsquo;m using <a href="https://community.cloud.databricks.com/?">Databricks Community</a> with the sample dataset <code>dbfs:/databricks-datasets/amazon/users/part-r-00000-f8d9888b-ba9e-47bb-9501-a877f2574b3c.csv</code>.</p>
 <p>First, let&rsquo;s read the file without specifying the schema:</p>
 <pre tabindex="0"><code>spark.read.option(&#34;header&#34;,&#34;true&#34;).csv(&#34;dbfs:/databricks-datasets/amazon/users/part-r-00000-f8d9888b-ba9e-47bb-9501-a877f2574b3c.csv&#34;)
@@ -670,11 +670,11 @@ Out[2]: DataFrame[user: string]
 Command took 0.52 seconds 
 </code></pre><p>Also if there was a folder it would be extra jobs for listing all the files, checking the existence and it would have to read them all for generating a common schema. The overhead seems small but if you specify a folder with CSV or Jsons, the time can increase exponentially.</p>
 <p>When we read a folder, each file will be a partition and it will be processed by an executor. We cannot read the same file with multiple executors at the same time but we could avoid reading the files entirely if the file is &ldquo;splittable&rdquo; (like Parquet files that are delimited in chunks).</p>
-<p>As 1 file matches 1 partition, when we write 1 partition will be 1 file. If we write the data directly we will end up with a lot of files that will be impact the performance of another job reading them. (For each file there is the overhead we mentioned before). We will need to balance the partitions using repartition or coalesce in our dataframe.</p>
+<p>As 1 file matches 1 partition, when we write 1 partition will be 1 file. If we write the data directly we will end up with a lot of files that will impact the performance of another job reading them. (For each file there is the overhead we mentioned before). We will need to balance the partitions using repartition or coalesce in our dataframe.</p>
 <p>Also there are two write options for it:</p>
 <ol>
-<li>partitionBy: allow us to order the files in folder by the given columns. Those folders will respect the hive style format <code>/field=value/</code>. And they will represent the value for all the files internally. That will allow to skip a lot of data when looking for certain values (typically there is a date_key value).</li>
-<li>bucketing: this will make data with the same bucket_id value to be on the same physical partition. For example for one given day all the sales of each store could be together so the readers will avoid shuffling when they want to perform computations on it. If we partitioned each days sales by store we may end up with a lof of directories that would cause overhead on the storage systems.</li>
+<li>partitionBy: allows us to order the files in folder by the given columns. Those folders will respect the hive style format <code>/field=value/</code>. And they will represent the value for all the files internally. That will allow to skip a lot of data when looking for certain values (typically there is a date_key value).</li>
+<li>bucketing: this will make data with the same bucket_id value to be on the same physical partition. For example for one given day all the sales of each store could be together so the readers will avoid shuffling when they want to perform computations on it. If we partitioned each days sales by store we may end up with a lot of directories that would cause overhead on the storage systems.</li>
 </ol>
 
     </div>

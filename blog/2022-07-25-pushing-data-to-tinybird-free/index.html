@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
-<title>Pusing data to tinybird for free | Adrián Abreu</title>
+<title>Pushing data to tinybird for free | Adrián Abreu</title>
 <meta name="description" content="So my azure subscription expired and I ended up losing the function I was using to feed my real-time data on analytics (part of the Transportes Insulares de Tenerife SA analysis I was making).
-And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a quest and a post. So, it was quite straightforward."><meta property='og:title' content='Pusing data to tinybird for free - Adrián Abreu'>
+And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a request and a post. So, it was quite straightforward."><meta property='og:title' content='Pushing data to tinybird for free - Adrián Abreu'>
 <meta property='og:description' content='So my azure subscription expired and I ended up losing the function I was using to feed my real-time data on analytics (part of the Transportes Insulares de Tenerife SA analysis I was making).
-And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a quest and a post. So, it was quite straightforward.'>
+And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a request and a post. So, it was quite straightforward.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-07-25-pushing-data-to-tinybird-free/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='python'><meta property='article:published_time' content='2022-07-25T07:28:32Z'/><meta property='article:modified_time' content='2022-07-25T07:28:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -620,11 +620,11 @@ img[src$="#r"] {
       
     </div>
     <h2 class="subtitle is-6">July 25, 2022</h2>
-    <h1 class="title">Pusing data to tinybird for free</h1>
+    <h1 class="title">Pushing data to tinybird for free</h1>
     
     <div class="content">
       <p>So my azure subscription expired and I ended up losing the function I was using to feed my real-time data on analytics (part of the <a href="https://github.com/adrianabreu/titsa-gtfs-api">Transportes Insulares de Tenerife SA</a> analysis I was making).</p>
-<p>And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a quest and a post. So, it was quite straightforward.</p>
+<p>And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a request and a post. So, it was quite straightforward.</p>
 <p><strong>Note: I tried to make this using a shell script and I even parse part of the XML answer but boy, I needed to add minutes to a timestamp and that was screaming how a bad idea this was</strong>.</p>
 <p>So I make this simple python script for reading data from titsa, parsing the XML, and posting a ndjson to my tinybird source:</p>
 <pre tabindex="0"><code>import requests
@@ -682,7 +682,7 @@ jobs:
 </code></pre><p>Why the .pyz? Well, I didn&rsquo;t want to lose time installing all the dependencies every time I needed to run, in the end, if I can save 20 seconds each run I end up saving more than 500 mins per month. It is quite simple to build your dependencies with python 3, first you need to install your dependencies in the project folder:</p>
 <pre tabindex="0"><code>poetry export -f requirements.txt --output requirements.txt
 pip3 install -r requirements.txt --target load_realtime
-</code></pre><p>Then we can use the inbuilt zipapp for generating that .py</p>
+</code></pre><p>Then we can use the inbuilt zipapp for generating that .pyz</p>
 <p><code>python3 -m zipapp load_realtime</code></p>
 <p>With this, we have provided all the dependencies so we won&rsquo;t lose any time installing them.</p>
 <img src="/images/workflows-script.png" class="img-responsive">

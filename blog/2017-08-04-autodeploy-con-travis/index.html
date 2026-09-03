@@ -647,7 +647,7 @@ SSH_REPO=${REPO/https:\/\/github.com\//git@github.com:}
 SHA=`git rev-parse --verify HEAD`
 
 # Clone the existing gh-pages for this repo into out/
-# Create a new empty branch if gh-pages doesn&#39;t exist yet (should only happen on first deply)
+# Create a new empty branch if gh-pages doesn&#39;t exist yet (should only happen on first deploy)
 git clone $REPO out
 cd out
 git checkout $TARGET_BRANCH || git checkout --orphan $TARGET_BRANCH
@@ -687,20 +687,20 @@ ssh-add deploy_key
 
 # Now that we&#39;re all set up, we can push.
 git push $SSH_REPO $TARGET_BRANCH
-</code></pre><p>Revisemos poco a poco que hace este script:</p>
+</code></pre><p>Revisemos poco a poco qué hace este script:</p>
 <pre tabindex="0"><code>function doCompile {
   ./compile.sh
 }
-</code></pre><p>Esta función se encargará de compilar nuestro código, para un proyecto tipico quedaría</p>
+</code></pre><p>Esta función se encargará de compilar nuestro código, para un proyecto típico quedaría</p>
 <pre tabindex="0"><code>function doCompile {
   npm run build
 }
-</code></pre><p>Saltaré las siguientes comprobaciones por son lo propio que explica el comentario, me centraré en este bloque:</p>
+</code></pre><p>Saltaré las siguientes comprobaciones porque son lo propio que explica el comentario, me centraré en este bloque:</p>
 <pre tabindex="0"><code>git clone $REPO out
 cd out
 git checkout $TARGET_BRANCH || git checkout --orphan $TARGET_BRANCH
 cd ..
-</code></pre><p><strong>out</strong> representa el directorio de salida de la compilación, en mi caso es dist, asi que lo modifico.</p>
+</code></pre><p><strong>out</strong> representa el directorio de salida de la compilación, en mi caso es dist, así que lo modifico.</p>
 <pre tabindex="0"><code>git clone $REPO dist
 cd dist
 git checkout $TARGET_BRANCH || git checkout --orphan $TARGET_BRANCH
@@ -715,7 +715,7 @@ gh-pages:         \----- D
 
 gh-pages: D ----- E ----- F 
 </code></pre><p>Esto es precisamente lo que necesitamos para la rama de gh-pages, ya que solo va a incluir los ficheros de la carpeta de salida.</p>
-<p>Bien, el resto en general parece bastante claro, asi que pasemos a la parte final:</p>
+<p>Bien, el resto en general parece bastante claro, así que pasemos a la parte final:</p>
 <pre tabindex="0"><code># Get the deploy key by using Travis&#39;s stored variables to decrypt deploy_key.enc
 ENCRYPTED_KEY_VAR=&#34;encrypted_${ENCRYPTION_LABEL}_key&#34;
 ENCRYPTED_IV_VAR=&#34;encrypted_${ENCRYPTION_LABEL}_iv&#34;
@@ -734,10 +734,10 @@ ssh-add deploy_key
 <p>Añadir la clave pública al repositorio en cuestión en la sección de <strong>&ldquo;Deploy keys&rdquo;</strong>.</p>
 </li>
 <li>
-<p>Ahora es necesario que publiquemos nuestra clave privada en el repositorio, cosa que no es muy segura, asi que vamos a utilizar el <a href="https://github.com/travis-ci/travis.rb">cliente de travis</a>. Nos logueamos utilizando <code>travis login</code> y utilizamos la utilidad <code>travis encrypt-file</code>.</p>
+<p>Ahora es necesario que publiquemos nuestra clave privada en el repositorio, cosa que no es muy segura, así que vamos a utilizar el <a href="https://github.com/travis-ci/travis.rb">cliente de travis</a>. Nos logueamos utilizando <code>travis login</code> y utilizamos la utilidad <code>travis encrypt-file</code>.</p>
 </li>
 <li>
-<p>La idea es generar el fichero <code>deploy_key.enc</code> que utilizaremos en el script. A la salida nos saldrá un comando ssl que deberemos añadir, pero el script se preocupa de ello por nosotros, asi que solo necesitamos la cadena que sale entre _. Por ejemplo de <code>$encrypted_0a6446eb3ae3_key </code> necesitamos <code>0a6446eb3ae3</code>. Esta variable se irá al fichero .travis.yml.</p>
+<p>La idea es generar el fichero <code>deploy_key.enc</code> que utilizaremos en el script. A la salida nos saldrá un comando ssl que deberemos añadir, pero el script se preocupa de ello por nosotros, así que solo necesitamos la cadena que sale entre _. Por ejemplo de <code>$encrypted_0a6446eb3ae3_key </code> necesitamos <code>0a6446eb3ae3</code>. Esta variable se irá al fichero .travis.yml.</p>
 </li>
 <li>
 <p>Añadimos un fichero .travis.yml</p>
@@ -750,7 +750,7 @@ env:
   global:
   - ENCRYPTION_LABEL: &#34;&lt;.... encryption label from previous step ....&gt;&#34;
   - COMMIT_AUTHOR_EMAIL: &#34;you@example.com&#34;
-</code></pre><p>Donde el encription label es la clave que hemos sacado del pasado anterior y el author email nuestro email.</p>
+</code></pre><p>Donde el encryption label es la clave que hemos sacado del paso anterior y el author email nuestro email.</p>
 <p>Con todo esto listo, cuando hagamos el próximo push a master, nuestro proyecto se compilará automáticamente y subirá el resultado a gh-pages.</p>
 <p>Si queréis ver algún ejemplo ahora mismo tengo dos proyectos utilizando esta configuración:
 <a href="https://github.com/etsiiull/SIMDE">SIMDE</a> y <a href="https://github.com/adrianabreu/chuck-norris-angular-client">Chuck Norris Angular Client</a></p>

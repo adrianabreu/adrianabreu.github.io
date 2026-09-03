@@ -633,7 +633,7 @@ to Databricks Sharing (D2D) or to external platforms using the open sharing prot
 Systems.</li>
 <li>Use Delta Share to share live data from Lakehouse to any computing platform. &lt;- Eso es ahora Opensharing, así que no sé.</li>
 </ul>
-<p>Ya pido perdón porque esta parte es un poco de peñazo teórico, pero es lo que hay. De paso dejo en negrita la tipica pregunta trampa:</p>
+<p>Ya pido perdón porque esta parte es un poco de peñazo teórico, pero es lo que hay. De paso dejo en negrita la típica pregunta trampa:</p>
 <p><strong>El intercambio metastore-to-metastore dentro de una sola cuenta de Databricks está habilitado por defecto.</strong></p>
 <p>Hablemos de OpenSharing es un protocolo abierto desarrollado por Databricks para el intercambio seguro de datos con otras organizaciones.</p>
 <p>Existen algunas formas de compartir datos utilizando OpenSharing:</p>
@@ -642,7 +642,7 @@ Systems.</li>
 <p>D2D: te permite compartir datos y activos de AI desde tu workspace habilitado con Unity Catalog con usuarios que también tienen acceso a un workspace de Databricks habilitado con Unity Catalog. Soporta algunas funciones adicionales: intercambio de notebooks, intercambio de volúmenes de Unity Catalog, intercambio de modelos de AI de Unity Catalog, gobernanza de datos de Unity Catalog, auditoría y seguimiento de uso tanto para providers como para recipients. Además, el recipient de la share no necesita un token para acceder a la share, y el provider no necesita gestionar los tokens del recipient.</p>
 </li>
 <li>
-<p>D2O:, que te permite compartir datos tabulares que gestionas en un workspace de Databricks habilitado con Unity Catalog con usuarios de cualquier plataforma de cómputo.</p>
+<p>D2O: que te permite compartir datos tabulares que gestionas en un workspace de Databricks habilitado con Unity Catalog con usuarios de cualquier plataforma de cómputo.</p>
 </li>
 <li>
 <p>Una implementación gestionada por el cliente del servidor de código abierto OpenSharing, que te permite compartir de cualquier plataforma a cualquier plataforma, ya sea Databricks o no.</p>
@@ -670,20 +670,20 @@ Coste de fuentes de compute externas, al compartir schemas y tables externos.</p
 </span></span><span style="display:flex;"><span>   [<span style="color:#66d9ef">WITH</span> HISTORY <span style="color:#f92672">|</span> <span style="color:#66d9ef">WITHOUT</span> HISTORY];
 </span></span></code></pre></div><p>Las tablas en D2D pueden mejorar el rendimiento si le ponemos el history. Se generan unas credenciales temporales en el storage y viene a  leerlo directamente. Esto habilita funciones como el deletion vector. Las tables con partitioning habilitado no reciben los beneficios de rendimiento del intercambio de history.</p>
 <p>La otra parte teórica, conectarnos a bases de datos.
-Databricks compró neon, una plataforma para crear postgres, vamos a crear un postgres y a conectarnos a el.</p>
-<p>Para ello necesitmaos dos cosas, una conneciton y crear el foreign catalog. Yo en mi caso he añadido un pequeño ejemplo connectandome a una bbdd que tenía de prueba en neon :)</p>
+Databricks compró neon, una plataforma para crear postgres, vamos a crear un postgres y a conectarnos a él.</p>
+<p>Para ello necesitamos dos cosas, una connection y crear el foreign catalog. Yo en mi caso he añadido un pequeño ejemplo conectándome a una bbdd que tenía de prueba en neon :)</p>
 <h3 id="section-8-data-governance">Section 8: Data Governance</h3>
 <ul>
 <li>Create and add descriptions/metadata about enterprise data to make it more
 discoverable.</li>
 <li>Demonstrate understanding of Unity Catalog permission inheritance model.</li>
 </ul>
-<p>En el caso de la gestión de los datos corporativos, tenemos que tener en cuenta que siempre pasa lo mismo, se recopilan miles de millones de datos y luego se cae en el descontrol. Descontrol por dos partes, nadie a sabe a donde pertenece un dato y peor, nadie sabe qué significa un dato. Aparece en todas las reuniones esa misma pregunta: &ldquo;este usuario es activo por que&hellip;&rdquo; y esa persona de BI entra en trance y repite esa definición que vive en el comentario del sql y en una página de confluence cuyo último visitante dejó la empresa hace tres años.</p>
-<p>Para resolver a donde pertenece, para agrupar, para poder monitorizar costes, responsaibiliades, productos, podemos usar tags. Lo cual es realmente útil en productos que son transversales. ¿La tabla de usuarios a quien pertenece? ¿A ventas? ¿A marketing? ¿A soporte? Quizás pertenezca a todos, y por eso podemos taggear recursos.</p>
+<p>En el caso de la gestión de los datos corporativos, tenemos que tener en cuenta que siempre pasa lo mismo, se recopilan miles de millones de datos y luego se cae en el descontrol. Descontrol por dos partes, nadie sabe a dónde pertenece un dato y peor, nadie sabe qué significa un dato. Aparece en todas las reuniones esa misma pregunta: &ldquo;este usuario es activo porque&hellip;&rdquo; y esa persona de BI entra en trance y repite esa definición que vive en el comentario del sql y en una página de confluence cuyo último visitante dejó la empresa hace tres años.</p>
+<p>Para resolver a donde pertenece, para agrupar, para poder monitorizar costes, responsabilidades, productos, podemos usar tags. Lo cual es realmente útil en productos que son transversales. ¿La tabla de usuarios a quien pertenece? ¿A ventas? ¿A marketing? ¿A soporte? Quizás pertenezca a todos, y por eso podemos taggear recursos.</p>
 <p>Los tags son parejas clave valor que se pueden poner en catalogs, schemas, tablas, y por defecto se heredan. Cuidado, porque he dicho clave valor pero realmente el valor es opcional, podemos tener un tag <code>team=BI</code> que es igual de valido que <code>PII</code>.</p>
 <p>Para consultar los tags tenemos el information schema (schema_tags, table_tags) y la ui.</p>
-<p>¿Pero como evitar que esto acabe en un descontrol? Usando los governed tags. En el ejemplo enseño como añadir un governed tag a una tabla. Los governed tags nos permiten también hacer algo muy chulo que introdujimos ayer, hacer <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts">column masking y row filter automaticamente cuando tageamos recursos</a>.</p>
-<p>Como curiosidad la sitnaxis de los tags es un poco rara:</p>
+<p>¿Pero cómo evitar que esto acabe en un descontrol? Usando los governed tags. En el ejemplo enseño cómo añadir un governed tag a una tabla. Los governed tags nos permiten también hacer algo muy chulo que introdujimos ayer, hacer <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts">column masking y row filter automáticamente cuando taggeamos recursos</a>.</p>
+<p>Como curiosidad la sintaxis de los tags es un poco rara:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#66d9ef">table_name</span> <span style="color:#66d9ef">SET</span> TAGS (<span style="color:#e6db74">&#39;tag_key1&#39;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;tag_value1&#39;</span>, <span style="color:#e6db74">&#39;tag_key2&#39;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;tag_value2&#39;</span>);
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#66d9ef">table_name</span> <span style="color:#66d9ef">SET</span> TAGS (<span style="color:#e6db74">&#39;tag_key&#39;</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;tag_value&#39;</span>);
@@ -693,7 +693,7 @@ discoverable.</li>
 </span></span></code></pre></div><ol start="2">
 <li>Añadir comentarios y descripciones</li>
 </ol>
-<p>Estos son facilmente añadibles con el comando <code>COMMENT ON &lt;object&gt; is</code></p>
+<p>Estos son fácilmente añadibles con el comando <code>COMMENT ON &lt;object&gt; is</code></p>
 <p>Pero también podemos aprovechar la IA, porque sinceramente que escribe el código de la pipeline no me ayuda, pero que me escriba los comentarios de las 500 columnas que pidió el de marketing&hellip;</p>
 <p><img src="https://docs.databricks.com/aws/en/assets/images/ai-generate-button-49bc13979d2e474ab6847c6085735e4d.png" alt=""></p>
 <p>Aquí no hay mucho que añadir, pasemos a lo otro :)</p>
@@ -701,7 +701,7 @@ discoverable.</li>
 <p><img src="https://docs.databricks.com/aws/en/assets/images/object-hierarchy-data-objects-f3cc8c2008f012e7deb38e87387dfa64.png" alt=""></p>
 <p>Existen muchísimos tipos de objetos cada uno con su permiso particular, pero lo que más nos interesa es la jerarquía que tenemos al medio:</p>
 <p>Catalog &gt; Schema &gt; Table / View / Secret / Function&hellip;</p>
-<p>Para saber que permisos pdemos dar a cada objeto: <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference">https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference</a></p>
+<p>Para saber qué permisos podemos dar a cada objeto: <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference">https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference</a></p>
 <p>¿Qué quiere decir esto?
 Primero para acceder a la tabla <code>my_catalog.my_schema.my_table</code>. Necesito varios permisos.
 Primero, permiso de <code>USE CATALOG</code> sobre <code>my_catalog</code>.
@@ -713,8 +713,8 @@ Si doy select sobre <code>my_schema</code>, puedo seleccionar <code>my_table</co
 Si doy select sobre <code>my_catalog</code> puedo seleccionar cualquier tabla de cualquier schema que pueda usar.</p>
 <p>Lo único curioso del select es que si lo das a un contenedor permites select de tablas, vistas y funciones.  No se puede separar por tipo de objeto.</p>
 <p>Tambien puedo dar <code>use_schema</code> sobre <code>my_schema</code> o sobre <code>my_catalog</code>, haciendo lo mismo con todos los schemas.</p>
-<p>Break: gracias a dios snowflake ha copiado a databricks en esto y ha publicado los <a href="https://docs.snowflake.com/en/user-guide/inherited-grants-intro">inherited grants</a>, de verdad como odio los malditos futures, que sin sentido de decisión tecnologica. Perdón, es que ha sido un año duro.</p>
-<p>Como recomendación esto permite hacer un sistema de permisos bsados en roles muy chulos:</p>
+<p>Break: gracias a dios snowflake ha copiado a databricks en esto y ha publicado los <a href="https://docs.snowflake.com/en/user-guide/inherited-grants-intro">inherited grants</a>, de verdad como odio los malditos futures, que sin sentido de decisión tecnológica. Perdón, es que ha sido un año duro.</p>
+<p>Como recomendación esto permite hacer un sistema de permisos basados en roles muy chulos:</p>
 <p>AR_CATALOG_READ -&gt; SELECT EN CATALOG
 AR_CATALOG_WRITE -&gt; MODIFY EN CATALOG
 AR_CATALOG_SCHEMA_READ -&gt; SELECT EN SCHEMA</p>
@@ -732,9 +732,9 @@ AR_CATALOG_SCHEMA_READ -&gt; SELECT EN SCHEMA</p>
 <li>Crear cluster</li>
 <li>Crear pools</li>
 </ul>
-<p>Los admin de workspace SIEMPRE tendrán acceso a workspace, creación de cluster y creación de pool. Además por defecto tendrán acceso a SQL pero este se peude quitar.</p>
-<p>Los usuarios tendran Workspace access y Databricks SQL por defecto, pero se puede quitar.</p>
-<p>A nivel de cluster tenemos el siguiente acl. Mi regla memotécnica es attach es mínimo, esta en el restart, para todo lo demás, a managear.</p>
+<p>Los admin de workspace SIEMPRE tendrán acceso a workspace, creación de cluster y creación de pool. Además por defecto tendrán acceso a SQL pero este se puede quitar.</p>
+<p>Los usuarios tendrán Workspace access y Databricks SQL por defecto, pero se puede quitar.</p>
+<p>A nivel de cluster tenemos el siguiente acl. Mi regla mnemotécnica es attach es mínimo, está en el restart, para todo lo demás, a managear.</p>
 <table>
   <thead>
       <tr>
@@ -818,12 +818,12 @@ AR_CATALOG_SCHEMA_READ -&gt; SELECT EN SCHEMA</p>
       </tr>
   </tbody>
 </table>
-<p>Una última cosa a comentar es el modo del clúster. Existe don modos principales:</p>
+<p>Una última cosa a comentar es el modo del clúster. Existen dos modos principales:</p>
 <ul>
-<li>Standard (USER_ISOLATION): Multiples usuarios pueden usar el clúster compartido. Cada usuario está aislado.</li>
-<li>Dedicated (SINGLE_USER): Se asigna a un usuario o grupo cuando se crea.  Solo ese usuario o grupo puede usarlo. Como curiosidad yo tuve que implementar este porque user isolation no podia con scala cuando empecé la migración.</li>
+<li>Standard (USER_ISOLATION): Múltiples usuarios pueden usar el clúster compartido. Cada usuario está aislado.</li>
+<li>Dedicated (SINGLE_USER): Se asigna a un usuario o grupo cuando se crea.  Solo ese usuario o grupo puede usarlo. Como curiosidad yo tuve que implementar este porque user isolation no podía con scala cuando empecé la migración.</li>
 </ul>
-<p>Existen mucho más detalles que varían con el workload, por ejemplo el tipo de máquina que usamos en los worker (aquí un graviton fan).</p>
+<p>Existen muchos más detalles que varían con el workload, por ejemplo el tipo de máquina que usamos en los worker (aquí un graviton fan).</p>
 <p>Como dato extra si tenemos que configurar algo y usar un init script, este puede estar
 As of recent Databricks updates, DBFS (Databricks File System) can no longer be used to store init scripts:</p>
 <ul>

@@ -647,8 +647,8 @@ Transformations are operations on top of the data that modify the data but do no
       <h2 class="subtitle is-6 date">June 7, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-07-spark-architecture/">Spark Architecture</a></h1>
       <div class="content">
-        Spark works on top of a cluster supervised by a cluster manager. The later is responsible of:
-Tracking resource allocation across all applications running on the cluster. Monitoring the health of all the nodes. Inside each node there is a node manager which is responsible to track each node health and resources and inform the cluster manager.
+        Spark works on top of a cluster supervised by a cluster manager. The latter is responsible for:
+Tracking resource allocation across all applications running on the cluster. Monitoring the health of all the nodes. Inside each node there is a node manager which is responsible for tracking each node health and resources and inform the cluster manager.
 C l u s t e r M a n a g e r N N N o o o d d d e e e M M M a a a n n n a a a g g g e e e r r r When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:
 
         
@@ -693,7 +693,7 @@ In this case, I want to generate a small dataset for a dimension product table i
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-03-21-git-intro/">Git 101</a></h1>
       <div class="content">
         From time to time I get to the same place, telling some people about git, what it solves and some basic usage.
-Since I&rsquo;ve done it a lot recenly I wanted to write down a post and enjoy it.
+Since I&rsquo;ve done it a lot recently I wanted to write down a post and enjoy it.
 What is git? Git is a gift from the gods for the following use cases:
 My laptop is broke! I need the data there is a whole month of work there!
 
@@ -721,7 +721,7 @@ My laptop is broke! I need the data there is a whole month of work there!
       <div class="content">
         Últimamente en el trabajo estoy usando mucho delta para algunas tablas de dimensiones y estas tablas realizan actualizaciones parciales de las filas para replicar la lógica de negocio.
 Esto, nos lleva a varios tests que replican un estado de la tabla y realizan las actualizaciones pertinentes para comprobar todos los flujos y por ende un sobrecoste de ejecución de ese tipo de tests que acaba siendo agotador.
-Una de las soluciones planteadas fue incluir en las builds un parámetro para saltarse el step de ejecución de los tests. Lo cual es legítimo pero al menos para mí, resulta algo arbitrario. Buscando otro concens llegamos a: en las pull request se ejecutarán todos los tests y en el resto de builds (manuales o automáticas de rama) se excluirán estos tests, para que al hacer pruebas o durante las integraciones de las ramas no estemos acumulando tiempo en tests ya validados.
+Una de las soluciones planteadas fue incluir en las builds un parámetro para saltarse el step de ejecución de los tests. Lo cual es legítimo pero al menos para mí, resulta algo arbitrario. Buscando otro consenso llegamos a: en las pull request se ejecutarán todos los tests y en el resto de builds (manuales o automáticas de rama) se excluirán estos tests, para que al hacer pruebas o durante las integraciones de las ramas no estemos acumulando tiempo en tests ya validados.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-02-07-sbt-tests/" style="height:28px">
@@ -747,7 +747,7 @@ Una de las soluciones planteadas fue incluir en las builds un parámetro para sa
       <div class="content">
         Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
 And we have an advertising campaign definition like this:
-campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeBank003 30 20 And then our BI teams defines the schema they want for their dashboards.
+campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeBank003 30 20 And then our BI team defines the schema they want for their dashboards.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-11-11-multiplying-rows-in-spark/" style="height:28px">
@@ -771,9 +771,9 @@ campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeB
       <h2 class="subtitle is-6 date">November 7, 2021</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-11-07-the-horrible-azure-devops-pipeline-ui/">The horrible azure devops ui</a></h1>
       <div class="content">
-        Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI stills is horrible.
+        Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI still is horrible.
 So&hellip; Let&rsquo;s put into situation, there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn&rsquo;t work.
-I know that there are three parts involving in a pipeline for sure:
+I know that there are three parts involved in a pipeline for sure:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-11-07-the-horrible-azure-devops-pipeline-ui/" style="height:28px">
@@ -797,10 +797,10 @@ I know that there are three parts involving in a pipeline for sure:
       <h2 class="subtitle is-6 date">November 5, 2021</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-11-01-regex-101/">Regex 101</a></h1>
       <div class="content">
-        -You will spent your whole life relearning regex, there is a beginning, but never and end.
+        -You will spend your whole life relearning regex, there is a beginning, but never an end.
 Last year I participated in some small code problems and practised some regex. I got used to it and feel quite good at it.
 And today I had to use it again. I had the following dataframe:
-product attributes 1 (SIZE-36) 2 (COLOR-RED) 3 (SIZE-38, COLOR-BLUE) 4 (COLOR-GREEN, SIZE-39) A wonderful set of string merged with properties that could vary. And we wanted one column for each:
+product attributes 1 (SIZE-36) 2 (COLOR-RED) 3 (SIZE-38, COLOR-BLUE) 4 (COLOR-GREEN, SIZE-39) A wonderful set of strings merged with properties that could vary. And we wanted one column for each:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-11-01-regex-101/" style="height:28px">

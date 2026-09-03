@@ -654,7 +654,7 @@ project/
     Dependencies.scala
     ...
 build.sbt
-</code></pre><p>En el fichero <strong>build.properties</strong> podemos definir a nivel de proyecto que versión de sbt usar.</p>
+</code></pre><p>En el fichero <strong>build.properties</strong> podemos definir a nivel de proyecto qué versión de sbt usar.</p>
 <p>El fichero <strong>build.sbt</strong> contiene definiciones de proyectos. Los proyectos están definidos por el tipo <a href="https://github.com/sbt/sbt/blob/develop/main/src/main/scala/sbt/Project.scala">Project</a> y se configura mediante un dsl de sbt para las settings del estilo clave-valor.</p>
 <pre tabindex="0"><code>lazy val root = (project in file(&#34;.&#34;))
   .settings(
@@ -689,8 +689,8 @@ build.sbt
 </span></span><span style="display:flex;"><span>        scalatest<span style="color:#f92672">.</span>scalatest<span style="color:#f92672">(</span>scalaTest32Version<span style="color:#f92672">)</span> <span style="color:#f92672">%</span> <span style="color:#a6e22e">Test</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">)</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">)</span></span></span></code></pre></div>
-<p>Las dependencias pueden tener varios modos: &ldquo;Compile&rdquo;, &ldquo;Provided&rdquo;, &ldquo;Test&rdquo;. Esta parte de la documentación refleja las implicaciones que tiene. Las dependencias compile se incoporarán a la build del proyecto, las provided se asumen que están en el entorno, etcétera. Recomiendo <a href="https://www.scala-sbt.org/1.x/docs/Scopes.html#Scoping+by+the+configuration+axis">esta parte de la documentación</a> sobre ello.</p>
-<p>A la hora de descargar las librerías es probable que querramos utilizar algún repositorio privado (gitlab por ejemplo). En este caso para añadir un repositorio de tipo maven, basta con añadir un elemento a la key resolvers.</p>
+<p>Las dependencias pueden tener varios modos: &ldquo;Compile&rdquo;, &ldquo;Provided&rdquo;, &ldquo;Test&rdquo;. Esta parte de la documentación refleja las implicaciones que tiene. Las dependencias compile se incorporarán a la build del proyecto, las provided se asumen que están en el entorno, etcétera. Recomiendo <a href="https://www.scala-sbt.org/1.x/docs/Scopes.html#Scoping+by+the+configuration+axis">esta parte de la documentación</a> sobre ello.</p>
+<p>A la hora de descargar las librerías es probable que queramos utilizar algún repositorio privado (gitlab por ejemplo). En este caso para añadir un repositorio de tipo maven, basta con añadir un elemento a la key resolvers.</p>
 <pre tabindex="0"><code>lazy val root = (project in file(&#34;.&#34;))
   .settings(
     name := &#34;Hello&#34;,
@@ -724,7 +724,7 @@ lazy val etl = (project in file(&#34;etl&#34;))
   )
   .dependsOn(schema)
 </code></pre><p>Un proyecto puede depender de otro, por ejemplo, la etl depende del schema, simplemente añadiendo el dependsOn ya tenemos los proyectos vinculados entre sí.</p>
-<p>Los proyectos se vinculan automáticamente, ya que el sbt al no detectar ningún proyecto en el directorio raiz (&quot;.&quot;), lo que hace es generar un proyecto root que se encarga de agregar los subproyectos entre sí.</p>
+<p>Los proyectos se vinculan automáticamente, ya que el sbt al no detectar ningún proyecto en el directorio raíz (&quot;.&quot;), lo que hace es generar un proyecto root que se encarga de agregar los subproyectos entre sí.</p>
 
     </div>
     

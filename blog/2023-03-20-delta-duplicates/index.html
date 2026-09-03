@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Duplicates with delta, how can it be? | Adrián Abreu</title>
-<meta name="description" content="Long time without writing! On highlights: I left my job at Schwarz It in December last year, and now I&amp;rsquo;m a full-time employee at Wallbox! I&amp;rsquo;m really happy with my new job, and I&amp;rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
+<meta name="description" content="Long time without writing! On highlights: I left my job at Schwarz IT in December last year, and now I&amp;rsquo;m a full-time employee at Wallbox! I&amp;rsquo;m really happy with my new job, and I&amp;rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
 Context One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high, we are talking over 2 billion rows per day. So the analytic model doesn&amp;rsquo;t handle that level of granularity. The analyst created a table that will make a window of 5 minutes, select some specific sensors and write there those values as a column. To keep the data consistent they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place."><meta property='og:title' content='Duplicates with delta, how can it be? - Adrián Abreu'>
 <meta property='og:description' content='Long time without writing!
-On highlights: I left my job at Schwarz It in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
+On highlights: I left my job at Schwarz IT in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
 Context
 One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high, we are talking over 2 billion rows per day. So the analytic model doesn&rsquo;t handle that level of granularity.
 The analyst created a table that will make a window of 5 minutes, select some specific sensors and write there those values as a column. To keep the data consistent they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place.'>
@@ -631,11 +631,11 @@ img[src$="#r"] {
     
     <div class="content">
       <p>Long time without writing!
-On highlights: I left my job at <strong>Schwarz It</strong> in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.</p>
+On highlights: I left my job at <strong>Schwarz IT</strong> in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.</p>
 <h2 id="context">Context</h2>
 <p>One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high, we are talking over 2 billion rows per day. So the analytic model doesn&rsquo;t handle that level of granularity.
 The analyst created a table that will make a window of 5 minutes, select some specific sensors and write there those values as a column. To keep the data consistent they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place.</p>
-<p>And that was failing. I went there, saw the bug, fix it. And hell was unleashed.</p>
+<p>And that was failing. I went there, saw the bug, fixed it. And hell was unleashed.</p>
 <p>Suddenly there were dups in the table.</p>
 <p>How could that be?</p>
 <h2 id="the-problem">The problem</h2>
@@ -644,11 +644,11 @@ The analyst created a table that will make a window of 5 minutes, select some sp
 First, we had two metadata fields, inserted_ts and updated_ts. Those fields helped me debug what was going on.
 Second, thanks to the metadata the rows were not <em>exactly</em> identical, and I could use <a href="https://delta.io/blog/2023-02-01-delta-lake-time-travel/">delta time traveling</a> and see the table in an earlier state.</p>
 <p>So I started to question myself, can delta cause duplicates?</p>
-<p>Seem so. <a href="https://www.confessionsofadataguy.com/databricks-delta-lake-merge-duplicates-deterministic-vs-non-deterministic-etl/">And with that in mind, I ran into the concept of non-deterministic ETLS</a></p>
+<p>Seem so. <a href="https://www.confessionsofadataguy.com/databricks-delta-lake-merge-duplicates-deterministic-vs-non-deterministic-etl/">And with that in mind, I ran into the concept of non-deterministic ETLs</a></p>
 <p>There are two delta passes, and the data has to be the same in both or duplicates will appear. (There is an inner and an outer join and both will be unioned).</p>
 <p>But that cannot be possible. There wasn&rsquo;t anything that fragile in the code for being considered non-deterministic. Those were my thoughts until I ran into <a href="https://github.com/delta-io/delta/issues/1218">this GitHub issue</a>.</p>
 <p>A single spill to the disk was causing the duplicates.</p>
-<p>In my case there was a quite complicated way of getting the <strong>last</strong> value of a group with involved collecting all of the values in an array, ordering them, and looking for element_at -1. I rewrote it as a window function for all the rows using the proper framing and the dups were gone.</p>
+<p>In my case there was a quite complicated way of getting the <strong>last</strong> value of a group which involved collecting all of the values in an array, ordering them, and looking for element_at -1. I rewrote it as a window function for all the rows using the proper framing and the dups were gone.</p>
 <p>I&rsquo;ve just summarized days of breaking my head in front of the table.</p>
 <p>Hope you don&rsquo;t get here with the same problem!</p>
 

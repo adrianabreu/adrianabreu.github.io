@@ -641,7 +641,7 @@ Worker: supervisor.start() → os.fork()
 </code></pre><p>The Triggerer kept reporting healthy heartbeats to MWAA while silently failing to route resume events. From the outside, everything looked fine. Inside, tasks were frozen.</p>
 <h2 id="why-night-one-was-fine">Why night one was fine</h2>
 <p>No OpenLineage. The baseline 3.2.1 Triggerer was operating within safe bounds. We only crossed the threshold when metadata listeners and a batch of newly enabled deferrable Airbyte tasks landed at the same time during peak hours.</p>
-<p>Our dev environment never saw it, in the workload on dev is way lower.</p>
+<p>Our dev environment never saw it, as the workload on dev is way lower.</p>
 <h2 id="what-we-tried">What we tried</h2>
 <p><strong>Short-term:</strong> flip high-frequency Airbyte syncs to synchronous execution. Setting <code>deferrable=False</code> bypasses the Triggerer entirely and pushes work onto workers with a hard timeout:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> timedelta

@@ -623,9 +623,9 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">November 7, 2021</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-11-07-the-horrible-azure-devops-pipeline-ui/">The horrible azure devops ui</a></h1>
       <div class="content">
-        Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI stills is horrible.
+        Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI still is horrible.
 So&hellip; Let&rsquo;s put into situation, there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn&rsquo;t work.
-I know that there are three parts involving in a pipeline for sure:
+I know that there are three parts involved in a pipeline for sure:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-11-07-the-horrible-azure-devops-pipeline-ui/" style="height:28px">
@@ -649,11 +649,11 @@ I know that there are three parts involving in a pipeline for sure:
       <h2 class="subtitle is-6 date">October 1, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-10-01-jugando-con-df/">Jugando con Data Factory</a></h1>
       <div class="content">
-        Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo habia usado para algunas migraciones de datos.
-Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitabamos simplificar la solución implementada para migrar datos.
+        Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo había usado para algunas migraciones de datos.
+Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitábamos simplificar la solución implementada para migrar datos.
 Una representación sencilla de la arquitectura actual sería:
 En un flujo muy sencillo sería esto:
-La etl escribe un fichero csv con spark en un directorio de un blob storage. La primera function filtra los ficheros de spark que no son part- y se encarga de notificar a una function que actua de gateway para el batch con que fichero queremos enviar, el nombre original, el path y el nombre que queremos darle. Esta function de gateway se encarga de realizar las llamadas necesarias a la api de Azure para generar una tarea en el batch. El batch se encarga de comprimir el fichero y enviarlo al sftp del cliente, recuperando las credenciales según el tipo de fichero que se trate. Este proceso nos permitía trabajar con dos versiones del proyecto en lo que hacíamos la migración a la nueva versión. Ahora que la nueva versión ya está consolidada y hemos conseguido además que el cliente utilice un formato de compresión que podemos escribir directamente desde spark sin recurrir al batch, es el momento de cambiar la arquitectura de transferencia de datos.
+La etl escribe un fichero csv con spark en un directorio de un blob storage. La primera function filtra los ficheros de spark que no son part- y se encarga de notificar a una function que actúa de gateway para el batch con qué fichero queremos enviar, el nombre original, el path y el nombre que queremos darle. Esta function de gateway se encarga de realizar las llamadas necesarias a la api de Azure para generar una tarea en el batch. El batch se encarga de comprimir el fichero y enviarlo al sftp del cliente, recuperando las credenciales según el tipo de fichero que se trate. Este proceso nos permitía trabajar con dos versiones del proyecto en lo que hacíamos la migración a la nueva versión. Ahora que la nueva versión ya está consolidada y hemos conseguido además que el cliente utilice un formato de compresión que podemos escribir directamente desde spark sin recurrir al batch, es el momento de cambiar la arquitectura de transferencia de datos.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-10-01-jugando-con-df/" style="height:28px">
@@ -677,8 +677,8 @@ La etl escribe un fichero csv con spark en un directorio de un blob storage. La 
       <h2 class="subtitle is-6 date">May 30, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-05-31-acceso-keyvault-certificados/">Acceso al keyvault mediante certificados</a></h1>
       <div class="content">
-        En el proceso de migración de una aplicación de webjob a azure batch, nos encontramos con la problemática de gestionar los secretos. El servicio de batch se encarga de recoger una aplicación de un storage y hacer ejecuciones de ellas (tasks) en unas máquinas concretas (pool).
-Para poder gestionar los secretos de la aplicación, estos estaban guardados en keyvault. Y teníamos que acceder de forma segura a ello. Por eso optamos por utilizar la autenticación via certificado. La idea de este tutorial es reproducir los mismos pasos que he usado yo para poder usar este certificado.
+        En el proceso de migración de una aplicación de webjob a azure batch, nos encontramos con la problemática de gestionar los secretos. El servicio de batch se encarga de recoger una aplicación de un storage y hacer ejecuciones de ella (tasks) en unas máquinas concretas (pool).
+Para poder gestionar los secretos de la aplicación, estos estaban guardados en keyvault. Y teníamos que acceder de forma segura a ellos. Por eso optamos por utilizar la autenticación vía certificado. La idea de este tutorial es reproducir los mismos pasos que he usado yo para poder usar este certificado.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-05-31-acceso-keyvault-certificados/" style="height:28px">

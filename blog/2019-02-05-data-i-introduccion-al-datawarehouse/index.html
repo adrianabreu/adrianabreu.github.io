@@ -645,9 +645,9 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 <p>El resultado de esta transformación puede estar en tablas, pero no tiene por qué. No hace falta que haya una tecnología relacional, pueden ser simplemente conjuntos de archivos. De hecho, es un error intentar normalizar los datos si no lo están porque requieren una gran inversión de esfuerzo que debería usarse en el área de presentación.</p>
 <p>Por último, hay que cargar estos datos en las tablas dimensionales de cada data mart (en el siguiente apartado se explica lo que es un data mart).</p>
 <h3 id="data-presentation">Data Presentation:</h3>
-<p>En esta zona los datos se organizan, se almacenan y se hacen accesibles los usuarios para que los consulten, escriban informes o accedan aplicaciones de análisis.</p>
+<p>En esta zona los datos se organizan, se almacenan y se hacen accesibles a los usuarios para que los consulten, escriban informes o accedan a aplicaciones de análisis.</p>
 <p>Normalmente nos referimos a la zona de presentación como una serie de data marts. Un data mart representa los datos de un proceso del negocio.</p>
-<p>Los datos en esta zona deben estar en esquemas dimensionales. Ahora explicaremos en que consiste esto.</p>
+<p>Los datos en esta zona deben estar en esquemas dimensionales. Ahora explicaremos en qué consiste esto.</p>
 <h2 id="conceptos-adicionales">Conceptos adicionales:</h2>
 <h3 id="metadata">Metadata:</h3>
 <p>Los metadatos son toda la información del entorno de <em>Data Warehouse</em> que no son los datos en sí mismos. Aparecen en diversas formas y tienen que encajar en la estructura del <em>Data Warehouse</em>. El objetivo no es más que integrar y catalogar todas estas variedades de metadatos como si se tratase de una librería.</p>
@@ -687,7 +687,7 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 <p>Como nota, los <strong>hechos</strong> más útiles son numéricos y sumables, como la cantidad de dólares de una venta. Los que no son sumables tienen que ser convertidos en conteos o medias y los semiaditivos no encajaran en algunas dimensiones.</p>
 <p>Todas las tablas de hechos tienen dos o más claves foráneas (Foreign Key), actuando como relaciones muchos a muchos. La tabla en sí misma normalmente tiene una clave primaria formada por un subconjunto de sus claves foráneas, que se suele denominar clave compuesta.</p>
 <p><em>&ldquo;Toda tabla de hechos en un modelo dimensional tiene una clave compuesta, y toda tabla con una clave compuesta es una tabla de hechos en un modelo dimensional&rdquo;</em>.
-Para las claves primarias no debería hacer falta añadir un ROWID, aunque es posible, que por el tipo de negocio si que puedan entrar dos filas idénticas en la tabla de hecho y por tanto ahí tiene sentido añadirlo.</p>
+Para las claves primarias no debería hacer falta añadir un ROWID, aunque es posible, que por el tipo de negocio sí que puedan entrar dos filas idénticas en la tabla de hecho y por tanto ahí tiene sentido añadirlo.</p>
 <h3 id="dimension-table-tabla-de-dimensiones">Dimension Table (Tabla de dimensiones):</h3>
 <p>Las tablas de dimensiones contienen los descriptores del negocio. Una buena tabla de dimensiones tiene varias columnas que actúan como atributos y que son descripciones textuales. Por ejemplo, en el caso anterior, para un producto, podemos tener:</p>
 <table>
@@ -720,12 +720,12 @@ Para las claves primarias no debería hacer falta añadir un ROWID, aunque es po
       </tr>
   </tbody>
 </table>
-<p>Los mejores atributos son textutales y discretos. Deberían ser palabras reales y no criptogramas, o códigos. La idea es facilitar de cara al usuario del negocio el entendimiento del modelo.</p>
+<p>Los mejores atributos son textuales y discretos. Deberían ser palabras reales y no criptogramas, o códigos. La idea es facilitar de cara al usuario del negocio el entendimiento del modelo.</p>
 <p>Las tablas de dimensiones, además, están altamente desnormalizadas y a veces representan información de forma redundante. Por ejemplo en la tabla anterior para cada producto almacenamos su categoría y marca, pero lo hacemos en pos de mejorar la facilidad de uso y el rendimiento.</p>
 <h3 id="star-schema-modelo-en-estrella">Star Schema (Modelo en estrella)</h3>
 <p>Cuando unimos las tablas de hechos con las tablas de dimensiones, formamos una estructura característica denominada <em>star join schema</em>. Entre sus mejoras encontramos su simplicidad de cara al usuario donde pueden reconocer su negocio y además donde la escasa cantidad de joins hace que sean altamente escalables.</p>
 <h3 id="snowflake-model-modelo-de-copo-de-nieve">Snowflake Model (Modelo de copo de nieve)</h3>
-<p>Si en vez de mantener las tablas de dimensiones denormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminados redudancia acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representan un gran beneficio en el tamaño total de la base de datos.</p>
+<p>Si en vez de mantener las tablas de dimensiones denormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminamos redundancia acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representan un gran beneficio en el tamaño total de la base de datos.</p>
 
     </div>
     

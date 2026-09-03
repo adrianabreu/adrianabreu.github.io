@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Reading firebase data | Adrián Abreu</title>
-<meta name="description" content="Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we use it to detect where the people left at the initial app wizard. (We could measure it).
+<meta name="description" content="Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied."><meta property='og:title' content='Reading firebase data - Adrián Abreu'>
-<meta property='og:description' content='Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we use it to detect where the people left at the initial app wizard. (We could measure it).
+<meta property='og:description' content='Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-07-01-reading-firebase-data/'>
@@ -629,7 +629,7 @@ img[src$="#r"] {
     <h1 class="title">Reading firebase data</h1>
     
     <div class="content">
-      <p>Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we use it to detect where the people left at the initial app wizard. (We could measure it).</p>
+      <p>Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).</p>
 <p>It is quite simple to export your data to BigQuery: <a href="https://firebase.google.com/docs/projects/bigquery-export">https://firebase.google.com/docs/projects/bigquery-export</a></p>
 <p>But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.</p>
 <h1 id="spark---big-query-connector">Spark - Big Query Connector</h1>
@@ -640,7 +640,7 @@ img[src$="#r"] {
 <p>Our initial exported data will go to a big query table, those tables are prefixed with <strong>events_</strong> but, for the initial data that table won&rsquo;t be available and we should go against <strong>events_intraday_</strong>.</p>
 <p>I prefer to extract the metadata from both tables and ensure that the events tables have the proper information (remember that firebase has a 72h period where the table can be modified). And reflect the source table in a table field like <em>is_intraday</em>, so the users know where the data came from.</p>
 <h1 id="shifted-hours">Shifted hours</h1>
-<p>If you parse the timestamp of the rows you will find that for a given day there are two shifter hours from the day before, like:</p>
+<p>If you parse the timestamp of the rows you will find that for a given day there are two shifted hours from the day before, like:</p>
 <table>
   <thead>
       <tr>

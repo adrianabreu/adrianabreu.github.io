@@ -7,7 +7,7 @@
 <title>Multiplying rows in Spark | Adrián Abreu</title>
 <meta name="description" content="Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&amp;rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
 And we have an advertising campaign definition like this:
-campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeBank003 30 20 And then our BI teams defines the schema they want for their dashboards."><meta property='og:title' content='Multiplying rows in Spark - Adrián Abreu'>
+campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeBank003 30 20 And then our BI team defines the schema they want for their dashboards."><meta property='og:title' content='Multiplying rows in Spark - Adrián Abreu'>
 <meta property='og:description' content='Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
 And we have an advertising campaign definition like this:
 
@@ -36,7 +36,7 @@ And we have an advertising campaign definition like this:
       
   
 
-And then our BI teams defines the schema they want for their dashboards.'>
+And then our BI team defines the schema they want for their dashboards.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2021-11-11-multiplying-rows-in-spark/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='spark'><meta property='article:published_time' content='2021-11-11T18:32:32Z'/><meta property='article:modified_time' content='2021-11-11T18:32:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -679,7 +679,7 @@ img[src$="#r"] {
       </tr>
   </tbody>
 </table>
-<p>And then our BI teams defines the schema they want for their dashboards.</p>
+<p>And then our BI team defines the schema they want for their dashboards.</p>
 <table>
   <thead>
       <tr>
@@ -734,9 +734,9 @@ campaignDf
 .withColumn(&#34;cash&#34;, col(&#34;receiver_cash&#34;))
 .drop(&#34;receiver_cash&#34;)
 )
-</code></pre><p>Well it does what we want but if we don&rsquo;t cache this, Spark will compute the same dataframe twice and it will dupllicate efforts and perform poorly. And well, we&rsquo;re not doing anything quite special with any of them, so&hellip; Let&rsquo;s rewrite it.</p>
+</code></pre><p>Well it does what we want but if we don&rsquo;t cache this, Spark will compute the same dataframe twice and it will duplicate efforts and perform poorly. And well, we&rsquo;re not doing anything quite special with any of them, so&hellip; Let&rsquo;s rewrite it.</p>
 <p>We want to multiply our current rows, there is an operation that does it and that&rsquo;s the <code>explode</code>.
-So what we need is to add a column with and array thas has both values and explode it.</p>
+So what we need is to add a column with an array that has both values and explode it.</p>
 <pre tabindex="0"><code class="language-campaignDf.withColumn("type"," data-lang="campaignDf.withColumn("type","></code></pre><p>So now we have duplicated our rows and have something like this:</p>
 <table>
   <thead>
@@ -786,7 +786,7 @@ So what we need is to add a column with and array thas has both values and explo
       </tr>
   </tbody>
 </table>
-<p>Now what remains is quite straight forward, we just need to pick one column or another based on the the type we have and we will get with the desired result.</p>
+<p>Now what remains is quite straightforward, we just need to pick one column or another based on the type we have and we will get the desired result.</p>
 <pre tabindex="0"><code>campaignDf
 .withColumn(&#34;cash&#34;, 
     when( col(&#34;type&#34;) === &#34;Inviter&#34;, col(&#34;inviter_cash&#34;))

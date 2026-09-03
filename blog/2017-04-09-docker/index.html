@@ -625,7 +625,7 @@ img[src$="#r"] {
 <p>Los contenedores hacen uso de la virtualización a nivel de sistema operativo, con lo cual son mucho más ligeros y rápidos que las máquinas virtuales.</p>
 <h2 id="para-qué-lo-puedo-necesitar">¿Para qué lo puedo necesitar?</h2>
 <p>En el día a día, una de las cosas para las que Docker me resulta más útil sin duda es para desplegar las bases de datos en desarrollo.</p>
-<p>Sobre todo cuando trabajas con múltiples bases de datos, estar instalandos los distintos tipos: oracle, postgres, mysql, etcétera. No resulta del todo sencillo, y con docker se convierte en una tarea trivial.</p>
+<p>Sobre todo cuando trabajas con múltiples bases de datos, estar instalando los distintos tipos: oracle, postgres, mysql, etcétera. No resulta del todo sencillo, y con docker se convierte en una tarea trivial.</p>
 <p>También podemos utilizarlo para emparejar el entorno de desarrollo y producción (mantener mismas versiones y así asegurarnos de que no hay incompatibilidades).</p>
 <h2 id="y-no-me-sirve-vagrant">¿Y no me sirve Vagrant?</h2>
 <p>Por supuesto. Docker no es más que otra solución. Mucha gente ha trabajado hasta ahora utilizando Vagrant para automatizar el despliegue de sus máquinas virtuales, y creo que la mejor forma de comprender las diferencias entre una máquina virtual y un contenedor, es con la siguiente imagen:</p>
@@ -660,7 +660,7 @@ hello-world         latest              48b5124b2768        2 months ago        
 <pre tabindex="0"><code>docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                     NAMES
 111090b29e46        postgres:9.5        &#34;docker-entrypoint...&#34;   13 seconds ago      Up 11 seconds       0.0.0.0:32770-&gt;5432/tcp   prueba-postgres
-</code></pre><p>Como vemos, nuestro docker está escuchando en el puerto 32770. Hagamos a hacer la prueba de fuego:</p>
+</code></pre><p>Como vemos, nuestro docker está escuchando en el puerto 32770. Hagamos la prueba de fuego:</p>
 <img src="/images/docker-pgadmin.png" class="img-responsive">
 <p>¡Perfecto! Espero que esto os anime a usar docker y ganéis la flexibilidad que necesitáis.</p>
 

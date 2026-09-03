@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>SOLID Principles | Adrián Abreu</title>
-<meta name="description" content="SRP: Single Responsability Principle Una pieza de software debería tener una única razón para cambiar.
+<meta name="description" content="SRP: Single Responsibility Principle Una pieza de software debería tener una única razón para cambiar.
 Si una clase tiene más de una &amp;ldquo;responsabilidad&amp;rdquo; (razón de cambio), un cambio en algún requisito podría ser muy difícil de modelar. Ya que al cumplir con esta responsabilidad podríamos estar incumpliendo otras.
 Esto hace que el diseño sea realmente frágil y esté acoplado: es decir, se va a romper de formas inesperadas.
 Es importante ver que esta regla aunque es general no implica que tengamos que desgranar siempre todas las clases. Por ejemplo si una de mis clases se gestiona en base a una lógica establecida en la constitución española, no creo que esa lógica vaya a cambiar, con lo cual no es una razón de cambio y no pasa nada porque esté ahí."><meta property='og:title' content='SOLID Principles - Adrián Abreu'>
-<meta property='og:description' content='SRP: Single Responsability Principle
+<meta property='og:description' content='SRP: Single Responsibility Principle
 Una pieza de software debería tener una única razón para cambiar.
 Si una clase tiene más de una &ldquo;responsabilidad&rdquo; (razón de cambio), un cambio en algún requisito podría ser muy difícil de modelar. Ya que al cumplir con esta responsabilidad podríamos estar incumpliendo otras.
 Esto hace que el diseño sea realmente frágil y esté acoplado: es decir, se va a romper de formas inesperadas.
@@ -621,7 +621,7 @@ img[src$="#r"] {
     <h1 class="title">SOLID Principles</h1>
     
     <div class="content">
-      <h2 id="srp-single-responsability-principle">SRP: Single Responsability Principle</h2>
+      <h2 id="srp-single-responsibility-principle">SRP: Single Responsibility Principle</h2>
 <p><strong>Una pieza de software debería tener una única razón para cambiar.</strong></p>
 <p>Si una clase tiene más de una &ldquo;responsabilidad&rdquo; (razón de cambio), un cambio en algún requisito podría ser muy difícil de modelar. Ya que al cumplir con esta responsabilidad podríamos estar incumpliendo otras.</p>
 <p>Esto hace que el diseño sea realmente frágil y esté acoplado: es decir, se va a romper de formas inesperadas.</p>
@@ -630,12 +630,12 @@ img[src$="#r"] {
 <p><strong>Una pieza de software debe ser abierta para extensión pero cerrada a modificación.</strong></p>
 <p>Este principio hace referencia a dos partes y puede resultar muy abstracto. La primera parte dice que una pieza de software debe ser abierta para extensión.</p>
 <p>Esto significa que podemos agregarle funcionalidad.</p>
-<p>La segun parte nos dice que el código debe ser cerrado a modificaciones, es decir no debe ser modificado.</p>
+<p>La segunda parte nos dice que el código debe ser cerrado a modificaciones, es decir no debe ser modificado.</p>
 <p>¿Cómo podemos cumplir dos cosas al mismo tiempo? La clave está en las <strong>abstracciones</strong>.</p>
 <p>Si nuestra pieza de software en vez de aceptar una clase o un tipo concreto acepta una abstracción podemos incrementar nuestra funcionalidad (permitir que trabaje con más tipos de clases que implementen esa interfaz) sin modificar el código ya existente.</p>
 <h2 id="lsp-liskov-substitution-principle">LSP: Liskov Substitution Principle</h2>
-<p><strong>Una pieza de software que hace referencia a clases base (o interfaces) debe ser capaz de usar objetos de clases derivadas sin saberlo&quot;.</strong></p>
-<p>Si hemos cumplido con el principio OCP ahora estaremos dependiendo de una interfaz, sin embargo, si esta regla no se comprende bien puede que violemos otro principio si intentamos averiguar que tipo derivado estamos usando.</p>
+<p><strong>Una pieza de software que hace referencia a clases base (o interfaces) debe ser capaz de usar objetos de clases derivadas sin saberlo.</strong></p>
+<p>Si hemos cumplido con el principio OCP ahora estaremos dependiendo de una interfaz, sin embargo, si esta regla no se comprende bien puede que violemos otro principio si intentamos averiguar qué tipo derivado estamos usando.</p>
 <pre tabindex="0"><code>void DrawShape(const Shape&amp; s)
 {
     if (typeid(s) == typeid(Square))
@@ -643,13 +643,13 @@ img[src$="#r"] {
     else if (typeid(s) == typeid(Circle))
         DrawCircle(static_cast&lt;Circle&amp;&gt;(s));
 }
-</code></pre><p>En este ejemplo de Rob C. Martin, se usa la información en tiempo de ejecución para actuar segun la clase derivada, y esto es una viola el principio de sustitución de Liskov.</p>
-<p>Si hemos de gestionar que tipo hace cada cosa, entonces está claro que no es nuestra responsabilidad dibujar la figura, sino que la figura debería dibujarse a sí misma.</p>
+</code></pre><p>En este ejemplo de Rob C. Martin, se usa la información en tiempo de ejecución para actuar según la clase derivada, y esto viola el principio de sustitución de Liskov.</p>
+<p>Si hemos de gestionar qué tipo hace cada cosa, entonces está claro que no es nuestra responsabilidad dibujar la figura, sino que la figura debería dibujarse a sí misma.</p>
 <pre tabindex="0"><code>void DrawShape(const Shape&amp; s)
 {
     s.Draw();
 }
-</code></pre><p>También se puede violar el principio de substitución de Liskov por crear comportamientos que en un principio parecen razonables pero que desde el punto de vista de los clientes no cumplen con todas las condiciones.</p>
+</code></pre><p>También se puede violar el principio de sustitución de Liskov por crear comportamientos que en un principio parecen razonables pero que desde el punto de vista de los clientes no cumplen con todas las condiciones.</p>
 <p>Para esto es necesario dejar claro un ejemplo, digamos que tengo un método que recibe un pato y hace que el pato parpee.</p>
 <pre tabindex="0"><code>public interface IDuck {
     String Quack();
@@ -659,7 +659,7 @@ function MakeDuckQuack(IDuck duck) {
     duck.Quack();
 }
 </code></pre><p>Sin embargo, a la hora de diseñar, decido que mi patito de goma es también un pato, pero obviamente un patito de goma no puede hacer quack,
-asi que como es un pato pero no hace quack, lo más sensato es no dar</p>
+así que como es un pato pero no hace quack, lo más sensato es no dar</p>
 <pre tabindex="0"><code>public class RubberDuck implements IDuck {
     String Quack() {
         throw  new NotImplementedException();
@@ -667,14 +667,14 @@ asi que como es un pato pero no hace quack, lo más sensato es no dar</p>
 }
 </code></pre><p>Si ahora nuestro método quisiera hacer uso se encontraría con una desagradable sorpresa de una excepción no esperada, con lo cual no estamos cumpliendo el principio de sustitución de Liskov.</p>
 <h2 id="isp-interface-segregation-principle">ISP: Interface Segregation Principle</h2>
-<p><strong>Los clientes no deberían ser forzados a depender en interfaces que no usan.</strong></p>
-<p>Este principio hace referencia a las desventajas de las interfaces &ldquo;gordas&rdquo;. Si dependemos de una interfaz que agrupa mucha funcionalidad en ese caso estamos creando acomplamiento en todos los clientes de esta interfaz, aunque usen subpartes diferentes de la misma.</p>
-<p>Para evitar esto, lo mejor que podemos hacer es desgranar nuestra interface en pequeñas interfaces que se hangan cargo de una ressponsabilidad concreta.</p>
+<p><strong>Los clientes no deberían ser forzados a depender de interfaces que no usan.</strong></p>
+<p>Este principio hace referencia a las desventajas de las interfaces &ldquo;gordas&rdquo;. Si dependemos de una interfaz que agrupa mucha funcionalidad en ese caso estamos creando acoplamiento en todos los clientes de esta interfaz, aunque usen subpartes diferentes de la misma.</p>
+<p>Para evitar esto, lo mejor que podemos hacer es desgranar nuestra interface en pequeñas interfaces que se hagan cargo de una responsabilidad concreta.</p>
 <h2 id="dip-dependency-inversion-principle">DIP: Dependency Inversion Principle</h2>
-<p><strong>Los módulos de alto no nivel no deben depender de módulos de bajo nivel. Ambos depender de abstracciones. Y estas abstracciones no deben depender de detalles, son los detalles los que deberían depender de las abstracciones.</strong></p>
+<p><strong>Los módulos de alto nivel no deben depender de módulos de bajo nivel. Ambos deben depender de abstracciones. Y estas abstracciones no deben depender de detalles, son los detalles los que deberían depender de las abstracciones.</strong></p>
 <p>Los módulos de alto nivel serían aquellos que contienen la lógica de negocio y el modelo, en definitiva <em>&ldquo;nuestra&rdquo;</em> aplicación. Y nuestro objetivo es, por supuesto, reutilizarlos.</p>
 <p>Si dependemos directamente de módulos de bajo nivel estamos limitando seriamente esta reutilización, por lo que debemos depender siempre de abstracciones, en vez de los propios módulos.</p>
-<p>Un buen ejemplo es el patrón DAO. Donde el acceso a la capa de persistencia queda oculta, ya no nos importa donde lo vamos a persistir. ¿Es un fichero? ¿Una base de datos? Da igual, mientras cumpla con la abstracción, funcionará.</p>
+<p>Un buen ejemplo es el patrón DAO. Donde el acceso a la capa de persistencia queda oculto, ya no nos importa donde lo vamos a persistir. ¿Es un fichero? ¿Una base de datos? Da igual, mientras cumpla con la abstracción, funcionará.</p>
 <p>He preparado un conjunto de diapositivas para explicar estos principios que acompañarían a esta charla. <a href="https://1drv.ms/p/s!AoC6q0w0j0MZg0CTWhdpW_TL2EWR">Se pueden ver estas diapositivas aquí.</a></p>
 
     </div>

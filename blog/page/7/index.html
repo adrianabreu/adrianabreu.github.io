@@ -620,10 +620,10 @@ img[src$="#r"] {
         
       </div>
       <h2 class="subtitle is-6 date">August 25, 2020</h2>
-      <h1 class="title"><a href="https://adrianabreu.com/blog/2020-08-25-detectando-ficheros-pequenos/">Detectando ficheros pequenos Spark</a></h1>
+      <h1 class="title"><a href="https://adrianabreu.com/blog/2020-08-25-detectando-ficheros-pequenos/">Detectando ficheros pequeños Spark</a></h1>
       <div class="content">
-        Uno de los mayores problemas de rendimiento que podemos encontrar en los datalake es tener que mover una enorme cantidad de ficheros pequeños, por el overhead que eso representa en las transacciones. Este post de databricks recomendada https://forums.databricks.com/questions/101/what-is-an-optimal-size-for-file-partitions-using.html que se crearan ficheros de 1GB parquet.
-Sin embargo mucha gente no sabe como detectar esto. Hace poco estuve jugando con un notebook y usando simplemente las herramientas del dbutils pude clasificar los ficheros que tenia en las entidades del datalake en múltiples categorías, así podría estimar cuantos ficheros había en un rango de tiempo.
+        Uno de los mayores problemas de rendimiento que podemos encontrar en los datalakes es tener que mover una enorme cantidad de ficheros pequeños, por el overhead que eso representa en las transacciones. Este post de databricks recomienda https://forums.databricks.com/questions/101/what-is-an-optimal-size-for-file-partitions-using.html que se crearán ficheros de 1GB parquet.
+Sin embargo mucha gente no sabe cómo detectar esto. Hace poco estuve jugando con un notebook y usando simplemente las herramientas del dbutils pude clasificar los ficheros que tenía en las entidades del datalake en múltiples categorías, así podría estimar cuántos ficheros había en un rango de tiempo.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-08-25-detectando-ficheros-pequenos/" style="height:28px">
@@ -677,8 +677,8 @@ Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, 
       <h2 class="subtitle is-6 date">May 30, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-05-31-acceso-keyvault-certificados/">Acceso al keyvault mediante certificados</a></h1>
       <div class="content">
-        En el proceso de migración de una aplicación de webjob a azure batch, nos encontramos con la problemática de gestionar los secretos. El servicio de batch se encarga de recoger una aplicación de un storage y hacer ejecuciones de ellas (tasks) en unas máquinas concretas (pool).
-Para poder gestionar los secretos de la aplicación, estos estaban guardados en keyvault. Y teníamos que acceder de forma segura a ello. Por eso optamos por utilizar la autenticación via certificado. La idea de este tutorial es reproducir los mismos pasos que he usado yo para poder usar este certificado.
+        En el proceso de migración de una aplicación de webjob a azure batch, nos encontramos con la problemática de gestionar los secretos. El servicio de batch se encarga de recoger una aplicación de un storage y hacer ejecuciones de ella (tasks) en unas máquinas concretas (pool).
+Para poder gestionar los secretos de la aplicación, estos estaban guardados en keyvault. Y teníamos que acceder de forma segura a ellos. Por eso optamos por utilizar la autenticación vía certificado. La idea de este tutorial es reproducir los mismos pasos que he usado yo para poder usar este certificado.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-05-31-acceso-keyvault-certificados/" style="height:28px">
@@ -728,7 +728,7 @@ Por supuesto siempre recomiendo ver la charla, pero he querido condensar (aún m
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-04-07-notes-on-functional-programming-in-scala-i/">Notas sobre programación funcional en Scala I</a></h1>
       <div class="content">
         Hace unos días pude comprarme el libro de Paul Chiusano y Rúnar Bjarnason: Functional Programming in scala y no puedo estar más contento con él.
-Como ya es costumbre, aprovecho para dejar mis notas sobre el libro en el blog. No se trata de un resumen del mismo sino curiosidades que sé que volveré a consultar en un futuro. Intentaré que no queden post excesivamente largos haciendo un por capítulo. Igualmente, recomiendo a todo el mundo adquirir &ldquo;el libro rojo de Scala&rdquo; y echarle un vistazo.
+Como ya es costumbre, aprovecho para dejar mis notas sobre el libro en el blog. No se trata de un resumen del mismo sino curiosidades que sé que volveré a consultar en un futuro. Intentaré que no queden posts excesivamente largos haciendo uno por capítulo. Igualmente, recomiendo a todo el mundo adquirir &ldquo;el libro rojo de Scala&rdquo; y echarle un vistazo.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-04-07-notes-on-functional-programming-in-scala-i/" style="height:28px">
@@ -778,8 +778,8 @@ El procesamiento iba a ser reutilizado por otro proyecto. Y requería comprimir 
       <h2 class="subtitle is-6 date">November 9, 2019</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2019-11-09-spark-concepts-basicos/">Conceptos básicos de Spark</a></h1>
       <div class="content">
-        Nota del autor: Todos los contenidos de este artículo son extractos del libro &ldquo;The Data Engineer&rsquo;s Guide to Apache Spark&rdquo; que puedes descargar desde la pagina de databricks: https://databricks.com/lp/ebook/data-engineer-spark-guide
-Preludio: Cluster: Un cluster no es más que un conjunto de máquinas trabajando de forma coordinada. Un cluster de Spark se compone de nodos. Uno actúa como DRIVER y es el punto de entrada para el código del usuario. Los otros actúan como EXECUTOR que seran los encargados de realizar las operaciones.
+        Nota del autor: Todos los contenidos de este artículo son extractos del libro &ldquo;The Data Engineer&rsquo;s Guide to Apache Spark&rdquo; que puedes descargar desde la página de databricks: https://databricks.com/lp/ebook/data-engineer-spark-guide
+Preludio: Cluster: Un cluster no es más que un conjunto de máquinas trabajando de forma coordinada. Un cluster de Spark se compone de nodos. Uno actúa como DRIVER y es el punto de entrada para el código del usuario. Los otros actúan como EXECUTOR que serán los encargados de realizar las operaciones.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2019-11-09-spark-concepts-basicos/" style="height:28px">
@@ -807,7 +807,7 @@ Preludio: Cluster: Un cluster no es más que un conjunto de máquinas trabajando
 https://medium.com/@bogdan.cojocar/how-to-run-scala-and-spark-in-the-jupyter-notebook-328a80090b3b
 https://medium.com/@singhpraveen2010/install-apache-spark-and-configure-with-jupyter-notebook-in-10-minutes-ae120ebca597
 Se me ha hecho cuesta arriba el poder conectar un notebook de jupyter y utilizar Scala. Entre configurar el apache toree para poder usar scala en los notebooks y algún error luego en spark al usarlo desde IntelliJ, me he acabado rindiendo.
-Nota del autor: Como disclaimer esto ocurre probablemente porque estoy en Manjaro y mi version de Scala es incompatible. Esta clase de problemas en su día las solucionaba fijando una versión, sin embargo, creo que teniendo una herramienta tan potente como es Docker estoy reinventando la rueda par un problema ya resuelto. Además de que voy a probarlo también en un windows para ver que es una solución agnóstical SO.
+Nota del autor: Como disclaimer esto ocurre probablemente porque estoy en Manjaro y mi versión de Scala es incompatible. Esta clase de problemas en su día las solucionaba fijando una versión, sin embargo, creo que teniendo una herramienta tan potente como es Docker estoy reinventando la rueda para un problema ya resuelto. Además de que voy a probarlo también en un windows para ver que es una solución agnóstica al SO.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2019-11-10-empezando-en-spark-con-docker/" style="height:28px">

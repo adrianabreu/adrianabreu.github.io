@@ -647,8 +647,8 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">July 21, 2021</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-07-21-funny-bug/">A funny bug</a></h1>
       <div class="content">
-        Ayer mismo estaba intentando analizar unos data_types para completar una exportación al backend. La idea era sencilla, buscar para cada usuario la ultima información disponible en una tabla que representaba actualizaciones sobre su perfil.
-Como a su perfil podías &ldquo;añadir&rdquo;, &ldquo;actualizar&rdquo; y &ldquo;eliminar&rdquo; cosas, pues existian los tres tipos en la tabla. Para que la imaginemos mejor sería tal que así:
+        Ayer mismo estaba intentando analizar unos data_types para completar una exportación al backend. La idea era sencilla, buscar para cada usuario la última información disponible en una tabla que representaba actualizaciones sobre su perfil.
+Como a su perfil podías &ldquo;añadir&rdquo;, &ldquo;actualizar&rdquo; y &ldquo;eliminar&rdquo; cosas, pues existían los tres tipos en la tabla. Para que la imaginemos mejor sería tal que así:
 user_id favorite_stuff operation metadata A Chocolate Add &hellip; A Chocolate Update &hellip; B Milk Remove &hellip; B Cornflakes Add &hellip; De tal manera que habría que combinar todos los eventos para saber cual es el perfil actual del usuario y aplicar cierta lógica. Sin embargo los eventos que habían llegado realmente eran así:
 
         
@@ -674,8 +674,8 @@ user_id favorite_stuff operation metadata A Chocolate Add &hellip; A Chocolate U
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-05-06-exporting-firebase-data/">Exportando los datos de firebase</a></h1>
       <div class="content">
         Si trabajamos analizando los datos de una aplicación móvil es muy probable que esté integrado algún sistema para trackear los eventos de la app. Y entre ellos, uno de los más conocidos es Firebase.
-Estos eventos contienen mucha información útil y nos permiten por ejemplo saber, un usuario que se ha ido cuanto tiempo ha usado la aplicación o cuantos dias han pasado.
-O si realmente ha seguido el flujo de acciones que esperabamos (con un diagrama de sankey podríamos ver donde se han ido los usuarios).
+Estos eventos contienen mucha información útil y nos permiten por ejemplo saber, un usuario que se ha ido cuánto tiempo ha usado la aplicación o cuántos días han pasado.
+O si realmente ha seguido el flujo de acciones que esperábamos (con un diagrama de sankey podríamos ver donde se han ido los usuarios).
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-05-06-exporting-firebase-data/" style="height:28px">
@@ -700,7 +700,7 @@ O si realmente ha seguido el flujo de acciones que esperabamos (con un diagrama 
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-01-04-notes-storytelling-with-data-/">Notas sobre storytelling with data</a></h1>
       <div class="content">
         Como uno de los objetivos antes de cambiar de año quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
-Aún así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a expotar sus datos a csv para luego cargarlos en excel.
+Aún así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-01-04-notes-storytelling-with-data-/" style="height:28px">
@@ -725,7 +725,7 @@ Aún así, empezando un dashboard de cero, es muy difícil transmitir la informa
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-12-30-configurando-poetry-gitlab/">Configurando poetry y gitlab</a></h1>
       <div class="content">
         Hace poco más de un mes cambié de trabajo y me encontré además con un cambio de stack considerable. Ahora estoy trabajando con aws + github + python. Y bueno, al margen de los cambios de conceptos y demás, me ha llevado bastante encontrar un flujo de trabajo que no me pareciera &ldquo;frágil&rdquo;.
-Lo primero y que me ha decepcionado bastante es que github no incluye soporte para hostear paquetes de python. Lo tendrá sí, pero sin fecha clara y por lo pronto parece que será despues de Junio de 2021.
+Lo primero y que me ha decepcionado bastante es que github no incluye soporte para hostear paquetes de python. Lo tendrá sí, pero sin fecha clara y por lo pronto parece que será después de Junio de 2021.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-12-30-configurando-poetry-gitlab/" style="height:28px">
@@ -749,11 +749,11 @@ Lo primero y que me ha decepcionado bastante es que github no incluye soporte pa
       <h2 class="subtitle is-6 date">October 1, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-10-01-jugando-con-df/">Jugando con Data Factory</a></h1>
       <div class="content">
-        Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo habia usado para algunas migraciones de datos.
-Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitabamos simplificar la solución implementada para migrar datos.
+        Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo había usado para algunas migraciones de datos.
+Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitábamos simplificar la solución implementada para migrar datos.
 Una representación sencilla de la arquitectura actual sería:
 En un flujo muy sencillo sería esto:
-La etl escribe un fichero csv con spark en un directorio de un blob storage. La primera function filtra los ficheros de spark que no son part- y se encarga de notificar a una function que actua de gateway para el batch con que fichero queremos enviar, el nombre original, el path y el nombre que queremos darle. Esta function de gateway se encarga de realizar las llamadas necesarias a la api de Azure para generar una tarea en el batch. El batch se encarga de comprimir el fichero y enviarlo al sftp del cliente, recuperando las credenciales según el tipo de fichero que se trate. Este proceso nos permitía trabajar con dos versiones del proyecto en lo que hacíamos la migración a la nueva versión. Ahora que la nueva versión ya está consolidada y hemos conseguido además que el cliente utilice un formato de compresión que podemos escribir directamente desde spark sin recurrir al batch, es el momento de cambiar la arquitectura de transferencia de datos.
+La etl escribe un fichero csv con spark en un directorio de un blob storage. La primera function filtra los ficheros de spark que no son part- y se encarga de notificar a una function que actúa de gateway para el batch con qué fichero queremos enviar, el nombre original, el path y el nombre que queremos darle. Esta function de gateway se encarga de realizar las llamadas necesarias a la api de Azure para generar una tarea en el batch. El batch se encarga de comprimir el fichero y enviarlo al sftp del cliente, recuperando las credenciales según el tipo de fichero que se trate. Este proceso nos permitía trabajar con dos versiones del proyecto en lo que hacíamos la migración a la nueva versión. Ahora que la nueva versión ya está consolidada y hemos conseguido además que el cliente utilice un formato de compresión que podemos escribir directamente desde spark sin recurrir al batch, es el momento de cambiar la arquitectura de transferencia de datos.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-10-01-jugando-con-df/" style="height:28px">
@@ -777,8 +777,8 @@ La etl escribe un fichero csv con spark en un directorio de un blob storage. La 
       <h2 class="subtitle is-6 date">September 29, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-12-29-spark-joins/">Tipos de join en spark</a></h1>
       <div class="content">
-        Hace unos días tuve la fortuna (o desgracia) de implementar la lógica más compleja de todo el dominio. El resultado, como esperaba, una etl que falaba por recursos constantementes. El problema:
-Caused by: org.apache.spark.SparkException: Could not execute broadcast in 300 secs. You can increase the timeout for broadcasts via spark.sql.broadcastTimeout or disable broadcast join by setting spark.sql.autoBroadcastJoinThreshold to -1 Lo primero fue revisar el plan de ejecución para ver que estaba sucediendo.
+        Hace unos días tuve la fortuna (o desgracia) de implementar la lógica más compleja de todo el dominio. El resultado, como esperaba, una etl que fallaba por recursos constantemente. El problema:
+Caused by: org.apache.spark.SparkException: Could not execute broadcast in 300 secs. You can increase the timeout for broadcasts via spark.sql.broadcastTimeout or disable broadcast join by setting spark.sql.autoBroadcastJoinThreshold to -1 Lo primero fue revisar el plan de ejecución para ver qué estaba sucediendo.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-12-29-spark-joins/" style="height:28px">
@@ -807,7 +807,7 @@ Caused by: org.apache.spark.SparkException: Could not execute broadcast in 300 s
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-09-02-calcular-el-domingo-correspondiente/">Calcular el domingo de la semana</a></h1>
       <div class="content">
         A la hora de publicar reportes es común agrupar los datos por semanas. Otro motivo es alinearse con el negocio donde los cierres pueden producirse en días concretos, por ejemplo, un domingo.
-En esos casos si tenemos los datos particionados por días nos interesa saber a que domingo correspondería cada uno de los datos.
+En esos casos si tenemos los datos particionados por días nos interesa saber a qué domingo correspondería cada uno de los datos.
 Los que venimos de otros entornos tendemos a pensar en esas complicadas librerías de fechas (moment.js, jodatime, etc). Incluso alguien podría pensar en extraer los datos del dataframe y procesarlo en local.
 
         

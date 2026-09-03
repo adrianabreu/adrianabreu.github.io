@@ -623,9 +623,9 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">August 22, 2026</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2026-08-22-preparando-databricks-certified-engineer-profesional-iv/">Preparando databricks certified engineer professional (V)</a></h1>
       <div class="content">
-        Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo más motivación.
+        Seguimos repasando y estudiando, ha habido drama con Snowflake, así que tengo más motivación.
 Section 3: Data Transformation, Cleansing, and Quality Write efficient Spark SQL and PySpark code to apply advanced data transformations, including window functions, joins, and aggregations, to manipulate and analyze large Datasets. Aquí voy a hablar de las reglas de oro:
-a) Lee lo mínimo indispensable. Si hay particiones, úsalas, si no necesitas una columna, no la leas. b) Rompe el plan una vez. Hubo un tiempo que vi abusacar del .cache(). La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché. c) Esto es programación funcional, componer es ganar. d) Ordena solo si lo necesitas, que no es gratis, leñe, que tiras un shuffle.
+a) Lee lo mínimo indispensable. Si hay particiones, úsalas, si no necesitas una columna, no la leas. b) Rompe el plan una vez. Hubo un tiempo que vi abusar del .cache(). La realidad es que partir las ejecuciones rara vez era mejor. Mucho más fiable confiar en el disk caché. c) Esto es programación funcional, componer es ganar. d) Ordena solo si lo necesitas, que no es gratis, leñe, que tiras un shuffle.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2026-08-22-preparando-databricks-certified-engineer-profesional-iv/" style="height:28px">
@@ -704,7 +704,7 @@ Section 6: Cost &amp; Performance Optimization Understand delta optimization tec
         Continuamos aprendiendo, hoy con github caído :)
 Hoy me toca centrarme en Data Sharing and Federation y Data Governance.
 De nuevo vamos a la guía del PDF:
-Section 4: Data Sharing and Federation Demonstrate delta sharing securely between Databricks deployments using Databricks to Databricks Sharing (D2D) or to external platforms using the open sharing protocol (D2O). Configure Lakehouse Federation with proper governance across the supported source Systems. Use Delta Share to share live data from Lakehouse to any computing platform. &lt;- Eso es ahora Opensharing, así que no sé. Ya pido perdón porque esta parte es un poco de peñazo teórico, pero es lo que hay. De paso dejo en negrita la tipica pregunta trampa:
+Section 4: Data Sharing and Federation Demonstrate delta sharing securely between Databricks deployments using Databricks to Databricks Sharing (D2D) or to external platforms using the open sharing protocol (D2O). Configure Lakehouse Federation with proper governance across the supported source Systems. Use Delta Share to share live data from Lakehouse to any computing platform. &lt;- Eso es ahora Opensharing, así que no sé. Ya pido perdón porque esta parte es un poco de peñazo teórico, pero es lo que hay. De paso dejo en negrita la típica pregunta trampa:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2026-08-16-preparando-databricks-certified-engineer-profesional-ii/" style="height:28px">
@@ -785,7 +785,7 @@ We wanted to know what they queried, so we tried to use Unity Catalog&rsquo;s in
       <div class="content">
         I&rsquo;ve been subscribed to https://www.dataengineeringweekly.com/p/data-engineering-weekly-148 for years. This last number included several on-call posts on Medium. I found these quite useful.
 Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data and it was ok too.
-Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table tiny) and the metadata didn&rsquo;t update either.
+Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2023-10-02-repairing-metadata-unity-catalog/" style="height:28px">
@@ -814,7 +814,7 @@ Metaplane checks our delta table freshness by querying the table information ava
       <h1 class="title"><a href="https://adrianabreu.com/blog/2023-07-28-extra_params_databricksrunnow/">Adding extra params on DatabricksRunNowOperator</a></h1>
       <div class="content">
         With the new Databricks jobs API 2.1 you have different parameters depending on the kind of tasks you have in your workflow. Like: jar_params, sql_params, python_params, notebook_params&hellip;
-And not always the airflow operator is ready to handle all of the. If we check the current release of the DatabricksRunNowOperator, we can see that there is only support for: notebook_params python_params python_named_parameters jar_params spark_submit_params And not the query_params mentioned earlier. But there is a way of combining both, there is a param called jsob that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!
+And not always the airflow operator is ready to handle all of them. If we check the current release of the DatabricksRunNowOperator, we can see that there is only support for: notebook_params python_params python_named_parameters jar_params spark_submit_params And not the query_params mentioned earlier. But there is a way of combining both, there is a param called json that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2023-07-28-extra_params_databricksrunnow/" style="height:28px">

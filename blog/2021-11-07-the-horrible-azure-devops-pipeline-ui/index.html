@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>The horrible azure devops ui | Adrián Abreu</title>
-<meta name="description" content="Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI stills is horrible.
+<meta name="description" content="Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI still is horrible.
 So&amp;hellip; Let&amp;rsquo;s put into situation, there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn&amp;rsquo;t work.
-I know that there are three parts involving in a pipeline for sure:"><meta property='og:title' content='The horrible azure devops ui - Adrián Abreu'>
-<meta property='og:description' content='Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI stills is horrible.
+I know that there are three parts involved in a pipeline for sure:"><meta property='og:title' content='The horrible azure devops ui - Adrián Abreu'>
+<meta property='og:description' content='Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI still is horrible.
 So&hellip; Let&rsquo;s put into situation, there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn&rsquo;t work.
-I know that there are three parts involving in a pipeline for sure:'>
+I know that there are three parts involved in a pipeline for sure:'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2021-11-07-the-horrible-azure-devops-pipeline-ui/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='azure'><meta property='article:published_time' content='2021-11-07T16:32:32Z'/><meta property='article:modified_time' content='2021-11-07T16:32:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -625,20 +625,20 @@ img[src$="#r"] {
     <h1 class="title">The horrible azure devops ui</h1>
     
     <div class="content">
-      <p><strong>Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI stills is horrible</strong>.</p>
+      <p><strong>Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI still is horrible</strong>.</p>
 <p>So&hellip; Let&rsquo;s put into situation, there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn&rsquo;t work.</p>
-<p>I know that there are three parts involving in a pipeline for sure:</p>
+<p>I know that there are three parts involved in a pipeline for sure:</p>
 <ol>
 <li>The yml file in your repo, describing the jobs for the pipeline.</li>
 <li>The pipeline in devops, handling the config and the run on the azure devops side.</li>
 <li>And the webhooks section in the bitbucket repository configuring the needed trigger when the needed events are met.</li>
 </ol>
-<p>So&hellip; I started looking and the pipeline in devops. And ok, this has been there for ages, but I hadn&rsquo;t needed to touch it for ages too, so let&rsquo;s see.</p>
+<p>So&hellip; I started looking at the pipeline in devops. And ok, this has been there for ages, but I hadn&rsquo;t needed to touch it for ages too, so let&rsquo;s see.</p>
 <p>From a pipeline click on edit.</p>
 <p><img src="/images/devops-ui/edit-pipeline.png" alt="Edit Pipeline"></p>
 <p>Then on the 3 dots at right and go to triggers.</p>
 <p><img src="/images/devops-ui/trigger_section.png" alt="Trigger section"></p>
-<p>And important note about this section, I came after this after my pull request build not being triggered. I just deleted all the webhooks on the bitbucket side and discover than you can recreate them from this section. A yellow display will appear and you can regenerate the connection.</p>
+<p>And important note about this section, I came to this after my pull request build not being triggered. I just deleted all the webhooks on the bitbucket side and discovered that you can recreate them from this section. A yellow display will appear and you can regenerate the connection.</p>
 <p>So now click on the yaml tab on the left and go for &ldquo;get sources&rdquo; under pipeline, and voilá! You can change the connection that was being used for your repo!</p>
 <p><img src="/images/devops-ui/yaml_section.png" alt="Yaml Section"></p>
 <p>And please, microsoft, make it easier. I know this is not the normal case, but contextual submenus with no direct options are never good.</p>

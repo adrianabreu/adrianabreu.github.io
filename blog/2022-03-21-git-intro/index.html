@@ -6,11 +6,11 @@
 
 <title>Git 101 | Adrián Abreu</title>
 <meta name="description" content="From time to time I get to the same place, telling some people about git, what it solves and some basic usage.
-Since I&amp;rsquo;ve done it a lot recenly I wanted to write down a post and enjoy it.
+Since I&amp;rsquo;ve done it a lot recently I wanted to write down a post and enjoy it.
 What is git? Git is a gift from the gods for the following use cases:
 My laptop is broke! I need the data there is a whole month of work there!"><meta property='og:title' content='Git 101 - Adrián Abreu'>
 <meta property='og:description' content='From time to time I get to the same place, telling some people about git, what it solves and some basic usage.
-Since I&rsquo;ve done it a lot recenly I wanted to write down a post and enjoy it.
+Since I&rsquo;ve done it a lot recently I wanted to write down a post and enjoy it.
 What is git?
 Git is a gift from the gods for the following use cases:
 
@@ -624,7 +624,7 @@ img[src$="#r"] {
     
     <div class="content">
       <p>From time to time I get to the same place, telling some people about git, what it solves and some basic usage.</p>
-<p>Since I&rsquo;ve done it a lot recenly I wanted to write down a post and enjoy it.</p>
+<p>Since I&rsquo;ve done it a lot recently I wanted to write down a post and enjoy it.</p>
 <h1 id="what-is-git">What is git?</h1>
 <p>Git is a gift from the gods for the following use cases:</p>
 <ul>
@@ -647,7 +647,7 @@ _ _ _ _
 
 | 2 |
 
-|_ _ _ _| Thank in git is identified as a **commit** a picture of my bag.
+|_ _ _ _| That in git is identified as a **commit** a picture of my bag.
 
 I talked with the sales team and they offered me a good exchange my 2 for their 4.
 
@@ -665,12 +665,12 @@ So my history could be seen as:
 
 First commit (1,2,3) -&gt; Second commit (2 -&gt; 4)
 
-But this will be really slow to regenerate the state at some point since all operations are dependent. So git stores all the data in the snapshot but it performs and underlying trick, if the file did not change it will share the previous reference.
+But this will be really slow to regenerate the state at some point since all operations are dependent. So git stores all the data in the snapshot but it performs an underlying trick, if the file did not change it will share the previous reference.
 </code></pre><p>By storing all the data in each commit I can go to any point really really fast.</p>
 <h3 id="does-it-work-automatically-no">Does it work automatically? No.</h3>
 <p>The git &ldquo;flow&rdquo; is usually described as &ldquo;zones&rdquo;. Let&rsquo;s go bit by bit.</p>
 <h3 id="how-do-i-start-with-git">How do I start with git?</h3>
-<p>Just install it following the official docs and also do the intiial config <a href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">https://git-scm.com/book/en/v2/Getting-Started-Installing-Git</a></p>
+<p>Just install it following the official docs and also do the initial config <a href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">https://git-scm.com/book/en/v2/Getting-Started-Installing-Git</a></p>
 <p>From the second link we just need to set our name and email:
 <a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup</a></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-console" data-lang="console"><span style="display:flex;"><span>$ git config --global user.name <span style="color:#e6db74">&#34;John Doe&#34;</span>
@@ -679,18 +679,18 @@ But this will be really slow to regenerate the state at some point since all ope
 <p>Just get into a folder (that may already contain some files) and type in the console &ldquo;git init&rdquo;. That will create the magic &ldquo;.git&rdquo; directory (the point before git indicates that it is a hidden directory).</p>
 <h3 id="second-what-can-i-do-now">Second what can I do now?</h3>
 <p>Now all the files you create are in the <strong>working area</strong> that is your local file system.</p>
-<p>If you want to persist some changes, you need to put them into the <strong>staging area</strong> in order to make so, you need to <strong>add</strong> then, just type <code>git add &lt;file_name&gt;</code> or <code>git add .</code> for adding all the changes to the staging area.</p>
-<p><em>Note: this area do not exists by itself, internally git has a file called index where it tracks all the changes so you basically are writing changes into that file. That means that you could store some changes on a file and also delete that file for the working area! Commit the changes and still do not see the file</em></p>
+<p>If you want to persist some changes, you need to put them into the <strong>staging area</strong> in order to make so, you need to <strong>add</strong> them, just type <code>git add &lt;file_name&gt;</code> or <code>git add .</code> for adding all the changes to the staging area.</p>
+<p><em>Note: this area does not exist by itself, internally git has a file called index where it tracks all the changes so you basically are writing changes into that file. That means that you could store some changes on a file and also delete that file for the working area! Commit the changes and still do not see the file</em></p>
 <p>Now we have 2 options: ¡2! People don&rsquo;t know a lot this, but both are really useful:</p>
 <ul>
 <li>
-<p>Commit: If we want to store the changes in a graph we need to <strong>commit</strong> the changes. If you type <code>git commit</code> you will enter into a text editor for writing a message. Git messages should clarify the changes. (If it is vim and you are stuck, pres ESC and then :wq (it will appear below) and type enter, you can avoid vim by type <code>git commit -m &quot;my message&quot;</code>.</p>
+<p>Commit: If we want to store the changes in a graph we need to <strong>commit</strong> the changes. If you type <code>git commit</code> you will enter into a text editor for writing a message. Git messages should clarify the changes. (If it is vim and you are stuck, press ESC and then :wq (it will appear below) and type enter, you can avoid vim by typing <code>git commit -m &quot;my message&quot;</code>.</p>
 </li>
 <li>
-<p>Stash: If we want to discard the changes, we have another area called <strong>stash</strong> let&rsquo;s consider it a bin where we can save some changes for the future. Just type <code>git stash</code> and all the changes you made will dissapear! (They can be recovered with <code>git stash pop</code>)</p>
+<p>Stash: If we want to discard the changes, we have another area called <strong>stash</strong> let&rsquo;s consider it a bin where we can save some changes for the future. Just type <code>git stash</code> and all the changes you made will disappear! (They can be recovered with <code>git stash pop</code>)</p>
 </li>
 </ul>
-<p>Lets summarize the areas:</p>
+<p>Let&rsquo;s summarize the areas:</p>
 <table>
   <thead>
       <tr>
@@ -705,7 +705,7 @@ But this will be really slow to regenerate the state at some point since all ope
           <td>where the untracked changes reside my &ldquo;bare&rdquo; filesystem</td>
           <td>it holds the changes I decided to add</td>
           <td>the &ldquo;stored&rdquo; changes applied to my files</td>
-          <td>the trsh bin</td>
+          <td>the trash bin</td>
       </tr>
   </tbody>
 </table>
@@ -728,24 +728,24 @@ But this will be really slow to regenerate the state at some point since all ope
 <p>A commit can be removed by two commands: <code>git revert</code> (which creates a new commit undoing the changes) and <code>git reset</code>.</p>
 <p>If we added sensitive data like credentials, we really want it out, as anyone can check out git history if we publish it. So we are going to apply <code>git reset</code>.</p>
 <p>There are two options for this: we can keep the changes or lose everything.</p>
-<p>If we want to keep the changes we may use <code>git reset --soft HEAD~N</code>. (Where is the number of commits to undo).</p>
+<p>If we want to keep the changes we may use <code>git reset --soft HEAD~N</code>. (Where N is the number of commits to undo).</p>
 <p>That will add all our changes to the staging area and undo the commit.</p>
 <p>We can remove the files from the staging area using <code>git rm &lt;file_name&gt;</code> and then commit them back.</p>
-<p>If we want to lose all the changes, <code>git reset --hard HEAD~N</code> if enough. (Where n is the number of commits to undo.)
+<p>If we want to lose all the changes, <code>git reset --hard HEAD~N</code> is enough. (Where n is the number of commits to undo.)
 <strong>What is this? What is HEAD~N?</strong></p>
 <p>Well, we need to introduce a new concept: the <strong>branches</strong></p>
 <p>Think of the graph mentioned before:</p>
 <p><code>commit1 --&gt; commit2 --&gt; commit3 --&gt; commit4</code></p>
-<p>In order to have quick references to that list of commits we can use branches with would be a movable pointer that keeps pointing to the last commit.</p>
+<p>In order to have quick references to that list of commits we can use branches which would be a movable pointer that keeps pointing to the last commit.</p>
 <pre tabindex="0"><code>            [main]      [dev]       [feature/impl]
 commit1 --&gt; commit2 --&gt; commit3 --&gt; commit4 [HEAD]
 </code></pre><p>Let&rsquo;s think of this diagram, we have 3 commits, the main branch is pointing to the commit2, while the dev (that also has the commit2) is pointing to a new commit, the commit3. The commits are the ones relating between them the branches are just pointers to those commits.</p>
 <p>And then we have a feature/branch that comes from dev (as  it has the same commit as dev) and has the HEAD tag, why?</p>
 <p>Because you can just be in a branch at a time, the current branch in its last state it is called the HEAD.</p>
-<p>That means when you&rsquo;re undoing / reversing changes you want to gos from the current branch on the last commit N commits back.</p>
+<p>That means when you&rsquo;re undoing / reversing changes you want to go from the current branch on the last commit N commits back.</p>
 <p>Obviously nothing to add to case <strong>1</strong> let&rsquo;s keep digging into branches and then we will be able to solve case 2! :)</p>
 <h3 id="what-are-branches-for">What are branches for?</h3>
-<p>That&rsquo;s a good question, first, a branch permits to start developing stuff in paralell while maintaining isolation the current working code.</p>
+<p>That&rsquo;s a good question, first, a branch permits to start developing stuff in parallel while maintaining isolation the current working code.</p>
 <p>For example in the following diagram</p>
 <pre tabindex="0"><code>commit1 --&gt; commit2 --&gt; commit3 --&gt; commit4 [HEAD main]
 
@@ -758,10 +758,10 @@ commit1 --&gt; commit2 --&gt; commit3 --&gt; commit4 [HEAD]
 | --&gt; commitY [feature/2]
 </code></pre><h3 id="how-do-i-work-with-branches">How do I work with branches?</h3>
 <p>First you need to create a branch with <code>git branch &lt;branch name&gt;</code>. Then you must <em>change</em> to that branch, checking it. <code>git checkout &lt;branch name&gt;</code>.</p>
-<p>This operation is sooo common that there is a shorcut: <code>git checkout -b &lt;branch name&gt;</code>.</p>
-<p>So for case <strong>2</strong> (did you forget it?), we need to generate a new branch with the previous command it will contain the current commits. Then we can <strong>reset</strong> the branch were we add those changes so everything is ok and nobody will ever know. (<em>How would they know?</em>)</p>
+<p>This operation is sooo common that there is a shortcut: <code>git checkout -b &lt;branch name&gt;</code>.</p>
+<p>So for case <strong>2</strong> (did you forget it?), we need to generate a new branch with the previous command it will contain the current commits. Then we can <strong>reset</strong> the branch where we add those changes so everything is ok and nobody will ever know. (<em>How would they know?</em>)</p>
 <h4 id="ok-so-now-i-have-several-changes-on-my-branch-_featurex_-and-i-want-them-on-master-what-do-i-need-to-do">Ok, so now I have several changes on my branch <em>feature/X</em> and I want them on master, what do I need to do?</h4>
-<p>On a team you will do a pull request, and that operations is automating the following commands:</p>
+<p>On a team you will do a pull request, and that operation is automating the following commands:</p>
 <p><code>git checkout master</code></p>
 <p><code>git diff feature/X</code></p>
 <p>So all the changes are displayed and another team member can review your code.
@@ -769,21 +769,21 @@ If the pull request is approved it will perform:</p>
 <p><code>git merge feature/X</code>.</p>
 <p>Notice how I went to master and merge feature/X into master. That means I&rsquo;m applying those changes into my branch.</p>
 <p>That will generate a new commit introducing all the changes from the feature/X branch into master.</p>
-<h3 id="well-ok-too-much-stuff-lets-say-i-get-but-if-my-pc-brokes-down-im-in-the-same-problem-am-i">Well ok&hellip; Too much stuff, let&rsquo;s say I get. But&hellip; if my pc brokes down I&rsquo;m in the same problem, am I?</h3>
-<p>No! Git can be synchronized with <em>remote repositories</em>. You can register into one of the several git providers (github, gitlab, bitbucket, azuredevops&hellip; or whatever your company is using) and you can mirror your changes into a remote repository doing what&rsquo;s calling <code>push &amp; pull</code>.</p>
+<h3 id="well-ok-too-much-stuff-lets-say-i-get-but-if-my-pc-breaks-down-im-in-the-same-problem-am-i">Well ok&hellip; Too much stuff, let&rsquo;s say I get. But&hellip; if my pc breaks down I&rsquo;m in the same problem, am I?</h3>
+<p>No! Git can be synchronized with <em>remote repositories</em>. You can register into one of the several git providers (github, gitlab, bitbucket, azuredevops&hellip; or whatever your company is using) and you can mirror your changes into a remote repository doing what&rsquo;s called <code>push &amp; pull</code>.</p>
 <p>For an existing repository you can just add its match just by using this command:</p>
 <p><code>git remote add origin &lt;repo url&gt;</code>.</p>
-<p>An obvioulsy you can remove a remote repository using <code>git remote rm origin</code> and then adding a new one.</p>
+<p>And obviously you can remove a remote repository using <code>git remote rm origin</code> and then adding a new one.</p>
 <p>Most providers support two ways of authenticating: https and ssh. The latest is my preferred and here is a guide for setting up your ssh keys:</p>
 <p><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent</a></p>
 <p>Once you have your remote repo linked you can &ldquo;push&rdquo; your changes using the command <code>git push</code></p>
-<p>You may get an error saying that there is no &lsquo;upstream&rsquo; branch. Usually when there is no remote branch it throws this error and it also answer you with the proper command to use.</p>
+<p>You may get an error saying that there is no &lsquo;upstream&rsquo; branch. Usually when there is no remote branch it throws this error and it also answers you with the proper command to use.</p>
 <p>Also if somebody published their changes you can bring your changes into your computer by &ldquo;pulling them&rdquo; that means using <code>git pull</code>.</p>
 <p>And just for explaining something from before. Let&rsquo;s say we publish a branch to the remote repo, but the last commit contained some credentials. I removed the commit from my local history but it exists on the remote branch. I can <strong>overwrite</strong> the remote branch by <em>forcing</em> the changes with <code>git push -f</code>.</p>
 <h3 id="and-if-a-remote-repository-exists">And if a remote repository exists?</h3>
-<p>Well that&rsquo;s even easier! You just need to <strong>clone</strong> the remote repository. Go to the directory where you want to repo to be put in and then type <code>git clone &lt;repo_url&gt;</code>. That will create a new directory with the repo name and will have the latest changes from master.</p>
+<p>Well that&rsquo;s even easier! You just need to <strong>clone</strong> the remote repository. Go to the directory where you want the repo to be put in and then type <code>git clone &lt;repo_url&gt;</code>. That will create a new directory with the repo name and will have the latest changes from master.</p>
 <p>This may have been a bit intense for a 101, but for sure you&rsquo;re more than ready for the typical git workflow! :) Most people only use this during several years.</p>
-<p>Good luck! I promise to iterate over these tutorial.</p>
+<p>Good luck! I promise to iterate over this tutorial.</p>
 
     </div>
     

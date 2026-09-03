@@ -631,7 +631,7 @@ img[src$="#r"] {
 <p>The scalability of KSQL clusters proved to be a significant issue. Increasing CSUs required recreating the cluster, resulting in the loss of all created tables and streams.</p>
 </li>
 <li>
-<p>KSQL <strong>always</strong> needs written permission on the schema registry. All my queries used a predefined schema, so it didn&rsquo;t need it. Still, it&rsquo;s mandatory. If you fuck up the query it will overwrite the schema.</p>
+<p>KSQL <strong>always</strong> needs write permission on the schema registry. All my queries used a predefined schema, so it didn&rsquo;t need it. Still, it&rsquo;s mandatory. If you fuck up the query it will overwrite the schema.</p>
 </li>
 <li>
 <p>You can&rsquo;t delete dependent streams in cascade. You must do this manually.</p>
@@ -646,7 +646,7 @@ img[src$="#r"] {
 <p>It&rsquo;s well announced that now confluent is working in <a href="https://www.confluent.io/blog/introducing-flink-on-confluent-cloud/">flink</a>, so that may be a good go in the future.
 <a href="https://www.reddit.com/r/apachekafka/comments/16dgyrk/comment/jzvq2ld/?utm_source=share&amp;utm_medium=web2x&amp;context=3">Well, in fact, we can see that for the cloud it may make sense to move to Flink.</a></p>
 <p>Overall, my preference still lies with Spark for this task, and my experience with ksql has been quite disappointing.</p>
-<p>UPDATE Narch 2024: <a href="https://www.confluent.io/es-es/blog/serverless-flink-confluent-cloud-generally-available/">https://www.confluent.io/es-es/blog/serverless-flink-confluent-cloud-generally-available/</a></p>
+<p>UPDATE March 2024: <a href="https://www.confluent.io/es-es/blog/serverless-flink-confluent-cloud-generally-available/">https://www.confluent.io/es-es/blog/serverless-flink-confluent-cloud-generally-available/</a></p>
 
     </div>
     

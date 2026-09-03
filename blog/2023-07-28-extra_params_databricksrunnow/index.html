@@ -6,15 +6,15 @@
 
 <title>Adding extra params on DatabricksRunNowOperator | Adrián Abreu</title>
 <meta name="description" content="With the new Databricks jobs API 2.1 you have different parameters depending on the kind of tasks you have in your workflow. Like: jar_params, sql_params, python_params, notebook_params&amp;hellip;
-And not always the airflow operator is ready to handle all of the. If we check the current release of the DatabricksRunNowOperator, we can see that there is only support for: notebook_params python_params python_named_parameters jar_params spark_submit_params And not the query_params mentioned earlier. But there is a way of combining both, there is a param called jsob that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!"><meta property='og:title' content='Adding extra params on DatabricksRunNowOperator - Adrián Abreu'>
+And not always the airflow operator is ready to handle all of them. If we check the current release of the DatabricksRunNowOperator, we can see that there is only support for: notebook_params python_params python_named_parameters jar_params spark_submit_params And not the query_params mentioned earlier. But there is a way of combining both, there is a param called json that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!"><meta property='og:title' content='Adding extra params on DatabricksRunNowOperator - Adrián Abreu'>
 <meta property='og:description' content='With the new Databricks jobs API 2.1 you have different parameters depending on the kind of tasks you have in your workflow. Like: jar_params, sql_params, python_params, notebook_params&hellip;
-And not always the airflow operator is ready to handle all of the. If we check the current release of the DatabricksRunNowOperator, we can see that there is only support for:
+And not always the airflow operator is ready to handle all of them. If we check the current release of the DatabricksRunNowOperator, we can see that there is only support for:
 notebook_params
 python_params
 python_named_parameters
 jar_params
 spark_submit_params
-And not the query_params mentioned earlier. But there is a way of combining both, there is a param called jsob that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!'>
+And not the query_params mentioned earlier. But there is a way of combining both, there is a param called json that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2023-07-28-extra_params_databricksrunnow/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='databricks'><meta property='article:tag' content='airflow'><meta property='article:published_time' content='2023-07-28T16:00:32Z'/><meta property='article:modified_time' content='2023-07-28T16:00:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -634,14 +634,14 @@ img[src$="#r"] {
     
     <div class="content">
       <p>With the <a href="https://docs.databricks.com/api/workspace/jobs/runnow">new Databricks jobs API 2.1</a> you have different parameters depending on the kind of tasks you have in your workflow. Like: jar_params, sql_params, python_params, notebook_params&hellip;</p>
-<p>And not always the airflow operator is ready to handle all of the. If we check the <a href="https://airflow.apache.org/docs/apache-airflow-providers-databricks/stable/operators/run_now.html">current release of the DatabricksRunNowOperator</a>, we can see that there is only support for:
+<p>And not always the airflow operator is ready to handle all of them. If we check the <a href="https://airflow.apache.org/docs/apache-airflow-providers-databricks/stable/operators/run_now.html">current release of the DatabricksRunNowOperator</a>, we can see that there is only support for:
 notebook_params
 python_params
 python_named_parameters
 jar_params
 spark_submit_params
-And not the query_params mentioned earlier. But there is a way of combining both, there is a param called <em>jsob</em> that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!</p>
-<p>So if we have a job_runthat has both a query and a jar, we can:</p>
+And not the query_params mentioned earlier. But there is a way of combining both, there is a param called <em>json</em> that allows you to write the payload of a databricksrunnow and it will also merge the content of the JSON with your named_params!</p>
+<p>So if we have a job_run that has both a query and a jar, we can:</p>
 <pre tabindex="0"><code>    json = {
         &#34;sql_params&#34;: {
             &#34;date&#34;: &#34;2023-07-28&#34;,

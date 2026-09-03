@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Spark User Defined Functions | Adrián Abreu</title>
-<meta name="description" content="Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and return one or more columns.
+<meta name="description" content="Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and returns one or more columns.
 When we have a function we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine so there&amp;rsquo;s a little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result to the JVM."><meta property='og:title' content='Spark User Defined Functions - Adrián Abreu'>
-<meta property='og:description' content='Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and return one or more columns.
+<meta property='og:description' content='Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and returns one or more columns.
 When we have a function we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine so there&rsquo;s a little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result to the JVM.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-06-19-spark-udf-udaf/'>
 <meta property='og:site_name' content='Adrián Abreu'>
@@ -623,7 +623,7 @@ img[src$="#r"] {
     <h1 class="title">Spark User Defined Functions</h1>
     
     <div class="content">
-      <p>Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and return one or more columns.</p>
+      <p>Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and returns one or more columns.</p>
 <p>When we have a function we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine so there&rsquo;s a little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result to the JVM.</p>
 
 
@@ -760,11 +760,11 @@ spark.udf.register(&#34;power3&#34;, power3(_: Double): Double)
 udfExampleDF.selectExpr(&#34;power3(myColumn)&#34;).show
 </code></pre><p>Here we are defining the return type which is not necessary but is a best practice. If the actual return type doesn&rsquo;t align with the specifications it will return a null instead of failing.</p>
 <h2 id="udaf">UDAF</h2>
-<p>When dealing with aggregations we can also define functions to compute calculations over groups of input data. UDAF is only available on Scala and Java and is much more complicated than UDF. (please beware that there are udaf for datasets and dataframes).</p>
+<p>When dealing with aggregations we can also define functions to compute calculations over groups of input data. UDAF is only available on Scala and Java and is much more complicated than UDF. (please be aware that there are udaf for datasets and dataframes).</p>
 <p>First, we need to extend a base class known as <strong>Aggregator</strong>, and define three components:</p>
 <ul>
 <li>IN type</li>
-<li>BUFFer type</li>
+<li>BUFFER type</li>
 <li>OUT type</li>
 </ul>
 <p>Then we need to define the operations if it was a fold map operation, we need to define the initial value (aka method zero), the merge value, and the reduce value.</p>
@@ -812,7 +812,7 @@ udfExampleDF.selectExpr(&#34;power3(myColumn)&#34;).show
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">// Register the function to access it
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>spark<span style="color:#f92672">.</span>udf<span style="color:#f92672">.</span>register<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;elementWiseSum&#34;</span><span style="color:#f92672">,</span> functions<span style="color:#f92672">.</span>udaf<span style="color:#f92672">(</span><span style="color:#a6e22e">ElementWiseArraySum</span><span style="color:#f92672">))</span>
-</span></span></code></pre></div><p>The most complicated part to understand is the ExpressionEncoder. We need to provide an enconder for moving the data between the JVM and Spark. There are a series of encoders defined in the Encoder package but those are just primitive Scala types. We need to define an ExpressionEncoder for more complex types or a product type if we are talking about a case class.</p>
+</span></span></code></pre></div><p>The most complicated part to understand is the ExpressionEncoder. We need to provide an encoder for moving the data between the JVM and Spark. There are a series of encoders defined in the Encoder package but those are just primitive Scala types. We need to define an ExpressionEncoder for more complex types or a product type if we are talking about a case class.</p>
 <p>Now we can use our udf:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>input<span style="color:#f92672">.</span>toDF<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;id&#34;</span><span style="color:#f92672">,</span><span style="color:#e6db74">&#34;tickets&#34;</span><span style="color:#f92672">).</span>selectExpr<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;elementWiseSum(tickets)&#34;</span><span style="color:#f92672">)</span>

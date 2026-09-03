@@ -8,13 +8,13 @@
 <meta name="description" content="A few days ago I ran into Qbeast which is an open-source project on top of delta lake I needed to dig into.
 This introductory post explains it quite well: https://qbeast.io/qbeast-format-enhanced-data-lakehouse/
 The project is quite good and it seems helpful if you need to write your custom data source as everything is documented. And well as I&amp;rsquo;m in love with note-taking I want to dig into the following three topics:
-Explaining how the format works (including optimizations) Describing how the sampling push is implementing Understanding the table tolerance 1. Qbeast format This would be better explained with diagrams. Remember delta lake? We had a _delta_log folder with files pointing to files. Now Qbeast has extended this delta_log and has added some new properties."><meta property='og:title' content='Qbeast - Adrián Abreu'>
+Explaining how the format works (including optimizations) Describing how the sampling push is implemented Understanding the table tolerance 1. Qbeast format This would be better explained with diagrams. Remember delta lake? We had a _delta_log folder with files pointing to files. Now Qbeast has extended this delta_log and has added some new properties."><meta property='og:title' content='Qbeast - Adrián Abreu'>
 <meta property='og:description' content='A few days ago I ran into Qbeast which is an open-source project on top of delta lake I needed to dig into.
 This introductory post explains it quite well: https://qbeast.io/qbeast-format-enhanced-data-lakehouse/
 The project is quite good and it seems helpful if you need to write your custom data source as everything is documented. And well as I&rsquo;m in love with note-taking I want to dig into the following three topics:
 
 Explaining how the format works (including optimizations)
-Describing how the sampling push is implementing
+Describing how the sampling push is implemented
 Understanding the table tolerance
 
 1. Qbeast format
@@ -638,7 +638,7 @@ img[src$="#r"] {
 <p>The project is quite good and it seems helpful if you need to write your custom data source as everything is documented. And well as I&rsquo;m in love with note-taking I want to dig into the following three topics:</p>
 <ol>
 <li>Explaining how the format works (including optimizations)</li>
-<li>Describing how the sampling push is implementing</li>
+<li>Describing how the sampling push is implemented</li>
 <li>Understanding the table tolerance</li>
 </ol>
 <h1 id="1-qbeast-format">1. Qbeast format</h1>
@@ -782,7 +782,7 @@ img[src$="#r"] {
   
 </div>
 <p>Qbeats provides an analyze/optimize operation similar to the delta lake <code>optimize</code> command. But the latter performs a z-order inside this level and here the cubes are replicated and maintained with the index.</p>
-<p>It took me a bit to understand how its works:</p>
+<p>It took me a bit to understand how it works:</p>
 <ol>
 <li>
 <p>We identify the cubes from the last revision of the table. With that, we get also the replicate Set of cubes. (<a href="https://github.com/Qbeast-io/qbeast-spark/blob/bb080839e03d5cebd75dceefa2e0f5c0e824e06c/src/main/scala/io/qbeast/spark/delta/DeltaQbeastSnapshot.scala">https://github.com/Qbeast-io/qbeast-spark/blob/bb080839e03d5cebd75dceefa2e0f5c0e824e06c/src/main/scala/io/qbeast/spark/delta/DeltaQbeastSnapshot.scala</a>)</p>

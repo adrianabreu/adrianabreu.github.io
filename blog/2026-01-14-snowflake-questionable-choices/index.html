@@ -625,17 +625,17 @@ img[src$="#r"] {
 <p>I&rsquo;m working on revamping our permission grant system from <a href="https://gitlab.com/gitlab-data/permifrost">permifrost</a> to a terraform managed approach.</p>
 <p>We also decided to embrace a 2 layer permission grant, using Access Roles (AR) and Functional Roles (FR). The former has access to the resources with the typical permissions (SELECT, USAGE, CREATE)&hellip;, while the latter is the one that we assign to people and just groups access roles.</p>
 <p>e.g the data engineering team with <code>FR_DATA_ENGINEERING</code> can have <code>AR_DB_BRONZE_READ</code>, <code>AR_DB_SILVER_READWRITE</code> and <code>AR_DB_GOLD_READWRITE</code></p>
-<p>Conceptually it was a solid model, in fact it is recommend across internet, check:</p>
+<p>Conceptually it was a solid model, in fact it is recommended across internet, check:</p>
 <ul>
 <li><a href="https://docs.snowflake.com/en/user-guide/security-access-control-considerations#aligning-object-access-with-business-functions">https://docs.snowflake.com/en/user-guide/security-access-control-considerations#aligning-object-access-with-business-functions</a></li>
 <li><a href="https://select.dev/posts/snowflake-roles">https://select.dev/posts/snowflake-roles</a></li>
 </ul>
 <h1 id="future-grants">Future Grants</h1>
-<p>Coming from Databricks I find quite hard to justify some decisions in snowflake, in fact future grants is one of them.</p>
+<p>Coming from Databricks I find it quite hard to justify some decisions in snowflake, in fact future grants is one of them.</p>
 <p>Usually if you define select on the container, you can see everything that exists within that container.</p>
 <p>In snowflake no, you can define select on all existing objects at some point, with
 <code>GRANT SELECT ON ALL TABLES IN SCHEMA d1.s1 TO ROLE r1;</code></p>
-<p>But new created tables (like created from created and replace or swapped tables) won&rsquo;t have that permission. So you need to use futures.</p>
+<p>But newly created tables (like created from create or replace or swapped tables) won&rsquo;t have that permission. So you need to use futures.</p>
 <p><code>GRANT SELECT ON FUTURE TABLES IN SCHEMA d1.s1 TO ROLE r1;</code></p>
 <p>So everything makes sense.</p>
 <p>Now let&rsquo;s migrate a typical organization.
@@ -659,11 +659,11 @@ So if you have a <code>AR__DB__GOLD_WRITE</code> we need to create <code>AR__SCH
 <h1 id="secondary-roles">Secondary Roles</h1>
 <p>When migrating users to the new terraform version my <code>default_secondary_roles</code> value was set to <code>DEFAULT</code>. And suddenly no matter what role I selected on the UI I could see everything. One of my colleagues told me that this shouldn&rsquo;t happen. And it&rsquo;s ok. On <a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/2024_08/bcr-1692">August 2024 Snowflake decided to modify the default secondary roles from null to all</a>, so every user should see a merge of all their permissions.</p>
 <p>I could take advantage of that for solving the future grant problem, users can be in both roles, and that means if the new ones are not properly provisioned we can fallback to the old roles managed by permifrost.</p>
-<p>I created a new warehouse, assign it to the new FR and told the user he can use it.</p>
+<p>I created a new warehouse, assigned it to the new FR and told the user he can use it.</p>
 <p>And suddenly he complains that he can&rsquo;t access the table.</p>
 <p>I debugged everything, all containers have permission on the old role.</p>
 <p>I can select the wh, it works.</p>
-<p>And then a colleague suggest, may he be using a dashboard?</p>
+<p>And then a colleague suggested, may he be using a dashboard?</p>
 <p>And that&rsquo;s it</p>
 <p>Snowflake built a native &ldquo;safety net&rdquo; that only exists in the SQL editor. They made the UI a liar—it tricks you into thinking your migration is successful because your queries run fine in a worksheet. But the moment you move three inches to the left into a native Dashboard, the platform &ldquo;truth-checks&rdquo; you, the secondary roles vanish, and your dashboard turns into a graveyard of &ldquo;Unauthorized&rdquo; errors.</p>
 <p><a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/2024_08/bcr-1801">They didn&rsquo;t just break the migration; they built a trap where the platform&rsquo;s own &ldquo;convenience&rdquo; features mask your infrastructure gaps until it&rsquo;s too late.</a></p>
