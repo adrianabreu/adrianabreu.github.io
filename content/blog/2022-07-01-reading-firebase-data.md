@@ -2,7 +2,7 @@
 Description = ""
 date = "2022-07-01T07:28:32Z"
 title = "Reading firebase data"
-tags = ["Spark","DataBricks","Firebase","BigQuery"]
+tags = ["databricks", "spark"]
 +++
 
 Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we use it to detect where the people left at the initial app wizard. (We could measure it).

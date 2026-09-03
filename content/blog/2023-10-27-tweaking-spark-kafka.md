@@ -2,7 +2,7 @@
 Description = ""
 date = "2023-10-27T12:06:32Z"
 title = "Tweaking Spark Kafka"
-tags = ["Spark", "Databricks", "Structured Streaming"]
+tags = ["spark", "kafka"]
 +++
 
 Well, I'm facing a huge interesting case. I'm working at Wallbox where we need to deal with billions of rows every day. Now we need to use Spark for some Kafka filtering and publish the results into different topics according to some rules.  

@@ -2,7 +2,8 @@
 Description = ""
 date = "2022-06-07T17:02:32Z"
 title = "Spark Architecture"
-tags = ["Spark", "Certification", "Data Engineer"]
+tags = ["spark"]
+aliases = ["/spark-certification/2022-06-07-spark-architecture/"]
 +++
 
 Spark works on top of a cluster supervised by a cluster manager. The later is responsible of: 

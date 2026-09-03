@@ -2,7 +2,7 @@
 Description = ""
 date = "2024-08-13T07:00:32Z"
 title = "Finding pet projects"
-tags = ["Python"]
+tags = ["python"]
 +++
 
 As my company undergoes layoffs, I'm back on the job hunt. While I'm in the field of data, I often find myself missing the hands-on experience that comes from personal projects. I realized that I'm not practicing all the skills I need.

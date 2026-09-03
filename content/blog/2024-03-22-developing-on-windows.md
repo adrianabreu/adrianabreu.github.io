@@ -2,7 +2,7 @@
 Description = ""
 date = "2024-03-22T18:06:32Z"
 title = "Developing on windows"
-tags = ["Spark", "Scala", "WSL"]
+tags = ["spark", "scala"]
 +++
 
 Over the years, I've been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn't work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I'm looking at you, and it hurts).

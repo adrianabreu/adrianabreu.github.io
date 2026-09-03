@@ -2,7 +2,7 @@
 Description = "Preparando databricks certified engineer professional (II)"
 date = "2026-08-17T15:13:00Z"
 title = "Preparando databricks certified engineer professional (II)"
-tags = ["data engineering", "databricks"]
+tags = ["databricks"]
 +++
 
 Continuamos aprendiendo, hoy con github caído :) 

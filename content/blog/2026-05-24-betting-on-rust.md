@@ -2,7 +2,7 @@
 Description = "Betting on Rust"
 date = "2026-05-24T19:10:10"
 title = "Betting on Rust"
-tags = ["data engineering","rust"]
+tags = ["career"]
 +++
 
 I quit my job after the trial period because I didn't find what I expected from a startup, nor did I get the benefits of an established company. It was a dealbreaker. 

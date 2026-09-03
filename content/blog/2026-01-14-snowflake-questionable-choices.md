@@ -2,7 +2,7 @@
 Description = "Snowflake questionable choices about their grant system"
 date = "2026-01-14T20:14:10"
 title = "Snowflake questionable choices"
-tags = ["data engineering","snowflake", "rbac"]
+tags = ["snowflake"]
 +++
 
 I switched jobs all over again. I'm working in a data company called Shalion, where we provide insights about retail products online. If you're brave enough to handle Snowflake's quirks, [we're hiring](https://shalion.teamtailor.com/jobs/6328344-data-engineer)...

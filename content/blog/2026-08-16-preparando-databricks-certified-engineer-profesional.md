@@ -2,7 +2,7 @@
 Description = "Preparando databricks certified engineer professional (I)"
 date = "2026-08-16T15:13:00Z"
 title = "Preparando databricks certified engineer professional (I)"
-tags = ["data engineering", "databricks"]
+tags = ["databricks"]
 +++
 
 Continuando en mi cambio de trabajo por año. Intento volver a databricks. Es la tecnología que mejor se adapta a mí y que me permite mantener casi sin esfuerzo esa mentalidad constante de kaizen. 

@@ -2,7 +2,8 @@
 Description = ""
 date = "2022-06-10T17:02:32Z"
 title = "Spark Dataframes"
-tags = ["Spark", "Certification", "Data Engineer"]
+tags = ["spark"]
+aliases = ["/spark-certification/2022-06-10-spark-structured-api/"]
 +++
 
 Spark was initially released for dealing with a particular type of data called **RDD**. Nowadays we work with abstract structures on top of it, and the following tables summarize them.

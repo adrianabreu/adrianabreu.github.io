@@ -2,7 +2,8 @@
 Description = ""
 date = "2022-06-19T14:43:22Z"
 title = "Spark User Defined Functions"
-tags = ["Spark", "Certification", "Data Engineer"]
+tags = ["spark"]
+aliases = ["/spark-certification/2022-06-19-spark-udf-udaf/", "/spark-certification/2022-06-19-spark-udf-udaf"]
 +++
 
 Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and return one or more columns.

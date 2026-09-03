@@ -2,7 +2,7 @@
 Description = ""
 date = "2021-05-06T11:49:36Z"
 title = "Exportando los datos de firebase"
-tags = ["Spark", "Analytics", "Firebase"]
+tags = ["spark"]
 +++
 
 Si trabajamos analizando los datos de una aplicación móvil es muy probable que esté integrado algún sistema para trackear los eventos de la app. Y entre ellos, uno de los más conocidos es Firebase.

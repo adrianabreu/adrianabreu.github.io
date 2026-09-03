@@ -2,7 +2,7 @@
 Description = "MWAA 3.2.1, deferred tasks, and what the Triggerer taught me the hard way"
 date = "2026-06-19T10:00:00Z"
 title = "When deferred tasks stop deferring"
-tags = ["data engineering", "airflow", "cloud"]
+tags = ["airflow"]
 +++
 
 AWS released a hot patch on 3.2.1 fixing the recycle workers. We tested it thoroughly on dev for a week.

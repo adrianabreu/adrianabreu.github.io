@@ -2,7 +2,7 @@
 Description = "Loving the job again"
 date = "2026-05-28T06:40:10"
 title = "Loving the job again"
-tags = ["data engineering","data engineering"]
+tags = ["career"]
 +++
 
 I've been doing a lot of blogging lately. You might be tired of hearing me complain about my work, but I feel like this is helping me—like a mantra—to find balance and move on.

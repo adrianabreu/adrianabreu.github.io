@@ -2,7 +2,8 @@
 Description = ""
 date = "2022-06-29T15:43:22Z"
 title = "Spark Dates"
-tags = ["Spark", "Certification", "Data Engineer"]
+tags = ["spark"]
+aliases = ["/spark-certification/2022-06-29-spark-dates/"]
 +++
 
 I can perfectly describe this as the scariest part of the exam. I'm used to working with dates but I'm especially used to suffering from the typical UTC / not UTC / summer time hours difference. 

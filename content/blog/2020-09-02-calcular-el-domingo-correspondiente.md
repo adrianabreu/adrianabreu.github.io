@@ -2,7 +2,7 @@
 Description = ""
 date = "2020-09-02T10:12:32Z"
 title = "Calcular el domingo de la semana"
-tags = ["Spark", "Analytics", "SQL"]
+tags = ["spark", "sql"]
 +++
 
 A la hora de publicar reportes es común agrupar los datos por semanas. Otro motivo es alinearse con el negocio donde los cierres pueden producirse en días concretos, por ejemplo, un domingo. 

@@ -2,7 +2,7 @@
 Description = ""
 date = "2021-11-07T16:32:32Z"
 title = "The horrible azure devops ui"
-tags = ["CI/CD", "Microsoft"]
+tags = ["azure"]
 +++
 
 **Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI stills is horrible**.

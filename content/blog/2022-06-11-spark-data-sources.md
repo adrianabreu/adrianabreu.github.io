@@ -2,10 +2,11 @@
 Description = ""
 date = "2022-06-11T16:43:22Z"
 title = "Spark DataSources"
-tags = ["Spark", "Certification", "Data Engineer"]
+tags = ["spark"]
+aliases = ["/spark-certification/2022-06-11-spark-data-sources/"]
 +++
 
-As estated in the [structured api section](/spark-certification/2022-06-10-spark-structured-api), Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to **DataFrames**.
+As estated in the [structured api section](/blog/2022-06-10-spark-structured-api), Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to **DataFrames**.
 
 First, all the supported sources are listed here: https://spark.apache.org/docs/latest/sql-data-sources.html
 

@@ -2,7 +2,7 @@
 Description = ""
 date = "2020-08-25T17:22:32Z"
 title = "Detectando ficheros pequenos Spark"
-tags = ["Spark", "Analytics", "Datalake"]
+tags = ["spark"]
 +++
 
 Uno de los mayores problemas de rendimiento que podemos encontrar en los datalake es tener que mover una enorme cantidad de ficheros pequeños, por el overhead que eso representa en las transacciones. 

@@ -2,7 +2,7 @@
 Description = ""
 date = "2020-10-01T10:12:32Z"
 title = "Jugando con Data Factory"
-tags = ["Data Factory"]
+tags = ["azure"]
 +++
 
 Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo habia usado para algunas migraciones de datos.

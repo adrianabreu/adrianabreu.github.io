@@ -2,7 +2,7 @@
 Description = "Stuck connecting snowflake integrated mcp and cursor"
 date = "2026-01-27T11:40:43Z"
 title = "Stuck connecting snowflake integrated mcp and cursor"
-tags = ["data engineering","snowflkake","mcp "]
+tags = ["snowflake"]
 +++
 
 Lately I'm not exactly enjoying my job. Snowflake step curve from a data engineer perspective is really hard.

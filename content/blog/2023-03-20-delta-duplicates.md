@@ -2,7 +2,7 @@
 Description = ""
 date = "2023-03-20T09:50:32Z"
 title = "Duplicates with delta, how can it be?"
-tags = ["Spark", "Data Engineer", "Delta", "SQL"]
+tags = ["databricks", "spark"]
 +++
 
 Long time without writing!

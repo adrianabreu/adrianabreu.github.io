@@ -2,7 +2,7 @@
 Description = "Preparando databricks certified engineer professional (V)"
 date = "2026-08-22T15:13:00Z"
 title = "Preparando databricks certified engineer professional (V)"
-tags = ["data engineering", "databricks"]
+tags = ["databricks"]
 +++
 
 Seguimos repasando y estudiando, ha habido drama con Snowflake, asi que tengo más motivación. 

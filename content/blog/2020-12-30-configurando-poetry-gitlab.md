@@ -2,7 +2,7 @@
 Description = ""
 date = "2020-12-30T15:42:32Z"
 title = "Configurando poetry y gitlab"
-tags = ["Python", "Poetry"]
+tags = ["python"]
 +++
 
 Hace poco más de un mes cambié de trabajo y me encontré además con un cambio de stack considerable. Ahora estoy trabajando con aws + github + python. Y bueno, al margen de los cambios de conceptos y demás, me ha llevado bastante encontrar un flujo de trabajo que no me pareciera "frágil".

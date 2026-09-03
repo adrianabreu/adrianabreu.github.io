@@ -2,7 +2,7 @@
 Description = "Aprender de nuevo"
 date = "2026-01-06T20:14:10"
 title = "Aprender de nuevo"
-tags = ["data engineering","job"]
+tags = ["career"]
 +++
 
 2025 ha sido un año bastante loco.

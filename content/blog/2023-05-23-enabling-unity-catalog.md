@@ -2,7 +2,7 @@
 Description = ""
 date = "2023-05-23T07:48:32Z"
 title = "Enabling Unity Catalog"
-tags = ["Databricks", "Terraform", "Unity Catalog"]
+tags = ["databricks"]
 +++
 
 I've spent the last few weeks setting up the unity catalog for my company. It's been an extremely tiring process. And there are several concepts to bring here. My main point is to have a clear view of the requirements.

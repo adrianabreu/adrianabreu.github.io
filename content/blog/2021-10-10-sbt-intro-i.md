@@ -2,7 +2,7 @@
 Description = ""
 date = "2021-10-10T14:47:32Z"
 title = "Sbt Intro I"
-tags = ["Scala"]
+tags = ["scala"]
 +++
 
 El mes pasado cambié a otro trabajo :) y por casualidades he vuelto a acabar con proyectos de scala. Este proyecto está bastante avanzado y hace un uso intensivo de los plugins de sbt. De hecho, una tarea que tengo próximamente es hacer una plantilla para proyectos. Así que quería repasar los conceptos básicos de sbt en una serie de posts.

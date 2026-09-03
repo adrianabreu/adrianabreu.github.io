@@ -2,7 +2,7 @@
 Description = ""
 date = "2021-11-11T18:32:32Z"
 title = "Multiplying rows in Spark"
-tags = ["Analytics", "Spark"]
+tags = ["spark"]
 +++
 
 Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let's say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.

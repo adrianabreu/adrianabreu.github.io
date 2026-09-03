@@ -2,7 +2,8 @@
 Description = ""
 date = "2022-07-21T12:16:32Z"
 title = "Associate Spark Developer Certification"
-tags = ["Spark", "Certification", "Data Engineer"]
+tags = ["spark"]
+aliases = ["/spark-certification/2022-07-21-passed-certification/", "/spark-certification/"]
 +++
 
 Yesterday I took (and passed with more than 90% yay!) the [Associate Spark Developer Certificaton](https://databricks.com/learn/certification/apache-spark-developer-associate). And before I forget I want to share my experience:
@@ -22,13 +23,11 @@ About the exam:
 
 If you are used to working with the spark API you should be able to pass it too. Here is a list of the post I've published (I know that there are some typos I found myself while practicing but god knows I deserve some rest!)
 
-1. [Spark Architecture](/spark-certification/2022-06-07-spark-architecture)
-2. [Spark Execution](/spark-certification/2022-06-08-spark-execution)
-3. [Spark Structured Api](/spark-certification/2022-06-10-spark-structured-api)
-4. [Spark Data Sources](/spark-certification/2022-06-11-spark-data-sources)
-5. [Spark Udf-Udaf](/spark-certification/2022-06-19-spark-udf-udaf/)
-6. [Spark Dates](/spark-certification/2022-06-29-spark-dates) 
-
-And if you want to take the practice exam interactively [here it is](/spark-certification/2022-06-28-databricks-practice-exam)
+1. [Spark Architecture](/blog/2022-06-07-spark-architecture)
+2. [Spark Execution](/blog/2022-06-08-spark-execution)
+3. [Spark Structured Api](/blog/2022-06-10-spark-structured-api)
+4. [Spark Data Sources](/blog/2022-06-11-spark-data-sources)
+5. [Spark Udf-Udaf](/blog/2022-06-19-spark-udf-udaf/)
+6. [Spark Dates](/blog/2022-06-29-spark-dates) 
 
 I would like to add an entry for the Garbage Collector but I ended up reading the official docs and found it enough.

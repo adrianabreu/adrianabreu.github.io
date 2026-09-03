@@ -2,7 +2,7 @@
 Description = ""
 date = "2022-08-12T09:52:32Z"
 title = "Testing Databricks Photon"
-tags = ["Spark", "Databricks", "Photon", "Data Engineer"]
+tags = ["databricks", "spark"]
 +++
 
 I was a bit skeptical about photon since I realized that it cost about double the amount of DBU, required specifically optimized machines and did not support UDFs (it was my main target).

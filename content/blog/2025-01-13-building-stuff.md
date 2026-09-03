@@ -2,7 +2,6 @@
 Description = "A guide on setting up a vps with docker for a golang webapp"
 date = "2025-01-13T20:07:32Z"
 title = "I’m Building Stuff – My New Motto"
-tags = ["Go", "VPS"]
 +++
 
 For the past seven years, I worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.

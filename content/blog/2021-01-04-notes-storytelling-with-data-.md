@@ -2,7 +2,7 @@
 Description = ""
 date = "2021-01-04T19:00:32Z"
 title = "Notas sobre storytelling with data"
-tags = ["Data Visualization"]
+tags = ["sql"]
 +++
 
 Como uno de los objetivos antes de cambiar de año quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar [Quicksight](https://aws.amazon.com/es/quicksight/) para simplificar los procesos en aws y reducir nuestra infraestructura.

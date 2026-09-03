@@ -2,7 +2,7 @@
 Description = ""
 date = "2023-10-02T13:25:32Z"
 title = "Repairing metadata unity catalog"
-tags = ["Databricks", "Delta", "Unity Catalog"]
+tags = ["databricks"]
 +++
 
 I've been subscribed to https://www.dataengineeringweekly.com/p/data-engineering-weekly-148 for years. This last number included several on-call posts on Medium.  I found these quite useful. 

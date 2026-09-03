@@ -2,7 +2,7 @@
 Description = ""
 date = "2022-05-31T09:28:32Z"
 title = "Faker with PySpark"
-tags = ["PySpark"]
+tags = ["spark"]
 +++
 
 I’m preparing a small blog post about some tweakings I’ve done for a delta table, but I want to dig into the Spark UI differences before this. As this was done as part of my work I’m reproducing the problem with some generated data. 

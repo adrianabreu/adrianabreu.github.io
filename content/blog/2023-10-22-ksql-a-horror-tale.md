@@ -2,7 +2,7 @@
 Description = ""
 date = "2023-10-21T22:52:32Z"
 title = "KSQL, a horror tale"
-tags = ["Confluent", "Kafka",  "Ksql"]
+tags = ["kafka"]
 +++
 
 After spending several weeks working on a ksql solution to filter billions of events and determine their destination topic, I was disappointed to find that it did not live up to my expectations.

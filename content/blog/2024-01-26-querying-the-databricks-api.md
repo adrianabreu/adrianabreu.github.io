@@ -2,7 +2,7 @@
 Description = ""
 date = "2024-01-26T09:06:32Z"
 title = "Querying the databricks api"
-tags = ["Spark", "Databricks", "Python"]
+tags = ["databricks", "spark"]
 +++
 
 Exploring databricks SQL usage

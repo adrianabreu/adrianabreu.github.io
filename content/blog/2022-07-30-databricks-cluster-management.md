@@ -2,7 +2,7 @@
 Description = ""
 date = "2022-07-30T13:52:32Z"
 title = "Databricks Cluster Management"
-tags = ["Spark","DataBricks","Data Engineer"]
+tags = ["databricks", "spark"]
 +++
 
 For the last few months, I've been into ETL optimization. Most of the changes were as dramatic as moving tables from ORC to delta revamping the partition strategy to some as simple as upgrading the runtime version to 10.4 so the ETL starts using low-shuffle merge. 

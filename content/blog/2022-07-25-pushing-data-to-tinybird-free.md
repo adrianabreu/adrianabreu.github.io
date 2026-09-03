@@ -2,7 +2,7 @@
 Description = ""
 date = "2022-07-25T07:28:32Z"
 title = "Pusing data to tinybird for free"
-tags = ["Github","Streaming","Tinybird"]
+tags = ["python"]
 +++
 
 So my azure subscription expired and I ended up losing the function I was using to feed my real-time data on analytics (part of the [Transportes Insulares de Tenerife SA](https://github.com/adrianabreu/titsa-gtfs-api) analysis I was making). 
