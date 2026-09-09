@@ -1,14 +1,15 @@
-version: "3.8"
-services: 
+services:
     build:
-        image: hugomods/hugo:0.140.2
+        image: ghcr.io/gohugoio/hugo:v0.165.0
+        command: --gc --minify --cleanDestinationDir
+        working_dir: /project
         volumes:
-            - ".:/src"
-            - "./public:/target"
+            - ".:/project"
     server:
-        image: hugomods/hugo:0.140.2
-        command: server
+        image: ghcr.io/gohugoio/hugo:v0.165.0
+        command: server --bind 0.0.0.0
+        working_dir: /project
         volumes:
-            - ".:/src"
+            - ".:/project"
         ports:
             - "1313:1313"

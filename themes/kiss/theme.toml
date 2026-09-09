@@ -23,7 +23,7 @@ features = [
   "social-menu",
   "syntax-highlighting",
 ]
-min_version = 0.28
+min_version = "0.156.0"
 
 [author]
   name = "ribice"

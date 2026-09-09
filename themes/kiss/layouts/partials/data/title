@@ -12,7 +12,7 @@
   {{- print ": " -}}
   {{- $title -}}
   {{- print " " $sep " " $siteTitle -}}
-{{- else if ( or .IsNode ( eq .Section "page" ) ) -}}
+{{- else if (or .IsBranch (eq .Section "page")) -}}
   {{ $title }} {{ $sep }} {{ $siteTitle }}
 {{- else -}}
     {{ $title }} {{ $sep }} {{ $siteTitle }}

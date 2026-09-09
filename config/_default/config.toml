@@ -1,5 +1,5 @@
 baseurl = "https://adrianabreu.com"
-languageCode = "es-ES"
+locale = "es-ES"
 title = "Adrián Abreu"
 theme = "kiss"
 pagination.pagerSize = 8
