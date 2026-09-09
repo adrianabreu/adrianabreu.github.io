@@ -5,9 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Spark Dates | Adrián Abreu</title>
-<meta name="description" content="I can perfectly describe this as the scariest part of the exam. I&amp;rsquo;m used to working with dates but I&amp;rsquo;m especially used to suffering from the typical UTC / not UTC / summer time hours difference.
+<meta name="description" content="I can perfectly describe this as the scariest part of the exam. I&rsquo;m used to working with dates but I&rsquo;m especially used to suffering from the typical UTC / not UTC / summer time hours difference.
 I will try to make some simple exercises for this, the idea would be:
-We have some sales data and god knows how the business people love to refresh super fast their dashboards on Databricks SQL. So we decided to aggregate at different levels the same KPI, our sales per store. Considering some data as: data = [ (1656520076, 1001, 10), (1656520321, 1001, 8), (1656509025, 1002, 5), (1656510826, 1002, 3), (1656510056, 1001, 5), (1656514076, 1001, 8), ] ts = &amp;#34;ts&amp;#34; store_id = &amp;#34;store_id&amp;#34; amount = &amp;#34;amount&amp;#34; df = spark.createDataFrame(data, [ts, store_id, amount]) We need to parse that data into a readable date as the first number is an epoch or unix_time. Using the function from_unixtime this is quite simple:"><meta property='og:title' content='Spark Dates - Adrián Abreu'>
+
+We have some sales data and god knows how the business people love to refresh super fast their dashboards on Databricks SQL. So we decided to aggregate at different levels the same KPI, our sales per store. Considering some data as:
+
+
+data = [
+  (1656520076, 1001, 10),
+  (1656520321, 1001, 8),
+  (1656509025, 1002, 5),
+  (1656510826, 1002, 3),
+  (1656510056, 1001, 5),
+  (1656514076, 1001, 8),
+]
+
+ts = &#34;ts&#34;
+store_id = &#34;store_id&#34;
+amount = &#34;amount&#34;
+
+df = spark.createDataFrame(data, [ts, store_id, amount])
+We need to parse that data into a readable date as the first number is an epoch or unix_time. Using the function from_unixtime this is quite simple:"><meta property='og:title' content='Spark Dates - Adrián Abreu'>
 <meta property='og:description' content='I can perfectly describe this as the scariest part of the exam. I&rsquo;m used to working with dates but I&rsquo;m especially used to suffering from the typical UTC / not UTC / summer time hours difference.
 I will try to make some simple exercises for this, the idea would be:
 
@@ -648,7 +666,7 @@ img[src$="#r"] {
 <ul>
 <li>We have some sales data and god knows how the business people love to refresh super fast their dashboards on Databricks SQL. So we decided to aggregate at different levels the same KPI, our sales per store. Considering some data as:</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>data <span style="color:#f92672">=</span> [
 </span></span><span style="display:flex;"><span>  (<span style="color:#ae81ff">1656520076</span>, <span style="color:#ae81ff">1001</span>, <span style="color:#ae81ff">10</span>),
 </span></span><span style="display:flex;"><span>  (<span style="color:#ae81ff">1656520321</span>, <span style="color:#ae81ff">1001</span>, <span style="color:#ae81ff">8</span>),
@@ -664,7 +682,7 @@ img[src$="#r"] {
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>df <span style="color:#f92672">=</span> spark<span style="color:#f92672">.</span>createDataFrame(data, [ts, store_id, amount])
 </span></span></code></pre></div><p>We need to parse that data into a readable date as the first number is an epoch or <em>unix_time</em>. Using the function from_unixtime this is quite simple:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.functions <span style="color:#f92672">import</span> (from_unixtime, col)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.functions <span style="color:#f92672">import</span> (from_unixtime, col)
 </span></span><span style="display:flex;"><span>display(df<span style="color:#f92672">.</span>withColumn(<span style="color:#e6db74">&#34;date_parsed&#34;</span>, from_unixtime(col(ts))))
 </span></span></code></pre></div><p>Now we need to perform different aggregations, we want the sum of the amount per store on:</p>
 <ul>
@@ -674,7 +692,7 @@ img[src$="#r"] {
 <li>Day of the year</li>
 </ul>
 <p>All those aggregations can be done with Spark, and not only that but Spark has first-level functions for those, making the transformations direct:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.functions <span style="color:#f92672">import</span> <span style="color:#f92672">*</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.functions <span style="color:#f92672">import</span> <span style="color:#f92672">*</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> functools <span style="color:#f92672">import</span> reduce
 </span></span><span style="display:flex;"><span>functions <span style="color:#f92672">=</span> [quarter, month, weekofyear, dayofyear]
 </span></span><span style="display:flex;"><span>
@@ -682,55 +700,55 @@ img[src$="#r"] {
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>display(reduce(<span style="color:#66d9ef">lambda</span> x,y: x<span style="color:#f92672">.</span>union(y), dfs))
 </span></span></code></pre></div><table>
-  <thead>
-      <tr>
-          <th>period</th>
-          <th>store_id</th>
-          <th>sum(amount)</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>2</td>
-          <td>1001</td>
-          <td>31</td>
-      </tr>
-      <tr>
-          <td>2</td>
-          <td>1002</td>
-          <td>8</td>
-      </tr>
-      <tr>
-          <td>6</td>
-          <td>1001</td>
-          <td>31</td>
-      </tr>
-      <tr>
-          <td>6</td>
-          <td>1002</td>
-          <td>8</td>
-      </tr>
-      <tr>
-          <td>26</td>
-          <td>1001</td>
-          <td>31</td>
-      </tr>
-      <tr>
-          <td>26</td>
-          <td>1002</td>
-          <td>8</td>
-      </tr>
-      <tr>
-          <td>180</td>
-          <td>1001</td>
-          <td>31</td>
-      </tr>
-      <tr>
-          <td>180</td>
-          <td>1002</td>
-          <td>8</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>period</th>
+					<th>store_id</th>
+					<th>sum(amount)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2</td>
+					<td>1001</td>
+					<td>31</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>1002</td>
+					<td>8</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>1001</td>
+					<td>31</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>1002</td>
+					<td>8</td>
+			</tr>
+			<tr>
+					<td>26</td>
+					<td>1001</td>
+					<td>31</td>
+			</tr>
+			<tr>
+					<td>26</td>
+					<td>1002</td>
+					<td>8</td>
+			</tr>
+			<tr>
+					<td>180</td>
+					<td>1001</td>
+					<td>31</td>
+			</tr>
+			<tr>
+					<td>180</td>
+					<td>1002</td>
+					<td>8</td>
+			</tr>
+	</tbody>
 </table>
 <p>As we can see this part is straightforward, but there is a dark non-mentioned part, which is formatting timestamp and parsing those formats.</p>
 <p>The timestamp has an extended variety of formats, the UTC standard is as:</p>
@@ -739,7 +757,7 @@ img[src$="#r"] {
 <p><code>YYYY-MM-DDTHH:mm:SS[.f]'Z'</code></p>
 <p>If we want to parse that kind of ts with spark we have the function <em>from_utc_timestamp</em> which accepts both the column and the format (the format could also be another column).</p>
 <p>Spark provides an alias for the default format so I can avoid writing all the stuff above and just type &ldquo;Z&rdquo; as the UTC format.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.types <span style="color:#f92672">import</span> <span style="color:#f92672">*</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>data_ts <span style="color:#f92672">=</span> [
@@ -753,22 +771,22 @@ img[src$="#r"] {
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>display(df_ts<span style="color:#f92672">.</span>withColumn(<span style="color:#e6db74">&#34;parsed&#34;</span>, from_utc_timestamp(col(ts), <span style="color:#e6db74">&#34;Z&#34;</span>)))
 </span></span></code></pre></div><table>
-  <thead>
-      <tr>
-          <th>ts</th>
-          <th>parsed</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>2022-06-29T19:22:55Z</td>
-          <td>2022-06-29T19:22:55.000+0000</td>
-      </tr>
-      <tr>
-          <td>2022-06-29T19:22:55Z</td>
-          <td>2022-06-29T19:22:55.000+0000</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>ts</th>
+					<th>parsed</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2022-06-29T19:22:55Z</td>
+					<td>2022-06-29T19:22:55.000+0000</td>
+			</tr>
+			<tr>
+					<td>2022-06-29T19:22:55Z</td>
+					<td>2022-06-29T19:22:55.000+0000</td>
+			</tr>
+	</tbody>
 </table>
 
     </div>

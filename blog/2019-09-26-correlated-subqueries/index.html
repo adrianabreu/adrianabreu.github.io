@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Correlated subqueries | Adrián Abreu</title>
-<meta name="description" content="Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &amp;ldquo;endemoniado&amp;rdquo; al join considerarlo perjudicial.
-Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &amp;ldquo;colapsen&amp;rdquo; los datos de hace 14 días. Será mejor con un ejemplo:"><meta property='og:title' content='Correlated subqueries - Adrián Abreu'>
+<meta name="description" content="Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join considerarlo perjudicial.
+Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:"><meta property='og:title' content='Correlated subqueries - Adrián Abreu'>
 <meta property='og:description' content='Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join considerarlo perjudicial.
 Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/'>
@@ -631,30 +631,30 @@ img[src$="#r"] {
 <p>Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:</p>
 <p>Si para la tabla actual tenemos los siguientes datos</p>
 <table>
-  <thead>
-      <tr>
-          <th>datekey</th>
-          <th>sales</th>
-          <th>profit</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>2019-09-01</td>
-          <td>12</td>
-          <td>38.10</td>
-      </tr>
-      <tr>
-          <td>2019-09-15</td>
-          <td>10</td>
-          <td>27.05</td>
-      </tr>
-      <tr>
-          <td>2019-09-29</td>
-          <td>5</td>
-          <td>16</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>datekey</th>
+					<th>sales</th>
+					<th>profit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2019-09-01</td>
+					<td>12</td>
+					<td>38.10</td>
+			</tr>
+			<tr>
+					<td>2019-09-15</td>
+					<td>10</td>
+					<td>27.05</td>
+			</tr>
+			<tr>
+					<td>2019-09-29</td>
+					<td>5</td>
+					<td>16</td>
+			</tr>
+	</tbody>
 </table>
 <p>Y aplicamos el cálculo obtendríamos:</p>
 <div class="table-responsive">
@@ -666,7 +666,7 @@ img[src$="#r"] {
 </table>
 </div>
 <p>En un primer momento, el código que se usó para resolver el problema fue tal que este:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> <span style="color:#f92672">*</span>,
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> <span style="color:#f92672">*</span>,
 </span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">select</span> <span style="color:#66d9ef">max</span>(sales) <span style="color:#66d9ef">from</span> fact_table f <span style="color:#66d9ef">where</span> f.datekey <span style="color:#f92672">=</span> historic.datekey_14_ago) <span style="color:#66d9ef">as</span> sales_14_days_ago,
 </span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">select</span> <span style="color:#66d9ef">max</span>(profit) <span style="color:#66d9ef">from</span> fact_table f <span style="color:#66d9ef">where</span> f.datekey <span style="color:#f92672">=</span> historic.datekey_14_ago) <span style="color:#66d9ef">as</span> profit_14_days_ago
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">from</span> (
@@ -695,7 +695,7 @@ Project [datekey#1509, sales#1510L, profit#1511, datekey_14_ago#1572, max(sales)
          +- Filter isnotnull(datekey#1509)
             +- Relation[datekey#1509,sales#1510L,profit#1511] orc
 </code></pre><p>Y en el optimized logical plan al final lo que tenemos es un <strong>join por columna</strong> y una <strong>función de agrupación por columna</strong>. Como vemos que se usa la misma condición para unir vamos a reescribir la query con un join:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> historic.<span style="color:#f92672">*</span>,
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> historic.<span style="color:#f92672">*</span>,
 </span></span><span style="display:flex;"><span>f.sales <span style="color:#66d9ef">as</span> sales_14_days_ago,
 </span></span><span style="display:flex;"><span>f.profit <span style="color:#66d9ef">as</span> profit_14_days_ago
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">from</span> (
