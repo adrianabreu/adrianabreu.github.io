@@ -627,8 +627,8 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">September 26, 2019</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/">Correlated subqueries</a></h1>
       <div class="content">
-        Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join considerarlo perjudicial.
-Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:
+        Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join, considerándolo perjudicial.
+Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo desde a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/" style="height:28px">

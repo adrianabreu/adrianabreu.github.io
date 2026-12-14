@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Spark Execution | Adrián Abreu</title>
-<meta name="description" content="Spark provides an api and an engine, that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
-We can do two kinds of operations with Spark, transformations and actions.
-Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they all are lazily evaluated so, you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately."><meta property='og:title' content='Spark Execution - Adrián Abreu'>
-<meta property='og:description' content='Spark provides an api and an engine, that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
-We can do two kinds of operations with Spark, transformations and actions.
-Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they all are lazily evaluated so, you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately.'>
+<meta name="description" content="Spark provides an api and an engine; that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
+We can do two kinds of operations with Spark: transformations and actions.
+Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they are all lazily evaluated, so you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately."><meta property='og:title' content='Spark Execution - Adrián Abreu'>
+<meta property='og:description' content='Spark provides an api and an engine; that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
+We can do two kinds of operations with Spark: transformations and actions.
+Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they are all lazily evaluated, so you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-06-08-spark-execution/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='spark'><meta property='article:published_time' content='2022-06-08T17:02:32Z'/><meta property='article:modified_time' content='2022-06-08T17:02:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -625,11 +625,11 @@ img[src$="#r"] {
     <h1 class="title">Spark Execution</h1>
     
     <div class="content">
-      <p>Spark provides an api and an engine, that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
-We can do two kinds of operations with Spark, transformations and actions.</p>
-<p>Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they all are lazily evaluated so, you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately.</p>
+      <p>Spark provides an api and an engine; that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
+We can do two kinds of operations with Spark: transformations and actions.</p>
+<p>Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they are all lazily evaluated, so you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately.</p>
 <p>Actions are responsible for triggering computations and delimiting a job (you get a job per action), which means that the workers must perform some action and yield the result back to the driver, for example, triggering a count, collecting the data, or writing the data.</p>
-<p>Now that we know that the typical DE code would be like this:</p>
+<p>Now that we know that, the typical DE code would be like this:</p>
 <ol>
 <li>Read</li>
 <li>Select</li>
@@ -638,8 +638,8 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 <li>Aggregate</li>
 <li>Write</li>
 </ol>
-<p>And as it does have just one action it would be one job. That job would be subdivided, but how? We need to know when the data must be <strong>shuffled</strong> (interchanged across the nodes) for understanding the bounds of the inner stages.</p>
-<p>Spark analyses the code bottom-up and when it faces the groupBy it knows that it is a wide transformation.  That means that some data may be dispersed across several nodes so a shuffle is needed.</p>
+<p>And as it has just one action, it would be one job. That job would be subdivided, but how? We need to know when the data must be <strong>shuffled</strong> (interchanged across the nodes) for understanding the bounds of the inner stages.</p>
+<p>Spark analyses the code bottom-up, and when it faces the groupBy it knows that it is a wide transformation. That means that some data may be dispersed across several nodes, so a shuffle is needed.</p>
 
 
 
@@ -689,7 +689,7 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 		</svg>
 	
 </div>
-<p>As we need to move the data we need two stages.  The group by operation will be subdivided into smaller stages and will delimit the two stages.</p>
+<p>As we need to move the data, we need two stages. The group by operation will be subdivided into smaller steps and will delimit the two stages.</p>
 <table>
 	<thead>
 			<tr>
@@ -741,7 +741,7 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 			</tr>
 	</tbody>
 </table>
-<p>That is, then each piece of data will be considered a <strong>partition</strong> and will be assigned to a task. That&rsquo;s how spark performs the computation and achieves parallelism. But who does this?</p>
+<p>Then, each piece of data will be considered a <strong>partition</strong> and will be assigned to a task. That&rsquo;s how spark performs the computation and achieves parallelism. But who does this?</p>
 <p>The <strong>Catalyst Optimizer</strong></p>
 
 
@@ -942,9 +942,9 @@ We can do two kinds of operations with Spark, transformations and actions.</p>
 </div>
 <p>It converts the query into a tree which we can call the <strong>unresolved logical plan</strong>.</p>
 <p>That plan is validated against the metadata catalog and it checks that all the columns exist and there are no typos. As a result, we get the <strong>logical plan</strong>.</p>
-<p>Then using the engine rules that plan is rewritten as an <strong>optimized logical plan</strong>.</p>
-<p>That plan can be executed in several ways physically. So we will get a <strong>physical plan</strong> for each way that will be evaluated against a cost model. The best cost model will be the <strong>selected physical plan.</strong></p>
-<p>Usually, that was the end of the cycle but with spark 3.0 there is also a new feature called <strong>Adaptive Query Execution</strong> that allows the code to use runtime statistics and reevaluate the logical plan considering this (for example if there are skew joins).</p>
+<p>Then, using the engine rules, that plan is rewritten as an <strong>optimized logical plan</strong>.</p>
+<p>That plan can be executed in several ways physically. So we will get a <strong>physical plan</strong> for each way that will be evaluated against a cost model. The plan with the best cost will be the <strong>selected physical plan</strong>.</p>
+<p>That used to be the end of the cycle, but with spark 3.0 there is also a new feature called <strong>Adaptive Query Execution</strong> that allows the code to use runtime statistics and reevaluate the logical plan considering this (for example, if there are skewed joins).</p>
 <p>We can get the logical plan programmatically for an execution using the <strong>explain</strong> method on a dataframe call.</p>
 
     </div>

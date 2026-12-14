@@ -657,8 +657,8 @@ Limitations Does not support Spark Structured Streaming. Does not support UDFs. 
       <h2 class="subtitle is-6 date">July 30, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-30-databricks-cluster-management/">Databricks Cluster Management</a></h1>
       <div class="content">
-        For the last few months, I&rsquo;ve been into ETL optimization. Most of the changes were as dramatic as moving tables from ORC to delta revamping the partition strategy to some as simple as upgrading the runtime version to 10.4 so the ETL starts using low-shuffle merge.
-But at my job, we have a lot of jobs. Each ETL can be easily launched at *30 with different parameters so I wanted to dig into the most effective strategy for it.
+        For the last few months, I&rsquo;ve been into ETL optimization. The changes ranged from things as dramatic as moving tables from ORC to delta and revamping the partition strategy, to some as simple as upgrading the runtime version to 10.4 so the ETL starts using low-shuffle merge.
+But at my job, we have a lot of jobs. Each ETL can easily be launched 30 times with different parameters, so I wanted to dig into the most effective strategy for it.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-07-30-databricks-cluster-management/" style="height:28px">
@@ -707,9 +707,9 @@ And after some struggle, I decided to move it to a GitHub action. Why? Because t
       <h2 class="subtitle is-6 date">July 21, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-21-passed-certification/">Associate Spark Developer Certification</a></h1>
       <div class="content">
-        Yesterday I took (and passed with more than 90% yay!) the Associate Spark Developer Certification. And before I forget I want to share my experience:
+        Yesterday I took (and passed with more than 90%, yay!) the Associate Spark Developer Certification. And before I forget, I want to share my experience:
 In general:
-First of all, I needed to install Windows as there was no Linux support for the control software used during the exam. Secondly, you need to disable both the antivirus and the firewall before joining. I didn&rsquo;t disable the antivirus and the technician contacted me as there was a problem with the webcam despite I was able to see myself. It is a controlled window started by the software, not a browser page (I had a good zoom on the example docs they provide, and well not the same on the software window). You can mark the questions for reviewing them later. About the exam:
+First of all, I needed to install Windows as there was no Linux support for the control software used during the exam. Secondly, you need to disable both the antivirus and the firewall before joining. I didn&rsquo;t disable the antivirus and the technician contacted me as there was a problem with the webcam even though I was able to see myself. It is a controlled window started by the software, not a browser page (I had a good zoom on the example docs they provide, and well, not the same in the software window). You can mark the questions for reviewing them later. About the exam:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-07-21-passed-certification/" style="height:28px">
@@ -737,7 +737,7 @@ First of all, I needed to install Windows as there was no Linux support for the 
       <h2 class="subtitle is-6 date">July 1, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-01-reading-firebase-data/">Reading firebase data</a></h1>
       <div class="content">
-        Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
+        Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights: for example, in my previous company we used it to detect where people left the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.
 
@@ -763,9 +763,9 @@ But maybe your lake is in AWS or Azure. In the next lines, I will try to explain
       <h2 class="subtitle is-6 date">June 30, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-30-qbeast/">Qbeast</a></h1>
       <div class="content">
-        A few days ago I ran into Qbeast which is an open-source project on top of delta lake I needed to dig into.
+        A few days ago I ran into Qbeast, an open-source project on top of delta lake that I needed to dig into.
 This introductory post explains it quite well: https://qbeast.io/qbeast-format-enhanced-data-lakehouse/
-The project is quite good and it seems helpful if you need to write your custom data source as everything is documented. And well as I&rsquo;m in love with note-taking I want to dig into the following three topics:
+The project is quite good and it seems helpful if you need to write your custom data source, as everything is documented. And well, as I&rsquo;m in love with note-taking, I want to dig into the following three topics:
 Explaining how the format works (including optimizations) Describing how the sampling push is implemented Understanding the table tolerance 1. Qbeast format This would be better explained with diagrams. Remember delta lake? We had a _delta_log folder with files pointing to files. Now Qbeast has extended this delta_log and has added some new properties.
 
         
@@ -790,9 +790,9 @@ Explaining how the format works (including optimizations) Describing how the sam
       <h2 class="subtitle is-6 date">June 29, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-29-spark-dates/">Spark Dates</a></h1>
       <div class="content">
-        I can perfectly describe this as the scariest part of the exam. I&rsquo;m used to working with dates but I&rsquo;m especially used to suffering from the typical UTC / not UTC / summer time hours difference.
+        I can perfectly describe this as the scariest part of the exam. I&rsquo;m used to working with dates, but I&rsquo;m especially used to suffering from the typical UTC / not UTC / summer time hours difference.
 I will try to make some simple exercises for this, the idea would be:
-We have some sales data and god knows how the business people love to refresh super fast their dashboards on Databricks SQL. So we decided to aggregate at different levels the same KPI, our sales per store. Considering some data as: data = [ (1656520076, 1001, 10), (1656520321, 1001, 8), (1656509025, 1002, 5), (1656510826, 1002, 3), (1656510056, 1001, 5), (1656514076, 1001, 8), ] ts = &#34;ts&#34; store_id = &#34;store_id&#34; amount = &#34;amount&#34; df = spark.createDataFrame(data, [ts, store_id, amount]) We need to parse that data into a readable date as the first number is an epoch or unix_time. Using the function from_unixtime this is quite simple:
+We have some sales data and god knows how the business people love to refresh their dashboards super fast on Databricks SQL. So we decided to aggregate the same KPI, our sales per store, at different levels. Consider some data like: data = [ (1656520076, 1001, 10), (1656520321, 1001, 8), (1656509025, 1002, 5), (1656510826, 1002, 3), (1656510056, 1001, 5), (1656514076, 1001, 8), ] ts = &#34;ts&#34; store_id = &#34;store_id&#34; amount = &#34;amount&#34; df = spark.createDataFrame(data, [ts, store_id, amount]) We need to parse that data into a readable date as the first number is an epoch or unix_time. Using the function from_unixtime this is quite simple:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-06-29-spark-dates/" style="height:28px">
@@ -816,8 +816,8 @@ We have some sales data and god knows how the business people love to refresh su
       <h2 class="subtitle is-6 date">June 19, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-19-spark-udf-udaf/">Spark User Defined Functions</a></h1>
       <div class="content">
-        Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and returns one or more columns.
-When we have a function we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine so there&rsquo;s a little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result to the JVM.
+        Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library and so on. For that, we have the UDF, which accepts and returns one or more columns.
+When we have a function, we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine, so there&rsquo;s little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result back to the JVM.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-06-19-spark-udf-udaf/" style="height:28px">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Spark Dataframes | Adrián Abreu</title>
-<meta name="description" content="Spark was initially released for dealing with a particular type of data called RDD. Nowadays we work with abstract structures on top of it, and the following tables summarize them.
+<meta name="description" content="Spark was initially released for dealing with a particular type of data called RDD. Nowadays we work with abstract structures on top of it, and the following table summarizes them.
 
 	
 			
@@ -17,7 +17,7 @@
 	
 			
 					Datasets
-					Structured composed of a list of  where you can specify your custom class (only Scala)
+					Structures composed of a list of T where you can specify your custom class (only Scala)
 					Type-safe operations, support for operations that cannot be expressed otherwise.
 			
 			
@@ -33,8 +33,8 @@
 	
 
 Let&rsquo;s dig into the Dataframes.
-They are a data abstraction for interacting with named columns, those names are defined in a schema."><meta property='og:title' content='Spark Dataframes - Adrián Abreu'>
-<meta property='og:description' content='Spark was initially released for dealing with a particular type of data called RDD. Nowadays we work with abstract structures on top of it, and the following tables summarize them.
+They are a data abstraction for interacting with named columns; those names are defined in a schema."><meta property='og:title' content='Spark Dataframes - Adrián Abreu'>
+<meta property='og:description' content='Spark was initially released for dealing with a particular type of data called RDD. Nowadays we work with abstract structures on top of it, and the following table summarizes them.
 
 	
 			
@@ -46,7 +46,7 @@ They are a data abstraction for interacting with named columns, those names are 
 	
 			
 					Datasets
-					Structured composed of a list of  where you can specify your custom class (only Scala)
+					Structures composed of a list of T where you can specify your custom class (only Scala)
 					Type-safe operations, support for operations that cannot be expressed otherwise.
 			
 			
@@ -62,7 +62,7 @@ They are a data abstraction for interacting with named columns, those names are 
 	
 
 Let&rsquo;s dig into the Dataframes.
-They are a data abstraction for interacting with named columns, those names are defined in a schema.'>
+They are a data abstraction for interacting with named columns; those names are defined in a schema.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-06-10-spark-structured-api/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='spark'><meta property='article:published_time' content='2022-06-10T17:02:32Z'/><meta property='article:modified_time' content='2022-06-10T17:02:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -677,7 +677,7 @@ img[src$="#r"] {
     <h1 class="title">Spark Dataframes</h1>
     
     <div class="content">
-      <p>Spark was initially released for dealing with a particular type of data called <strong>RDD</strong>. Nowadays we work with abstract structures on top of it, and the following tables summarize them.</p>
+      <p>Spark was initially released for dealing with a particular type of data called <strong>RDD</strong>. Nowadays we work with abstract structures on top of it, and the following table summarizes them.</p>
 <table>
 	<thead>
 			<tr>
@@ -689,7 +689,7 @@ img[src$="#r"] {
 	<tbody>
 			<tr>
 					<td>Datasets</td>
-					<td>Structured composed of a list of <T> where you can specify your custom class (only Scala)</td>
+					<td>Structures composed of a list of <code>T</code> where you can specify your custom class (only Scala)</td>
 					<td>Type-safe operations, support for operations that cannot be expressed otherwise.</td>
 			</tr>
 			<tr>
@@ -705,7 +705,7 @@ img[src$="#r"] {
 	</tbody>
 </table>
 <p>Let&rsquo;s dig into the Dataframes.
-They are a data abstraction for interacting with named columns, those names are defined in a <strong>schema</strong>.</p>
+They are a data abstraction for interacting with named columns; those names are defined in a <strong>schema</strong>.</p>
 <p>We have several ways of creating Dataframes through a <em>Spark Session</em>, which can be built through the builder.</p>
 <pre tabindex="0"><code>from pyspark.sql import SparkSession
 
@@ -744,7 +744,7 @@ spark = SparkSession \
 			</tr>
 	</tbody>
 </table>
-<p>While reading from files there are several data sources: CSV, Parquet, JSON, Delta&hellip; And each one has its particular option. For example, for the CSV you can point out if the header is included or what is the field delimiter.</p>
+<p>While reading from files there are several data sources: CSV, Parquet, JSON, Delta&hellip; And each one has its particular options. For example, for the CSV you can point out if the header is included or what the field delimiter is.</p>
 <p>For those sources, the schema can be inferred or given. We can declare a schema programmatically using the <strong>StructType</strong> methods in the package <strong>pyspark.sql.types</strong>.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> pyspark.sql.types <span style="color:#f92672">import</span> (StructType, StructField, StringType, LongType)
 </span></span><span style="display:flex;"><span>
@@ -753,19 +753,19 @@ spark = SparkSession \
 </span></span><span style="display:flex;"><span>    StructField(<span style="color:#e6db74">&#34;user_first_touch_timestamp&#34;</span>, LongType()),
 </span></span><span style="display:flex;"><span>    StructField(<span style="color:#e6db74">&#34;email&#34;</span>, StringType())
 </span></span><span style="display:flex;"><span>])
-</span></span></code></pre></div><p>Also, we can define the same schema using the DDL syntax</p>
+</span></span></code></pre></div><p>Also, we can define the same schema using the DDL syntax:</p>
 <pre tabindex="0"><code>&#34;user_id string, user_first_touch_timestamp long, email string&#34;
-</code></pre><p>When we get a dataframe from a source we can apply several transformations to it, we can get rows that match a given condition (filter), select a subset of columns (select), add a new column (withColumn), or maybe group rows by some columns (groupBy). Any of them are the lazy-evaluated expressions we talked about in the spark execution and all the methods and signatures are available in the <a href="https://spark.apache.org/docs/latest/api/python/reference/index.html">official docs</a>.</p>
+</code></pre><p>When we get a dataframe from a source, we can apply several transformations to it: we can get rows that match a given condition (filter), select a subset of columns (select), add a new column (withColumn), or maybe group rows by some columns (groupBy). All of them are the lazily evaluated expressions we talked about in the spark execution and all the methods and signatures are available in the <a href="https://spark.apache.org/docs/latest/api/python/reference/index.html">official docs</a>.</p>
 <p>The last transformation mentioned (groupBy) is quite special since it is the only one that cannot be chained to others. While you can write:</p>
 <pre tabindex="0"><code>df.withColumn().drop().filter().select().filter().drop().withColumn ...
-</code></pre><p>The groupBy will require shuffle and will allow for aggregations to be run on top of it so the result of a groupBy is not a Dataframe but a <strong>RelationalGroupDataset</strong></p>
+</code></pre><p>The groupBy will require a shuffle and will allow for aggregations to be run on top of it, so the result of a groupBy is not a Dataframe but a <strong>RelationalGroupedDataset</strong>.</p>
 <p>To get back to a dataframe we need to run the <code>agg</code> method. Then we are calculating a single value on a group of rows. Users can create their custom aggregate functions alias <strong>udaf</strong>.</p>
-<p>When we use those methods we are indexing the values by columns, those are just a representation of a value computed for each record. They can be accessed in different ways:</p>
+<p>When we use those methods, we are indexing the values by columns; those are just a representation of a value computed for each record. They can be accessed in different ways:</p>
 <pre tabindex="0"><code>df(&#34;columnName&#34;)
 col(&#34;colName&#34;)
 $&#34;columnName&#34;
 $&#34;columnName.field&#34;
-</code></pre><p>And provide an API for applying conditions on top of them for filtering, for example, here is a list of operators for columns:</p>
+</code></pre><p>They also provide an API for applying conditions on top of them for filtering. For example, here is a list of operators for columns:</p>
 <table>
 	<thead>
 			<tr>
@@ -775,8 +775,8 @@ $&#34;columnName.field&#34;
 	</thead>
 	<tbody>
 			<tr>
-					<td>&amp;&amp;,</td>
-					<td></td>
+					<td>&amp;&amp;, ||</td>
+					<td>Boolean operators</td>
 			</tr>
 			<tr>
 					<td>*, +, &lt;, ≥</td>

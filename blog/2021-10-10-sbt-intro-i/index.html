@@ -6,9 +6,9 @@
 
 <title>Sbt Intro I | Adrián Abreu</title>
 <meta name="description" content="El mes pasado cambié a otro trabajo :) y por casualidades he vuelto a acabar con proyectos de scala. Este proyecto está bastante avanzado y hace un uso intensivo de los plugins de sbt. De hecho, una tarea que tengo próximamente es hacer una plantilla para proyectos. Así que quería repasar los conceptos básicos de sbt en una serie de posts.
-¿Qué es sbt scala build tool? Es una herramienta para gestionar proyectos en scala. Es la más utilizada (casi el 95% de los proyectos se hacen en sbt) y uno de sus puntos fuertes es que permite trabajar con múltiples versiones de scala haciendo cross-compilation."><meta property='og:title' content='Sbt Intro I - Adrián Abreu'>
+¿Qué es sbt (scala build tool)? Es una herramienta para gestionar proyectos en scala. Es la más utilizada (casi el 95% de los proyectos se hacen en sbt) y uno de sus puntos fuertes es que permite trabajar con múltiples versiones de scala haciendo cross-compilation."><meta property='og:title' content='Sbt Intro I - Adrián Abreu'>
 <meta property='og:description' content='El mes pasado cambié a otro trabajo :) y por casualidades he vuelto a acabar con proyectos de scala. Este proyecto está bastante avanzado y hace un uso intensivo de los plugins de sbt. De hecho, una tarea que tengo próximamente es hacer una plantilla para proyectos. Así que quería repasar los conceptos básicos de sbt en una serie de posts.
-¿Qué es sbt scala build tool? Es una herramienta para gestionar proyectos en scala. Es la más utilizada (casi el 95% de los proyectos se hacen en sbt) y uno de sus puntos fuertes es que permite trabajar con múltiples versiones de scala haciendo cross-compilation.'>
+¿Qué es sbt (scala build tool)? Es una herramienta para gestionar proyectos en scala. Es la más utilizada (casi el 95% de los proyectos se hacen en sbt) y uno de sus puntos fuertes es que permite trabajar con múltiples versiones de scala haciendo cross-compilation.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2021-10-10-sbt-intro-i/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='scala'><meta property='article:published_time' content='2021-10-10T14:47:32Z'/><meta property='article:modified_time' content='2021-10-10T14:47:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -624,7 +624,7 @@ img[src$="#r"] {
     
     <div class="content">
       <p>El mes pasado cambié a otro trabajo :) y por casualidades he vuelto a acabar con proyectos de scala. Este proyecto está bastante avanzado y hace un uso intensivo de los plugins de sbt. De hecho, una tarea que tengo próximamente es hacer una plantilla para proyectos. Así que quería repasar los conceptos básicos de sbt en una serie de posts.</p>
-<p>¿Qué es sbt <strong>scala build tool</strong>? Es una herramienta para gestionar proyectos en scala. Es la más utilizada (casi el 95% de los proyectos se hacen en sbt) y uno de sus puntos fuertes es que permite trabajar con múltiples versiones de scala haciendo cross-compilation.</p>
+<p>¿Qué es sbt (<strong>scala build tool</strong>)? Es una herramienta para gestionar proyectos en scala. Es la más utilizada (casi el 95% de los proyectos se hacen en sbt) y uno de sus puntos fuertes es que permite trabajar con múltiples versiones de scala haciendo cross-compilation.</p>
 <p>¿Qué es un proyecto en sbt? Es un directorio que contiene ficheros <strong>.sbt</strong> (el fichero por defecto es el <em>build.sbt</em>) y una estructura de carpetas al estilo de maven.</p>
 <pre tabindex="0"><code>src/
   main/
@@ -646,7 +646,7 @@ img[src$="#r"] {
     java/
        &lt;test Java sources&gt;
 </code></pre><p>(Sacado de <a href="https://www.scala-sbt.org/1.x/docs/Directories.html">https://www.scala-sbt.org/1.x/docs/Directories.html</a>)</p>
-<p>Además de src tenemos la carpeta <strong>project</strong> esta carpeta contendrá información sobre la build.</p>
+<p>Además de src, tenemos la carpeta <strong>project</strong>; esta carpeta contendrá información sobre la build.</p>
 <p>Veamos un pequeño ejemplo de los ficheros que afectan al proyecto antes de entrar en detalle:</p>
 <pre tabindex="0"><code>src/
 project/
@@ -655,7 +655,7 @@ project/
     ...
 build.sbt
 </code></pre><p>En el fichero <strong>build.properties</strong> podemos definir a nivel de proyecto qué versión de sbt usar.</p>
-<p>El fichero <strong>build.sbt</strong> contiene definiciones de proyectos. Los proyectos están definidos por el tipo <a href="https://github.com/sbt/sbt/blob/develop/main/src/main/scala/sbt/Project.scala">Project</a> y se configura mediante un dsl de sbt para las settings del estilo clave-valor.</p>
+<p>El fichero <strong>build.sbt</strong> contiene definiciones de proyectos. Los proyectos están definidos por el tipo <a href="https://github.com/sbt/sbt/blob/develop/main/src/main/scala/sbt/Project.scala">Project</a> y se configuran mediante un dsl de sbt para las settings del estilo clave-valor.</p>
 <pre tabindex="0"><code>lazy val root = (project in file(&#34;.&#34;))
   .settings(
     name := &#34;Hello&#34;,
@@ -664,10 +664,10 @@ build.sbt
 </code></pre><p>Y en el fichero <strong>Dependencies.scala</strong> podemos definir todas las dependencias. Este fichero a veces se omite y se pone todo en el build.sbt, pero se recomienda tener un fichero dedicado exclusivamente a esto y así gestionar todas las dependencias en un único sitio. (<a href="https://www.scala-sbt.org/1.x/docs/Organizing-Build.html#Tracking+dependencies+in+one+place">https://www.scala-sbt.org/1.x/docs/Organizing-Build.html#Tracking+dependencies+in+one+place</a>)</p>
 <p>Las dependencias se definen así:</p>
 <p><strong>groupID % artifactID % revision</strong></p>
-<p>En este caso el artifact id debe especificar la versión de scala.</p>
+<p>En este caso, el artifact id debe especificar la versión de scala.</p>
 <p>Por ejemplo:
 &ldquo;org.scalatest&rdquo; % &ldquo;scalatest_2.11&rdquo; % &ldquo;3.2.4&rdquo;</p>
-<p>Si nuestro proyecto está en scala 2.11 es equivalente a:
+<p>Si nuestro proyecto está en scala 2.11, es equivalente a:
 &ldquo;org.scalatest&rdquo; %% &ldquo;scalatest&rdquo; % &ldquo;3.2.4&rdquo;</p>
 <p>(Nótese que hay un % extra antes del artifactID)</p>
 <p>Lo que hacen estos porcentajes es construir objetos del tipo ModuleId para especificar las dependencias.</p>
@@ -684,47 +684,43 @@ build.sbt
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">lazy</span> <span style="color:#66d9ef">val</span> root <span style="color:#66d9ef">=</span> <span style="color:#f92672">(</span>project in file<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;.&#34;</span><span style="color:#f92672">))</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">.</span>settings<span style="color:#f92672">(</span>
 </span></span><span style="display:flex;"><span>    name <span style="color:#66d9ef">:</span><span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Hello&#34;</span><span style="color:#f92672">,</span>
-</span></span><span style="display:flex;"><span>    scalaVersion <span style="color:#66d9ef">:</span><span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;2.12.7&#34;</span>
-</span></span><span style="display:flex;"><span>    libraryDependencies <span style="color:#f92672">+=</span> <span style="color:#a6e22e">Seq</span><span style="color:#f92672">(</span>
+</span></span><span style="display:flex;"><span>    scalaVersion <span style="color:#66d9ef">:</span><span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;2.12.7&#34;</span><span style="color:#f92672">,</span>
+</span></span><span style="display:flex;"><span>    libraryDependencies <span style="color:#f92672">++=</span> <span style="color:#a6e22e">Seq</span><span style="color:#f92672">(</span>
 </span></span><span style="display:flex;"><span>        scalatest<span style="color:#f92672">.</span>scalatest<span style="color:#f92672">(</span>scalaTest32Version<span style="color:#f92672">)</span> <span style="color:#f92672">%</span> <span style="color:#a6e22e">Test</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">)</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">)</span></span></span></code></pre></div>
-<p>Las dependencias pueden tener varios modos: &ldquo;Compile&rdquo;, &ldquo;Provided&rdquo;, &ldquo;Test&rdquo;. Esta parte de la documentación refleja las implicaciones que tiene. Las dependencias compile se incorporarán a la build del proyecto, las provided se asumen que están en el entorno, etcétera. Recomiendo <a href="https://www.scala-sbt.org/1.x/docs/Scopes.html#Scoping+by+the+configuration+axis">esta parte de la documentación</a> sobre ello.</p>
-<p>A la hora de descargar las librerías es probable que queramos utilizar algún repositorio privado (gitlab por ejemplo). En este caso para añadir un repositorio de tipo maven, basta con añadir un elemento a la key resolvers.</p>
+<p>Las dependencias pueden tener varios modos: &ldquo;Compile&rdquo;, &ldquo;Provided&rdquo;, &ldquo;Test&rdquo;. Esta parte de la documentación refleja las implicaciones que tiene. Las dependencias compile se incorporarán a la build del proyecto, las provided se asume que están en el entorno, etcétera. Recomiendo <a href="https://www.scala-sbt.org/1.x/docs/Scopes.html#Scoping+by+the+configuration+axis">esta parte de la documentación</a> sobre ello.</p>
+<p>A la hora de descargar las librerías es probable que queramos utilizar algún repositorio privado (gitlab, por ejemplo). En este caso, para añadir un repositorio de tipo maven, basta con añadir un elemento a la key resolvers.</p>
 <pre tabindex="0"><code>lazy val root = (project in file(&#34;.&#34;))
   .settings(
     name := &#34;Hello&#34;,
-    scalaVersion := &#34;2.12.7&#34;
-    libraryDependencies += Seq(
+    scalaVersion := &#34;2.12.7&#34;,
+    libraryDependencies ++= Seq(
         scalatest.scalatest(scalaTest32Version) % Test
-    )
+    ),
     resolvers += &#34;Sonatype OSS Snapshots&#34; at &#34;https://oss.sonatype.org/content/repositories/snapshots&#34;
   )
 </code></pre><p>Al igual que con las dependencias, el operador at es el encargado de traducir las strings al tipo Resolver.</p>
 <p>Y por último y para terminar este bombardeo inicial, se pueden definir varios proyectos en un repositorio.
-Para ello solo tenemos que definir varios proyectos en el fichero .sbt</p>
-<pre tabindex="0"><code>val version = &#34;2.12.7&#34;
-lazy val schema = (project in file(schema))
+Para ello solo tenemos que definir varios proyectos en el fichero .sbt:</p>
+<pre tabindex="0"><code>val scalaV = &#34;2.12.7&#34;
+lazy val schema = (project in file(&#34;schema&#34;))
   .settings(
     name := &#34;schema&#34;,
-    scalaVersion := version
-    libraryDependencies += Seq(
-        , Dependencies.schema:_*
-    )
+    scalaVersion := scalaV,
+    libraryDependencies ++= Dependencies.schema,
     resolvers += &#34;Sonatype OSS Snapshots&#34; at &#34;https://oss.sonatype.org/content/repositories/snapshots&#34;
   )
 
 lazy val etl = (project in file(&#34;etl&#34;))
   .settings(
     name := &#34;etl&#34;,
-    scalaVersion := version
-    libraryDependencies += Seq(
-        Dependencies.common:_*, Dependencies.etl:_*
-    )
+    scalaVersion := scalaV,
+    libraryDependencies ++= Dependencies.common ++ Dependencies.etl
   )
   .dependsOn(schema)
-</code></pre><p>Un proyecto puede depender de otro, por ejemplo, la etl depende del schema, simplemente añadiendo el dependsOn ya tenemos los proyectos vinculados entre sí.</p>
-<p>Los proyectos se vinculan automáticamente, ya que el sbt al no detectar ningún proyecto en el directorio raíz (&quot;.&quot;), lo que hace es generar un proyecto root que se encarga de agregar los subproyectos entre sí.</p>
+</code></pre><p>Un proyecto puede depender de otro (por ejemplo, la etl depende del schema): simplemente añadiendo el dependsOn, ya tenemos los proyectos vinculados entre sí.</p>
+<p>Los proyectos se vinculan automáticamente, ya que sbt, al no detectar ningún proyecto en el directorio raíz (&quot;.&quot;), lo que hace es generar un proyecto root que se encarga de agregar los subproyectos entre sí.</p>
 
     </div>
     

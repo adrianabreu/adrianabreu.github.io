@@ -625,13 +625,14 @@ img[src$="#r"] {
     <div class="content">
       <p>So my azure subscription expired and I ended up losing the function I was using to feed my real-time data on analytics (part of the <a href="https://github.com/adrianabreu/titsa-gtfs-api">Transportes Insulares de Tenerife SA</a> analysis I was making).</p>
 <p>And after some struggle, I decided to move it to a GitHub action. Why? Because the free mins per month were more than enough and because I just needed some script to run on a cron and that script just makes a request and a post. So, it was quite straightforward.</p>
-<p><strong>Note: I tried to make this using a shell script and I even parse part of the XML answer but boy, I needed to add minutes to a timestamp and that was screaming how a bad idea this was</strong>.</p>
-<p>So I make this simple python script for reading data from titsa, parsing the XML, and posting a ndjson to my tinybird source:</p>
+<p><strong>Note: I tried to make this using a shell script and I even parsed part of the XML answer, but boy, I needed to add minutes to a timestamp and that was screaming what a bad idea this was</strong>.</p>
+<p>So I made this simple python script for reading data from titsa, parsing the XML, and posting a ndjson to my tinybird source:</p>
 <pre tabindex="0"><code>import requests
 import json
 import xmltodict
 from datetime import datetime, timedelta
 import os
+import sys
 
 if __name__ == &#39;__main__&#39;:
     titsa_token = os.getenv(&#39;TITSA_TOKEN&#39;)
@@ -648,16 +649,16 @@ if __name__ == &#39;__main__&#39;:
             body = response[&#34;llegadas&#34;][arrival]
             mins_next_arrival = response[&#34;llegadas&#34;][arrival][&#34;minutosParaLlegar&#34;]
             arrival_time = datetime.strptime(body[&#34;hora&#34;], &#39;%d/%m/%Y %H:%M:%S&#39;) + timedelta(minutes=int(mins_next_arrival))
-            requests.post(url=tinybird_url, data={
+            requests.post(url=tinybird_url, data=json.dumps({
                 &#34;line&#34;: body[&#34;linea&#34;],
                 &#34;stop_id&#34;: body[&#34;codigoParada&#34;],
                 &#34;calendar_date&#34;: arrival_time.strftime(&#34;%Y%m%d&#34;),
                 &#34;arrival_time&#34;: arrival_time.strftime(&#34;%H:%M:%S&#34;)
-            },headers= {&#34;Authorization&#34;: f&#34;Bearer {tinybird_token}&#34;})
+            }), headers= {&#34;Authorization&#34;: f&#34;Bearer {tinybird_token}&#34;})
             print(&#34;Data appended&#34;)
     else:
         sys.exit(f&#34;Titsa API unavailable {response.status_code}&#34;)
-</code></pre><p>Now that it was complete I needed to run this command about every 20 mins from 5 am until 11 pm every day. And you can schedule GitHub workflows:</p>
+</code></pre><p>Now that it was complete, I needed to run this command about every 20 mins from 5 am until 11 pm every day. And you can schedule GitHub workflows:</p>
 <pre tabindex="0"><code>name: Push Data To TinyBird
 on:
   push:
@@ -679,10 +680,10 @@ jobs:
         env:
           TITSA_TOKEN: ${{ secrets.TITSA_TOKEN }}
           TINYBIRD_TOKEN: ${{ secrets.TINYBIRD_TOKEN }}
-</code></pre><p>Why the .pyz? Well, I didn&rsquo;t want to lose time installing all the dependencies every time I needed to run, in the end, if I can save 20 seconds each run I end up saving more than 500 mins per month. It is quite simple to build your dependencies with python 3, first you need to install your dependencies in the project folder:</p>
+</code></pre><p>Why the .pyz? Well, I didn&rsquo;t want to lose time installing all the dependencies every time I needed to run it. In the end, if I can save 20 seconds each run, I end up saving more than 500 mins per month. It is quite simple to build your dependencies with python 3; first you need to install your dependencies in the project folder:</p>
 <pre tabindex="0"><code>poetry export -f requirements.txt --output requirements.txt
 pip3 install -r requirements.txt --target load_realtime
-</code></pre><p>Then we can use the inbuilt zipapp for generating that .pyz</p>
+</code></pre><p>Then we can use the built-in zipapp to generate that .pyz:</p>
 <p><code>python3 -m zipapp load_realtime</code></p>
 <p>With this, we have provided all the dependencies so we won&rsquo;t lose any time installing them.</p>
 <img src="/images/workflows-script.png" class="img-responsive">

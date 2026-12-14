@@ -621,21 +621,21 @@ img[src$="#r"] {
     <h1 class="title">Snowflake questionable choices</h1>
     
     <div class="content">
-      <p>I switched jobs all over again. I&rsquo;m working in a data company called Shalion, where we provide insights about retail products online. If you&rsquo;re brave enough to handle Snowflake&rsquo;s quirks, <a href="https://shalion.teamtailor.com/jobs/6328344-data-engineer">we&rsquo;re hiring</a>&hellip;</p>
-<p>I&rsquo;m working on revamping our permission grant system from <a href="https://gitlab.com/gitlab-data/permifrost">permifrost</a> to a terraform managed approach.</p>
-<p>We also decided to embrace a 2 layer permission grant, using Access Roles (AR) and Functional Roles (FR). The former has access to the resources with the typical permissions (SELECT, USAGE, CREATE)&hellip;, while the latter is the one that we assign to people and just groups access roles.</p>
-<p>e.g the data engineering team with <code>FR_DATA_ENGINEERING</code> can have <code>AR_DB_BRONZE_READ</code>, <code>AR_DB_SILVER_READWRITE</code> and <code>AR_DB_GOLD_READWRITE</code></p>
-<p>Conceptually it was a solid model, in fact it is recommended across internet, check:</p>
+      <p>I switched jobs once again. I&rsquo;m working at a data company called Shalion, where we provide insights about retail products online. If you&rsquo;re brave enough to handle Snowflake&rsquo;s quirks, <a href="https://shalion.teamtailor.com/jobs/6328344-data-engineer">we&rsquo;re hiring</a>&hellip;</p>
+<p>I&rsquo;m working on revamping our permission grant system from <a href="https://gitlab.com/gitlab-data/permifrost">permifrost</a> to a terraform-managed approach.</p>
+<p>We also decided to embrace a 2-layer permission grant, using Access Roles (AR) and Functional Roles (FR). The former has access to the resources with the typical permissions (SELECT, USAGE, CREATE&hellip;), while the latter is the one that we assign to people, and it just groups access roles.</p>
+<p>E.g., the data engineering team with <code>FR__DATA_ENGINEER</code> can have <code>AR__DB__BRONZE_READ</code>, <code>AR__DB__SILVER_READWRITE</code> and <code>AR__DB__GOLD_READWRITE</code>.</p>
+<p>Conceptually, it was a solid model; in fact, it is recommended across the internet. Check:</p>
 <ul>
 <li><a href="https://docs.snowflake.com/en/user-guide/security-access-control-considerations#aligning-object-access-with-business-functions">https://docs.snowflake.com/en/user-guide/security-access-control-considerations#aligning-object-access-with-business-functions</a></li>
 <li><a href="https://select.dev/posts/snowflake-roles">https://select.dev/posts/snowflake-roles</a></li>
 </ul>
 <h1 id="future-grants">Future Grants</h1>
-<p>Coming from Databricks I find it quite hard to justify some decisions in snowflake, in fact future grants is one of them.</p>
-<p>Usually if you define select on the container, you can see everything that exists within that container.</p>
-<p>In snowflake no, you can define select on all existing objects at some point, with
+<p>Coming from Databricks, I find it quite hard to justify some decisions in snowflake, and future grants are one of them.</p>
+<p>Usually, if you define select on the container, you can see everything that exists within that container.</p>
+<p>Not in snowflake: you can define select on all existing objects at some point, with:
 <code>GRANT SELECT ON ALL TABLES IN SCHEMA d1.s1 TO ROLE r1;</code></p>
-<p>But newly created tables (like created from create or replace or swapped tables) won&rsquo;t have that permission. So you need to use futures.</p>
+<p>But newly created tables (like tables created with create or replace, or swapped tables) won&rsquo;t have that permission. So you need to use future grants.</p>
 <p><code>GRANT SELECT ON FUTURE TABLES IN SCHEMA d1.s1 TO ROLE r1;</code></p>
 <p>So everything makes sense.</p>
 <p>Now let&rsquo;s migrate a typical organization.
@@ -644,7 +644,7 @@ Let&rsquo;s say we have bronze, silver and gold databases.</p>
 <pre tabindex="0"><code>GRANT SELECT ON ALL TABLES IN DATABASE gold TO ROLE AR__DB__GOLD_READ;
 GRANT SELECT ON FUTURE TABLES IN DATABASE gold TO ROLE AR__DB__GOLD_READ;
 </code></pre><p>Then I create the <code>FR__DATA_ENGINEER</code> and assign the <code>AR__DB__GOLD_READ</code>. It works.</p>
-<p>Now let&rsquo;s say I create an app to read a small mart and display insights in a web. It should only access the schema &ldquo;sales&rdquo;.</p>
+<p>Now let&rsquo;s say I create an app to read a small mart and display insights on a website. It should only access the schema &ldquo;sales&rdquo;.</p>
 <pre tabindex="0"><code>GRANT SELECT ON ALL TABLES IN SCHEMA gold.sales TO ROLE AR__SCH__GOLD_SALES_READ;
 GRANT SELECT ON FUTURE TABLES IN SCHEMA gold.sales TO ROLE AR__SCH__GOLD_SALES_READ;
 </code></pre><p>And then I create a role <code>FR__SVC_SALES_SERVICE</code> and assign <code>AR__SCH__GOLD_SALES_READ</code>.</p>
@@ -652,23 +652,23 @@ GRANT SELECT ON FUTURE TABLES IN SCHEMA gold.sales TO ROLE AR__SCH__GOLD_SALES_R
 <p>From Snowflake docs <a href="https://docs.snowflake.com/en/sql-reference/sql/grant-privilege#considerations">https://docs.snowflake.com/en/sql-reference/sql/grant-privilege#considerations</a></p>
 <pre tabindex="0"><code>When future grants are defined on the same object type for a database and a schema in the same database, the schema-level grants take precedence over the database level grants, and the database level grants are ignored. This behavior applies to privileges on future objects granted to one role or different roles.
 </code></pre><p>This is quite questionable in my opinion. By trying to be specific for one app-service role, I accidentally nuked the broad permissions for the entire engineering team.</p>
-<p>I can accept that if I have a database permission to the role <code>AR__SCH__GOLD_SALES_READ</code> and I define other permissions at the schema you can decide to overwrite it, but to do that for every other role? How can you overwrite every other grant given to that from the database level? This breaks the hierarchy inheritance.</p>
+<p>I can accept that if I have a database permission to the role <code>AR__SCH__GOLD_SALES_READ</code> and I define other permissions at the schema level, you can decide to overwrite it, but doing that for every other role? How can you overwrite every other grant given to that schema from the database level? This breaks the hierarchy inheritance.</p>
 <p>The solution is a blunder. We need to inherit the <code>AR__SCH__GOLD_SALES_READ</code> in the <code>AR__DB__GOLD_READ</code>.</p>
-<p>But that means, that for every schema we create we need to do this. Create the schema permission, and add it. Also we mentioned that this is per object.
-So if you have a <code>AR__DB__GOLD_WRITE</code> we need to create <code>AR__SCH__GOLD_SALES_WRITE</code> despite the fact that we don&rsquo;t need it. This is a maintenance nightmare. And this is the recommended path.</p>
+<p>But that means that for every schema we create, we need to do this: create the schema permission and add it. Also, as we mentioned, this is per object type.
+So if you have an <code>AR__DB__GOLD_WRITE</code>, we need to create <code>AR__SCH__GOLD_SALES_WRITE</code> despite the fact that we don&rsquo;t need it. This is a maintenance nightmare. And this is the recommended path.</p>
 <h1 id="secondary-roles">Secondary Roles</h1>
-<p>When migrating users to the new terraform version my <code>default_secondary_roles</code> value was set to <code>DEFAULT</code>. And suddenly no matter what role I selected on the UI I could see everything. One of my colleagues told me that this shouldn&rsquo;t happen. And it&rsquo;s ok. On <a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/2024_08/bcr-1692">August 2024 Snowflake decided to modify the default secondary roles from null to all</a>, so every user should see a merge of all their permissions.</p>
-<p>I could take advantage of that for solving the future grant problem, users can be in both roles, and that means if the new ones are not properly provisioned we can fallback to the old roles managed by permifrost.</p>
+<p>When migrating users to the new terraform version, my <code>default_secondary_roles</code> value was set to <code>DEFAULT</code>. And suddenly, no matter what role I selected in the UI, I could see everything. One of my colleagues told me that this shouldn&rsquo;t happen. And it&rsquo;s ok. In <a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/2024_08/bcr-1692">August 2024 Snowflake decided to modify the default secondary roles from null to all</a>, so every user should see a merge of all their permissions.</p>
+<p>I could take advantage of that to solve the future grant problem: users can be in both roles, and that means if the new ones are not properly provisioned, we can fall back to the old roles managed by permifrost.</p>
 <p>I created a new warehouse, assigned it to the new FR and told the user he can use it.</p>
 <p>And suddenly he complains that he can&rsquo;t access the table.</p>
 <p>I debugged everything, all containers have permission on the old role.</p>
 <p>I can select the wh, it works.</p>
-<p>And then a colleague suggested, may he be using a dashboard?</p>
-<p>And that&rsquo;s it</p>
+<p>And then a colleague suggested: could he be using a dashboard?</p>
+<p>And that was it.</p>
 <p>Snowflake built a native &ldquo;safety net&rdquo; that only exists in the SQL editor. They made the UI a liar—it tricks you into thinking your migration is successful because your queries run fine in a worksheet. But the moment you move three inches to the left into a native Dashboard, the platform &ldquo;truth-checks&rdquo; you, the secondary roles vanish, and your dashboard turns into a graveyard of &ldquo;Unauthorized&rdquo; errors.</p>
 <p><a href="https://docs.snowflake.com/en/release-notes/bcr-bundles/2024_08/bcr-1801">They didn&rsquo;t just break the migration; they built a trap where the platform&rsquo;s own &ldquo;convenience&rdquo; features mask your infrastructure gaps until it&rsquo;s too late.</a></p>
 <p>The punch line above is AI generated and I like it.</p>
-<p>Damn how I miss Databricks.</p>
+<p>Damn, how I miss Databricks.</p>
 
     </div>
     

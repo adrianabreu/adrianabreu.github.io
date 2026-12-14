@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Reading firebase data | Adrián Abreu</title>
-<meta name="description" content="Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
+<meta name="description" content="Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights: for example, in my previous company we used it to detect where people left the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied."><meta property='og:title' content='Reading firebase data - Adrián Abreu'>
-<meta property='og:description' content='Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
+<meta property='og:description' content='Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights: for example, in my previous company we used it to detect where people left the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-07-01-reading-firebase-data/'>
@@ -629,18 +629,18 @@ img[src$="#r"] {
     <h1 class="title">Reading firebase data</h1>
     
     <div class="content">
-      <p>Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).</p>
+      <p>Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights: for example, in my previous company we used it to detect where people left the initial app wizard. (We could measure it).</p>
 <p>It is quite simple to export your data to BigQuery: <a href="https://firebase.google.com/docs/projects/bigquery-export">https://firebase.google.com/docs/projects/bigquery-export</a></p>
 <p>But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.</p>
 <h1 id="spark---big-query-connector">Spark - Big Query Connector</h1>
 <p>We are loading the data using Spark on Databricks. There is a library for reading the data directly from BigQuery: <a href="https://cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example">https://cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example</a></p>
 <p>But we do not need to install anything! Since runtime 7.1 the connector is already included for us (with some tweaks): <a href="https://databricks.com/blog/2020/07/31/announcing-support-for-google-bigquery-in-databricks-runtime-7-1.html">https://databricks.com/blog/2020/07/31/announcing-support-for-google-bigquery-in-databricks-runtime-7-1.html</a></p>
-<p>In the library docs, the parameters are well documented, the project, the table, etc.</p>
+<p>In the library docs, the parameters are well documented: the project, the table, etc.</p>
 <h1 id="intraday-vs-consolidated-tables">Intraday vs Consolidated Tables</h1>
-<p>Our initial exported data will go to a big query table, those tables are prefixed with <strong>events_</strong> but, for the initial data that table won&rsquo;t be available and we should go against <strong>events_intraday_</strong>.</p>
+<p>Our initial exported data will go to a big query table. Those tables are prefixed with <strong>events_</strong>, but for the initial data that table won&rsquo;t be available and we should go against <strong>events_intraday_</strong>.</p>
 <p>I prefer to extract the metadata from both tables and ensure that the events tables have the proper information (remember that firebase has a 72h period where the table can be modified). And reflect the source table in a table field like <em>is_intraday</em>, so the users know where the data came from.</p>
 <h1 id="shifted-hours">Shifted hours</h1>
-<p>If you parse the timestamp of the rows you will find that for a given day there are two shifted hours from the day before, like:</p>
+<p>If you parse the timestamp of the rows, you will find that for a given day there are two shifted hours from the day before, like:</p>
 <table>
 	<thead>
 			<tr>
@@ -659,10 +659,10 @@ img[src$="#r"] {
 			</tr>
 	</tbody>
 </table>
-<p>So when we load data from one day we should modify at least two partitions, the one for the given day and the one from the previous one.</p>
+<p>So, when we load data from one day, we should modify at least two partitions: the one for the given day and the one for the previous one.</p>
 <h1 id="delta-comes-to-the-rescue">Delta comes to the rescue!</h1>
-<p>Usually, our mobile events tend to be the biggest entity. For example in the project I&rsquo;m working on now I&rsquo;m on the magnitude of billions of events per day and we&rsquo;re talking about 3 hours every day to load the data and publish it.</p>
-<p>To improve the load we revamp the process to load the data into delta directly. We generated a table modeling the big query schema, and added the following fields:</p>
+<p>Usually, our mobile events tend to be the biggest entity. For example, in the project I&rsquo;m working on now, we&rsquo;re in the order of billions of events per day and we&rsquo;re talking about 3 hours every day to load the data and publish it.</p>
+<p>To improve the load, we revamped the process to load the data into delta directly. We generated a table modeling the big query schema and added the following fields:</p>
 <table>
 	<thead>
 			<tr>
@@ -692,17 +692,18 @@ img[src$="#r"] {
 <p>So, now let&rsquo;s write a simple process. Today is the 1st of July and we want to load the data from yesterday.
 We should query both tables:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-scala" data-lang="scala"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> com.google.cloud.spark.bigquery.repackaged.com.google.cloud.bigquery.<span style="color:#f92672">{</span><span style="color:#a6e22e">BigQuery</span><span style="color:#f92672">,</span> <span style="color:#a6e22e">Table</span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> scala.util.<span style="color:#f92672">{</span><span style="color:#a6e22e">Try</span><span style="color:#f92672">,</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">,</span> <span style="color:#a6e22e">Failure</span><span style="color:#f92672">}</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">def</span> chooseTable<span style="color:#f92672">(</span>events<span style="color:#66d9ef">:</span> <span style="color:#66d9ef">Try</span><span style="color:#f92672">[</span><span style="color:#66d9ef">Table</span><span style="color:#f92672">],</span> intraday<span style="color:#66d9ef">:</span> <span style="color:#66d9ef">Try</span><span style="color:#f92672">[</span><span style="color:#66d9ef">Table</span><span style="color:#f92672">])</span><span style="color:#66d9ef">:</span> <span style="color:#66d9ef">Option</span><span style="color:#f92672">[</span><span style="color:#66d9ef">Table</span><span style="color:#f92672">]</span> <span style="color:#66d9ef">=</span> <span style="color:#f92672">{</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">(</span>events<span style="color:#f92672">,</span> intraday<span style="color:#f92672">)</span> <span style="color:#66d9ef">match</span> <span style="color:#f92672">{</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Failure</span><span style="color:#f92672">(</span><span style="color:#66d9ef">_</span><span style="color:#f92672">),</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span>  <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">),</span> <span style="color:#a6e22e">Failure</span><span style="color:#f92672">(</span><span style="color:#66d9ef">_</span><span style="color:#f92672">))</span>     <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">))</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">),</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span> <span style="color:#66d9ef">if</span> intraday<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span> <span style="color:#f92672">&gt;</span> daily<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span>  <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">),</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span> <span style="color:#66d9ef">if</span> intraday<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span> <span style="color:#f92672">&lt;=</span> daily<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span>  <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">))</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Failure</span><span style="color:#f92672">(</span><span style="color:#66d9ef">_</span><span style="color:#f92672">),</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span>  <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">),</span> <span style="color:#a6e22e">Failure</span><span style="color:#f92672">(</span><span style="color:#66d9ef">_</span><span style="color:#f92672">))</span>     <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">),</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span> <span style="color:#66d9ef">if</span> intraday<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span> <span style="color:#f92672">&gt;</span> daily<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span>  <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">),</span> <span style="color:#a6e22e">Success</span><span style="color:#f92672">(</span>intraday<span style="color:#f92672">))</span> <span style="color:#66d9ef">if</span> intraday<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span> <span style="color:#f92672">&lt;=</span> daily<span style="color:#f92672">.</span>getNumRows<span style="color:#f92672">.</span>longValue<span style="color:#f92672">()</span>  <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Some</span><span style="color:#f92672">(</span>daily<span style="color:#f92672">)</span>
 </span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">case</span> <span style="color:#66d9ef">_</span>       <span style="color:#66d9ef">=&gt;</span> <span style="color:#a6e22e">Option</span><span style="color:#f92672">.</span>empty<span style="color:#f92672">[</span><span style="color:#66d9ef">Table</span><span style="color:#f92672">]</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
-</span></span></code></pre></div><p>And probably we will extract the data from the intraday, so we will end with (event_names are omitted since they would be a lot).</p>
+</span></span></code></pre></div><p>And probably we will extract the data from the intraday, so we will end up with this (event_names are omitted since there would be a lot of them):</p>
 <table>
 	<thead>
 			<tr>
@@ -727,7 +728,7 @@ We should query both tables:</p>
 			</tr>
 	</tbody>
 </table>
-<p>On day 3rd of July, we should have the events table ready, so we will load:</p>
+<p>On the 3rd of July, we should have the events table ready, so we will load:</p>
 <table>
 	<thead>
 			<tr>
@@ -752,7 +753,7 @@ We should query both tables:</p>
 			</tr>
 	</tbody>
 </table>
-<p>Since we want to overwrite that specific part of p_date_key and p_shifted, ignoring the event_names underneath (as there may be events that were already in the intraday table but not in the consolidated one), we can use the <a href="https://docs.databricks.com/delta/delta-batch.html#overwrite"><code>replaceWhere</code> statement</a>, with this we can merge the delete and write operation in one.</p>
+<p>Since we want to overwrite that specific part of p_date_key and p_shifted, ignoring the event_names underneath (as there may be events that were already in the intraday table but not in the consolidated one), we can use the <a href="https://docs.databricks.com/delta/delta-batch.html#overwrite"><code>replaceWhere</code> statement</a>, and with this we can merge the delete and write operations into one.</p>
 
     </div>
     

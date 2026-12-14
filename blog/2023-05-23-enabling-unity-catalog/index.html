@@ -6,9 +6,9 @@
 
 <title>Enabling Unity Catalog | Adrián Abreu</title>
 <meta name="description" content="I&rsquo;ve spent the last few weeks setting up the unity catalog for my company. It&rsquo;s been an extremely tiring process. And there are several concepts to bring here. My main point is to have a clear view of the requirements.
-Disclaimer: as of today with https://github.com/databricks/terraform-provider-databricks release 1.17.0, some steps should be done in an &ldquo;awkward way&rdquo; that is, the account API does not expose the catalog&rsquo;s endpoint and should be done through a workspace."><meta property='og:title' content='Enabling Unity Catalog - Adrián Abreu'>
+Disclaimer: as of today with https://github.com/databricks/terraform-provider-databricks release 1.17.0, some steps should be done in an &ldquo;awkward way&rdquo;, that is, the account API does not expose the catalog endpoints, so they must be used through a workspace."><meta property='og:title' content='Enabling Unity Catalog - Adrián Abreu'>
 <meta property='og:description' content='I&rsquo;ve spent the last few weeks setting up the unity catalog for my company. It&rsquo;s been an extremely tiring process. And there are several concepts to bring here. My main point is to have a clear view of the requirements.
-Disclaimer: as of today with https://github.com/databricks/terraform-provider-databricks release 1.17.0, some steps should be done in an &ldquo;awkward way&rdquo; that is, the account API does not expose the catalog&rsquo;s endpoint and should be done through a workspace.'>
+Disclaimer: as of today with https://github.com/databricks/terraform-provider-databricks release 1.17.0, some steps should be done in an &ldquo;awkward way&rdquo;, that is, the account API does not expose the catalog endpoints, so they must be used through a workspace.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2023-05-23-enabling-unity-catalog/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='databricks'><meta property='article:published_time' content='2023-05-23T07:48:32Z'/><meta property='article:modified_time' content='2023-05-23T07:48:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -624,44 +624,44 @@ img[src$="#r"] {
     
     <div class="content">
       <p>I&rsquo;ve spent the last few weeks setting up the unity catalog for my company. It&rsquo;s been an extremely tiring process. And there are several concepts to bring here. My main point is to have a clear view of the requirements.</p>
-<p>Disclaimer: as of today with <a href="https://github.com/databricks/terraform-provider-databricks">https://github.com/databricks/terraform-provider-databricks</a> release 1.17.0, some steps should be done in an &ldquo;awkward way&rdquo; that is, the account API does not expose the catalog&rsquo;s endpoint and should be done through a workspace.</p>
-<h2 id="concepts-to-interiorize">Concepts to interiorize:</h2>
+<p>Disclaimer: as of today with <a href="https://github.com/databricks/terraform-provider-databricks">https://github.com/databricks/terraform-provider-databricks</a> release 1.17.0, some steps should be done in an &ldquo;awkward way&rdquo;, that is, the account API does not expose the catalog endpoints, so they must be used through a workspace.</p>
+<h2 id="concepts-to-internalize">Concepts to internalize:</h2>
 <ol>
-<li>There is one catalog per databricks account/region. If you have several workspaces (release environments and such) they will share the same metastore. That&rsquo;s it.</li>
+<li>There is one metastore per databricks account/region. If you have several workspaces (release environments and such) they will share the same metastore. That&rsquo;s it.</li>
 <li>You will need a bucket for it. That means it should be on your prod account containing dev / pre data.</li>
 <li>Unity catalog works with account users, groups, and service principals, not with &ldquo;local&rdquo; identities. You must &ldquo;import&rdquo; your groups to give permissions. They should have different names from the local ones.</li>
 <li>Unity catalog needs to be able to access all your buckets so it can create managed tables. You will need a role that can manage all your buckets.</li>
 <li>You can keep everything working as is despite enabling Unity Catalog by assigning the default catalog to &ldquo;hive_metastore&rdquo;.</li>
-<li>Managed tables must be copied over to the new catalog</li>
-<li>You need to create some new concepts for an external table. Locations would need to be encapsulated in &ldquo;storage credentials&rdquo; (representing a role to the bucket) and an external location within that bucket. We did use one bucket per layer, ending up with 4 storage credentials.</li>
-<li>You can restrict one catalog for being accessed from other workspaces with a new feature called &ldquo;catalog workspace bindings&rdquo;. That is only available through the UI. (At least for me the API didn&rsquo;t work).</li>
-<li>You need to update all your jobs to have an &ldquo;access_mode&rdquo;. Shared mode for interactive cluster does not yet support scala, only sql and python.</li>
+<li>Managed tables must be copied over to the new catalog.</li>
+<li>You need to create some new concepts for an external table. Locations would need to be encapsulated in &ldquo;storage credentials&rdquo; (representing a role to the bucket) and an external location within that bucket. We used one bucket per layer, ending up with 4 storage credentials.</li>
+<li>You can restrict one catalog from being accessed from other workspaces with a new feature called &ldquo;catalog workspace bindings&rdquo;. That is only available through the UI. (At least for me, the API didn&rsquo;t work.)</li>
+<li>You need to update all your jobs to have an &ldquo;access_mode&rdquo;. Shared mode for interactive clusters does not yet support scala, only sql and python.</li>
 </ol>
 <h2 id="steps">Steps</h2>
 <h3 id="account-level">Account level</h3>
 <p>(You will also need to configure a workspace as the account api isn&rsquo;t available so you will access the metastore through the workspace).</p>
 <ul>
 <li>Create the groups and add the users.</li>
-<li>Using the environment provider (workspace) create the metastore.</li>
-<li>Set up the data access, that means link the role for accessing the s3 bucket to your metastore. In my case I needed to assign the metastore to a workspace first, as the API complained. My debug results in that there is an object, the storage credentials, being created and there is some dependency with the workspace. I did that on dev environment.</li>
+<li>Using the environment provider (workspace), create the metastore.</li>
+<li>Set up the data access, which means linking the role for accessing the s3 bucket to your metastore. In my case, I needed to assign the metastore to a workspace first, as the API complained. My debugging showed that there is an object, the storage credential, being created, and there is some dependency on the workspace. I did that on the dev environment.</li>
 <li>Assign the metastore owner to a group of admins that can manage permissions on it.</li>
 </ul>
 <h3 id="per-environment-project--step">Per environment project / step:</h3>
 <ul>
-<li>You will need to assign your groups and service principals to your workspace by running <code>databricks_permission_assignment</code>. Note: importing the groups may take several minutes, in my case even more than 5 minutes, that&rsquo;s because databricks internally is merging the existing users with the ones added for the groups.</li>
-<li>In order to access data a storage credential for each of the buckets and an external location for the path are needed.</li>
+<li>You will need to assign your groups and service principals to your workspace by running <code>databricks_permission_assignment</code>. Note: importing the groups may take several minutes (in my case even more than 5); that&rsquo;s because databricks internally is merging the existing users with the ones added for the groups.</li>
+<li>In order to access data, a storage credential for each of the buckets and an external location for the path are needed.</li>
 <li>I would create the catalog of the environment as well as the schemas. Why? For assigning permissions afterwards.</li>
-<li>Now is time to start assigning permissions: you need to give permissions to both the external location and the table. (You may read files on a path and can&rsquo;t be able to select a table). Remember that permissions are inherited, so if you give select and use in a catalog the users will be able to query all the schemas and tables.</li>
+<li>Now it&rsquo;s time to start assigning permissions: you need to give permissions to both the external location and the table. (You may be able to read files on a path and still not be able to select from a table.) Remember that permissions are inherited, so if you grant select and use on a catalog, the users will be able to query all the schemas and tables.</li>
 <li>After everything is set up, assign the metastore to your workspace.</li>
 </ul>
 <h3 id="restrict-a-catalog">Restrict a catalog</h3>
 <img src="/images/unity-catalog/1.png" class="img-responsive">
 <h3 id="final-steps">Final steps</h3>
-<p>In order to use Unity Catalog you will need to:</p>
+<p>In order to use Unity Catalog, you will need to:</p>
 <ol>
 <li>Upgrade your tables (<a href="https://docs.databricks.com/data-governance/unity-catalog/migrate.html">https://docs.databricks.com/data-governance/unity-catalog/migrate.html</a>)</li>
 <li>Make sure that every cluster has an access_mode configured.</li>
-<li>Make sure they point to the right catalog, you can do by cli or a spark property: <a href="https://docs.databricks.com/data-governance/unity-catalog/hive-metastore.html#default-catalog">https://docs.databricks.com/data-governance/unity-catalog/hive-metastore.html#default-catalog</a></li>
+<li>Make sure they point to the right catalog; you can do it via cli or a spark property: <a href="https://docs.databricks.com/data-governance/unity-catalog/hive-metastore.html#default-catalog">https://docs.databricks.com/data-governance/unity-catalog/hive-metastore.html#default-catalog</a></li>
 </ol>
 
     </div>

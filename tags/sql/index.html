@@ -623,8 +623,8 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">January 4, 2021</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-01-04-notes-storytelling-with-data-/">Notas sobre storytelling with data</a></h1>
       <div class="content">
-        Como uno de los objetivos antes de cambiar de año quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
-Aún así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.
+        Como uno de los objetivos antes de cambiar de año, quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
+Aun así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2021-01-04-notes-storytelling-with-data-/" style="height:28px">
@@ -652,9 +652,9 @@ Aún así, empezando un dashboard de cero, es muy difícil transmitir la informa
       <h2 class="subtitle is-6 date">September 2, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-09-02-calcular-el-domingo-correspondiente/">Calcular el domingo de la semana</a></h1>
       <div class="content">
-        A la hora de publicar reportes es común agrupar los datos por semanas. Otro motivo es alinearse con el negocio donde los cierres pueden producirse en días concretos, por ejemplo, un domingo.
-En esos casos si tenemos los datos particionados por días nos interesa saber a qué domingo correspondería cada uno de los datos.
-Los que venimos de otros entornos tendemos a pensar en esas complicadas librerías de fechas (moment.js, jodatime, etc). Incluso alguien podría pensar en extraer los datos del dataframe y procesarlo en local.
+        A la hora de publicar reportes, es común agrupar los datos por semanas. Otro motivo es alinearse con el negocio donde los cierres pueden producirse en días concretos, por ejemplo, un domingo.
+En esos casos, si tenemos los datos particionados por días, nos interesa saber a qué domingo correspondería cada uno de los datos.
+Los que venimos de otros entornos tendemos a pensar en esas complicadas librerías de fechas (moment.js, jodatime, etc). Incluso alguien podría pensar en extraer los datos del dataframe y procesarlos en local.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-09-02-calcular-el-domingo-correspondiente/" style="height:28px">
@@ -682,9 +682,9 @@ Los que venimos de otros entornos tendemos a pensar en esas complicadas librerí
       <h2 class="subtitle is-6 date">August 11, 2020</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2020-08-11-spark-windows-functions/">Spark windows functions (I)</a></h1>
       <div class="content">
-        En analítica, es muy común hacer uso de las funciones de ventana para distintos cálculos. Hace poco me encontré con un pequeño problema cuya solución mejoró muchísimo al usar las funciones de ventana, demos un poco de contexto.
-Tenemos una dimensión de usuarios donde los usuarios se van registrando con una fecha y tenemos una tabla de ventas donde tenemos las ventas globales para cada día
-Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, para ello se quiere que cada día estén tanto las ventas acumuladas como los registros acumulados.
+        En analítica, es muy común hacer uso de las funciones de ventana para distintos cálculos. Hace poco me encontré con un pequeño problema cuya solución mejoró muchísimo al usar las funciones de ventana. Demos un poco de contexto.
+Tenemos una dimensión de usuarios donde los usuarios se van registrando con una fecha, y una tabla de ventas donde tenemos las ventas globales para cada día.
+Y lo que queremos dar es una visión de cómo cada día evoluciona el programa; para ello se quiere que cada día estén tanto las ventas acumuladas como los registros acumulados.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2020-08-11-spark-windows-functions/" style="height:28px">
@@ -712,8 +712,8 @@ Y lo que queremos dar es una visión de cómo cada día evoluciona el programa, 
       <h2 class="subtitle is-6 date">September 26, 2019</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/">Correlated subqueries</a></h1>
       <div class="content">
-        Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join considerarlo perjudicial.
-Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:
+        Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había &ldquo;endemoniado&rdquo; al join, considerándolo perjudicial.
+Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo desde a hasta b, se quiere que se &ldquo;colapsen&rdquo; los datos de hace 14 días. Será mejor con un ejemplo:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2019-09-26-correlated-subqueries/" style="height:28px">

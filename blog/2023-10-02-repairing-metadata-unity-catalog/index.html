@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Repairing metadata unity catalog | Adrián Abreu</title>
-<meta name="description" content="I&rsquo;ve been subscribed to https://www.dataengineeringweekly.com/p/data-engineering-weekly-148 for years. This last number included several on-call posts on Medium.  I found these quite useful.
-Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data and it was ok too.
-Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either."><meta property='og:title' content='Repairing metadata unity catalog - Adrián Abreu'>
-<meta property='og:description' content='I&rsquo;ve been subscribed to https://www.dataengineeringweekly.com/p/data-engineering-weekly-148 for years. This last number included several on-call posts on Medium.  I found these quite useful.
-Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data and it was ok too.
-Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either.'>
+<meta name="description" content="I&rsquo;ve been subscribed to https://www.dataengineeringweekly.com/p/data-engineering-weekly-148 for years. This last issue included several on-call posts on Medium. I found these quite useful.
+Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data, and it was ok too.
+Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason, that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either."><meta property='og:title' content='Repairing metadata unity catalog - Adrián Abreu'>
+<meta property='og:description' content='I&rsquo;ve been subscribed to https://www.dataengineeringweekly.com/p/data-engineering-weekly-148 for years. This last issue included several on-call posts on Medium. I found these quite useful.
+Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data, and it was ok too.
+Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason, that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2023-10-02-repairing-metadata-unity-catalog/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='databricks'><meta property='article:published_time' content='2023-10-02T13:25:32Z'/><meta property='article:modified_time' content='2023-10-02T13:25:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -625,12 +625,12 @@ img[src$="#r"] {
     <h1 class="title">Repairing metadata unity catalog</h1>
     
     <div class="content">
-      <p>I&rsquo;ve been subscribed to <a href="https://www.dataengineeringweekly.com/p/data-engineering-weekly-148">https://www.dataengineeringweekly.com/p/data-engineering-weekly-148</a> for years. This last number included several on-call posts on Medium.  I found these quite useful.</p>
-<p>Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data and it was ok too.</p>
-<p>Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either.</p>
-<p>I was looking for some &ldquo;refresh metadata&rdquo; alike and found this command:
+      <p>I&rsquo;ve been subscribed to <a href="https://www.dataengineeringweekly.com/p/data-engineering-weekly-148">https://www.dataengineeringweekly.com/p/data-engineering-weekly-148</a> for years. This last issue included several on-call posts on Medium. I found these quite useful.</p>
+<p>Today, I got an alert from Metaplane that a cost monitor dashboard was out of date. I checked the processes, and everything was fine. I ran a query to check the freshness of the data, and it was ok too.</p>
+<p>Metaplane checks our delta table freshness by querying the table information available in the Unity Catalog. For some unknown reason, that metadata didn&rsquo;t receive any update. I ran an optimization operation (the table is tiny) and the metadata didn&rsquo;t update either.</p>
+<p>I was looking for something like a &ldquo;refresh metadata&rdquo; and found this command:
 <code>MSCK REPAIR TABLE MY_TABLE SYNC METADATA</code>.</p>
-<p>As stated in the <a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-repair-table.html#example-unity-catalog-table">docs</a> that table did update the metadata and the alert went away. I couldn&rsquo;t identify the root cause of the metadata not being updated, but at least the on call got solved :)</p>
+<p>As stated in the <a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-repair-table.html#example-unity-catalog-table">docs</a>, that command did update the metadata and the alert went away. I couldn&rsquo;t identify the root cause of the metadata not being updated, but at least the on-call got solved :)</p>
 
     </div>
     

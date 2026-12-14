@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Notas sobre storytelling with data | Adrián Abreu</title>
-<meta name="description" content="Como uno de los objetivos antes de cambiar de año quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
-Aún así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel."><meta property='og:title' content='Notas sobre storytelling with data - Adrián Abreu'>
-<meta property='og:description' content='Como uno de los objetivos antes de cambiar de año quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
-Aún así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.'>
+<meta name="description" content="Como uno de los objetivos antes de cambiar de año, quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
+Aun así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel."><meta property='og:title' content='Notas sobre storytelling with data - Adrián Abreu'>
+<meta property='og:description' content='Como uno de los objetivos antes de cambiar de año, quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar Quicksight para simplificar los procesos en aws y reducir nuestra infraestructura.
+Aun así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2021-01-04-notes-storytelling-with-data-/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='sql'><meta property='article:published_time' content='2021-01-04T19:00:32Z'/><meta property='article:modified_time' content='2021-01-04T19:00:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -623,9 +623,9 @@ img[src$="#r"] {
     <h1 class="title">Notas sobre storytelling with data</h1>
     
     <div class="content">
-      <p>Como uno de los objetivos antes de cambiar de año quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar <a href="https://aws.amazon.com/es/quicksight/">Quicksight</a> para simplificar los procesos en aws y reducir nuestra infraestructura.</p>
-<p>Aún así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.</p>
-<p>Antes de empezar con las notas, el libro debería leérselo todo el mundo, el currículum del autor es impresionante y da una buena introducción sobre la comunicación efectiva.</p>
+      <p>Como uno de los objetivos antes de cambiar de año, quería empezar a dar visibilidad sobre el producto en el que estoy trabajando con un dashboard. Tras probar varias opciones, hemos optado por utilizar <a href="https://aws.amazon.com/es/quicksight/">Quicksight</a> para simplificar los procesos en aws y reducir nuestra infraestructura.</p>
+<p>Aun así, empezando un dashboard de cero, es muy difícil transmitir la información de forma clara. Es importante evitar que los usuarios vengan simplemente a exportar sus datos a csv para luego cargarlos en excel.</p>
+<p>Antes de empezar con las notas, el libro debería leérselo todo el mundo: el currículum del autor es impresionante y da una buena introducción sobre la comunicación efectiva.</p>
 <p>Sobre el aspecto de: &ldquo;Escogiendo una visualización efectiva&rdquo;</p>
 <ul>
 <li>
@@ -641,17 +641,17 @@ img[src$="#r"] {
 <p>Puntos: Los gráficos de puntos nos permiten encontrar relaciones entre dos tipos de datos sobre un eje.</p>
 </li>
 <li>
-<p>Lineas: Este tipo de gráficos permite representar muy bien aquellos gráficos que evolucionan a lo largo del tiempo, ya que existe una relación implícita entre los datos.</p>
+<p>Líneas: Este tipo de gráficos permite representar muy bien aquellos datos que evolucionan a lo largo del tiempo, ya que existe una relación implícita entre los datos.</p>
 </li>
 <li>
-<p>Barras: Las barras nos resultan extremadamente sencillas de leer y deberían ser utilizadas a menudo porque son además, muy comunes. El autor recomienda el uso además de las barras horizontales sobre todo, porque son increíblemente fáciles de leer. Además, desaconseja el uso de los gráficos apilados porque solo la primera categoría es fácil de comparar (el resto, a menos de que incluya el número dentro, no es visualizable al no compartir base).</p>
+<p>Barras: Las barras nos resultan extremadamente sencillas de leer y deberían ser utilizadas a menudo porque, además, son muy comunes. El autor recomienda, además, el uso de las barras horizontales, sobre todo porque son increíblemente fáciles de leer. Además, desaconseja el uso de los gráficos apilados porque solo la primera categoría es fácil de comparar (el resto, a menos que incluya el número dentro, no es visualizable al no compartir base).</p>
 </li>
 </ul>
-<p>Y me centraré en esta frase &ldquo;pie charts are evil&rdquo;. Los gráficos de tarta no permiten diferenciar bien porcentajes similares. Lo mismo pasa con los gráficos de donuts, intentamos que la gente mida con el ojo distintas longitudes de arco, y eso, no es nada intuitivo para el ser humano. En vez de eso es mucho mejor utilizar gráficas de barras.</p>
+<p>Y me centraré en esta frase: &ldquo;pie charts are evil&rdquo;. Los gráficos de tarta no permiten diferenciar bien porcentajes similares. Lo mismo pasa con los gráficos de donuts: intentamos que la gente mida con el ojo distintas longitudes de arco, y eso no es nada intuitivo para el ser humano. En vez de eso, es mucho mejor utilizar gráficas de barras.</p>
 <h2 id="evitando-el-cluttering">Evitando el &ldquo;cluttering&rdquo;</h2>
-<p>Cuando tenemos muchísimos elementos delante de nosotros nuestra carga cognitiva aumenta. El clutter, son todos aquellos elementos que añaden carga visual pero no ayudan a comprender mejor los datos. Una forma de reducir la carga visual es convertir los gráficos en diseños simples. Por ejemplo: eliminando bordes, quitando 0 extras en los tickets, quitando los puntos de las líneas, las &ldquo;grid&rdquo; lines, etiquetando los datos directamente y unificando su color.</p>
-<p>Los ejemplos del libro son tan buenos que lo único que podría hacer es plagiarlo, y para eso, os leéis el libro.</p>
-<p><strong>Extra</strong>: No quería seguir contando partes del libro porque más que notas sería un resumen del rincón del vago, pero hay ciertas puntualizaciones en la zona del color que me resultan increíblemente interesantes: utiliza como color base sombras de gris en vez de negro porque esto permite un mejor contraste y normalmente utiliza el azul como color principal porque es bastante amigable con los daltónicos.</p>
+<p>Cuando tenemos muchísimos elementos delante de nosotros, nuestra carga cognitiva aumenta. El clutter son todos aquellos elementos que añaden carga visual pero no ayudan a comprender mejor los datos. Una forma de reducir la carga visual es convertir los gráficos en diseños simples. Por ejemplo: eliminando bordes, quitando 0 extras en los ticks, quitando los puntos de las líneas, las &ldquo;grid&rdquo; lines, etiquetando los datos directamente y unificando su color.</p>
+<p>Los ejemplos del libro son tan buenos que lo único que podría hacer es plagiarlos, y para eso, os leéis el libro.</p>
+<p><strong>Extra</strong>: No quería seguir contando partes del libro porque más que notas sería un resumen del rincón del vago, pero hay ciertas puntualizaciones en la zona del color que me resultan increíblemente interesantes: utiliza como color base tonos de gris en vez de negro porque esto permite un mejor contraste y normalmente utiliza el azul como color principal porque es bastante amigable con los daltónicos.</p>
 
     </div>
     

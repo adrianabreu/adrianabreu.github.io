@@ -640,9 +640,9 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 <p>Estos son los sistemas que capturan las transacciones del negocio. Están fuera de los límites de gestión del Data Warehouse porque es posible que tengamos escaso o ningún control sobre estos sistemas. Estos sistemas están preparados para tener alto rendimiento y disponibilidad, suelen almacenar poco histórico y un buen <em>Data Warehouse</em> no dependería de ellos para representar el pasado.</p>
 <h3 id="data-staging-area">Data Staging Area:</h3>
 <p>Esta zona sirve tanto de almacenamiento como de <em>host</em> para un conjunto de procesos denominados comúnmente <strong>ETL (extract-transformation-load).</strong></p>
-<p>Un buen símil que hace aquí es que debería ser como la cocina de un restaurante, transforma el producto crudo en comida preparada para el usuario y además no se debe dejar al usuario final entrar aquí por la cantidad de peligros (fuegos, cuchillos) que podrían hacerle daño.</p>
-<p>En los procesos de etl la parte de extracción consiste en <strong>leer los datos del origen, comprenderlos, y traer la información necesaria al área de staging de datawarehouse</strong> para manipularlas.</p>
-<p>Estos datos deben ser limpiados (quizás haya que corregir fallos de nombres, arreglar datos, rellenar datos perdidos). En un conjunto de procesos que se denominan transformación.</p>
+<p>Un buen símil que hace el libro aquí es que debería ser como la cocina de un restaurante, transforma el producto crudo en comida preparada para el usuario y además no se debe dejar al usuario final entrar aquí por la cantidad de peligros (fuegos, cuchillos) que podrían hacerle daño.</p>
+<p>En los procesos de etl la parte de extracción consiste en <strong>leer los datos del origen, comprenderlos, y traer la información necesaria al área de staging del datawarehouse</strong> para manipularla.</p>
+<p>Estos datos deben ser limpiados (quizás haya que corregir fallos de nombres, arreglar datos, rellenar datos perdidos), en un conjunto de procesos que se denominan transformación.</p>
 <p>El resultado de esta transformación puede estar en tablas, pero no tiene por qué. No hace falta que haya una tecnología relacional, pueden ser simplemente conjuntos de archivos. De hecho, es un error intentar normalizar los datos si no lo están porque requieren una gran inversión de esfuerzo que debería usarse en el área de presentación.</p>
 <p>Por último, hay que cargar estos datos en las tablas dimensionales de cada data mart (en el siguiente apartado se explica lo que es un data mart).</p>
 <h3 id="data-presentation">Data Presentation:</h3>
@@ -653,13 +653,13 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 <h3 id="metadata">Metadata:</h3>
 <p>Los metadatos son toda la información del entorno de <em>Data Warehouse</em> que no son los datos en sí mismos. Aparecen en diversas formas y tienen que encajar en la estructura del <em>Data Warehouse</em>. El objetivo no es más que integrar y catalogar todas estas variedades de metadatos como si se tratase de una librería.</p>
 <h3 id="operational-data-store">Operational Data Store:</h3>
-<p>Este concepto hace referencia a un proceso especializado en hacer reportes relacionados campo operacional. Suelen ser un conjunto de consultas predefinidas en aplicaciones de reporte y se suelen utilizar en decisiones tácticas.</p>
+<p>Este concepto hace referencia a un proceso especializado en hacer reportes relacionados con el campo operacional. Suelen ser un conjunto de consultas predefinidas en aplicaciones de reporte y se suelen utilizar en decisiones tácticas.</p>
 <p>A veces este sistema se alimenta de la información del <em>Data Warehouse</em> para hacer algún tipo de consulta. En cualquier caso, se puede considerar a este sistema como un tercer sistema físico entre los sistemas operacionales y el <em>Data Warehouse</em>.</p>
 <h2 id="vocabulario-del-modelado-dimensional">Vocabulario del modelado dimensional:</h2>
-<p>Se trata de una técnica utilizada en los 70 para representar la información. La idea no está tanto en eliminar la redundancia de información como simplificar la representación de la información para el entendimiento humano. La idea es empaquetar los datos de tal forma que sean fáciles de consultar en grandes volúmenes.</p>
-<p>Si este modelado dimensional se hace en una base de datos, entonces las tablas modeladas con esto se refieren como esquemas en estrella. Si se utiliza una base de datos multidimensional u <strong>OLAP</strong> <em>(online analytic processing)</em>, entonces los datos se almacenan en cubos.</p>
+<p>Se trata de una técnica utilizada en los 70 para representar la información. La idea no está tanto en eliminar la redundancia de información como en simplificar la representación de la información para el entendimiento humano. La idea es empaquetar los datos de tal forma que sean fáciles de consultar en grandes volúmenes.</p>
+<p>Si este modelado dimensional se hace en una base de datos, entonces las tablas modeladas con esto se denominan esquemas en estrella. Si se utiliza una base de datos multidimensional u <strong>OLAP</strong> <em>(online analytic processing)</em>, entonces los datos se almacenan en cubos.</p>
 <h3 id="fact-table-tabla-de-hechos">Fact Table (Tabla de hechos):</h3>
-<p>Esta es la tabla primaria de un modelo dimensional. Aquí se almacenan las medidas del negocio. Si ponemos un ejemplo como el del libro, en el sector de ventas, podríamos definir la tabla de hecho de ventas como:</p>
+<p>Esta es la tabla primaria de un modelo dimensional. Aquí se almacenan las medidas del negocio. Si ponemos un ejemplo como el del libro, en el sector de ventas, podríamos definir la tabla de hechos de ventas como:</p>
 <table>
 	<thead>
 			<tr>
@@ -685,10 +685,10 @@ Y el libro parece encajar perfectamente en el conocimiento que busco. Aun así, 
 	</tbody>
 </table>
 <p>Y lo que vemos en cada fila es una medida de un producto vendiéndose en una tienda. Cada una de las medidas que componen la tabla es una <strong>dimensión</strong>.</p>
-<p>Como nota, los <strong>hechos</strong> más útiles son numéricos y sumables, como la cantidad de dólares de una venta. Los que no son sumables tienen que ser convertidos en conteos o medias y los semiaditivos no encajaran en algunas dimensiones.</p>
+<p>Como nota, los <strong>hechos</strong> más útiles son numéricos y sumables, como la cantidad de dólares de una venta. Los que no son sumables tienen que ser convertidos en conteos o medias y los semiaditivos no encajarán en algunas dimensiones.</p>
 <p>Todas las tablas de hechos tienen dos o más claves foráneas (Foreign Key), actuando como relaciones muchos a muchos. La tabla en sí misma normalmente tiene una clave primaria formada por un subconjunto de sus claves foráneas, que se suele denominar clave compuesta.</p>
 <p><em>&ldquo;Toda tabla de hechos en un modelo dimensional tiene una clave compuesta, y toda tabla con una clave compuesta es una tabla de hechos en un modelo dimensional&rdquo;</em>.
-Para las claves primarias no debería hacer falta añadir un ROWID, aunque es posible, que por el tipo de negocio sí que puedan entrar dos filas idénticas en la tabla de hecho y por tanto ahí tiene sentido añadirlo.</p>
+Para las claves primarias no debería hacer falta añadir un ROWID, aunque es posible que, por el tipo de negocio, sí que puedan entrar dos filas idénticas en la tabla de hechos y, por tanto, ahí tiene sentido añadirlo.</p>
 <h3 id="dimension-table-tabla-de-dimensiones">Dimension Table (Tabla de dimensiones):</h3>
 <p>Las tablas de dimensiones contienen los descriptores del negocio. Una buena tabla de dimensiones tiene varias columnas que actúan como atributos y que son descripciones textuales. Por ejemplo, en el caso anterior, para un producto, podemos tener:</p>
 <table>
@@ -722,11 +722,11 @@ Para las claves primarias no debería hacer falta añadir un ROWID, aunque es po
 	</tbody>
 </table>
 <p>Los mejores atributos son textuales y discretos. Deberían ser palabras reales y no criptogramas, o códigos. La idea es facilitar de cara al usuario del negocio el entendimiento del modelo.</p>
-<p>Las tablas de dimensiones, además, están altamente desnormalizadas y a veces representan información de forma redundante. Por ejemplo en la tabla anterior para cada producto almacenamos su categoría y marca, pero lo hacemos en pos de mejorar la facilidad de uso y el rendimiento.</p>
+<p>Las tablas de dimensiones, además, están altamente desnormalizadas y a veces representan información de forma redundante. Por ejemplo, en la tabla anterior para cada producto almacenamos su categoría y marca, pero lo hacemos en pos de mejorar la facilidad de uso y el rendimiento.</p>
 <h3 id="star-schema-modelo-en-estrella">Star Schema (Modelo en estrella)</h3>
 <p>Cuando unimos las tablas de hechos con las tablas de dimensiones, formamos una estructura característica denominada <em>star join schema</em>. Entre sus mejoras encontramos su simplicidad de cara al usuario donde pueden reconocer su negocio y además donde la escasa cantidad de joins hace que sean altamente escalables.</p>
 <h3 id="snowflake-model-modelo-de-copo-de-nieve">Snowflake Model (Modelo de copo de nieve)</h3>
-<p>Si en vez de mantener las tablas de dimensiones denormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminamos redundancia acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representan un gran beneficio en el tamaño total de la base de datos.</p>
+<p>Si en vez de mantener las tablas de dimensiones desnormalizadas nos encargamos de crear una pequeña jerarquía normalizada donde eliminamos redundancia, acabamos disgregando el modelo en estrella en un modelo en snowflake que, ya que las tablas de dimensiones son mucho más pequeñas que las de hechos, no representa un gran beneficio en el tamaño total de la base de datos.</p>
 
     </div>
     

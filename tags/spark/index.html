@@ -628,7 +628,7 @@ img[src$="#r"] {
       <h1 class="title"><a href="https://adrianabreu.com/blog/2024-03-22-developing-on-windows/">Developing on windows</a></h1>
       <div class="content">
         Over the years, I&rsquo;ve been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn&rsquo;t work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I&rsquo;m looking at you, and it hurts).
-I&rsquo;ve tried Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.
+I had tried Windows Subsystem for Linux (WSL) before, but it was quite bad, to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2024-03-22-developing-on-windows/" style="height:28px">
@@ -658,7 +658,7 @@ I&rsquo;ve tried Windows Subsystem for Linux (WSL) but it was quite bad to be ho
       <div class="content">
         Exploring databricks SQL usage
 At my company, we adopted databricks SQL for most of our users. Some users have developed applications that use the JDBC connector, some users have built their dashboards, and some users write plain ad-hoc queries.
-We wanted to know what they queried, so we tried to use Unity Catalog&rsquo;s insights, but it wasn&rsquo;t enough for our case. We work with IOT and we are interested in what filters they apply within our tables.
+We wanted to know what they queried, so we tried to use Unity Catalog&rsquo;s insights, but it wasn&rsquo;t enough for our case. We work with IoT, and we are interested in which filters they apply within our tables.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2024-01-26-querying-the-databricks-api/" style="height:28px">
@@ -686,9 +686,9 @@ We wanted to know what they queried, so we tried to use Unity Catalog&rsquo;s in
       <h2 class="subtitle is-6 date">October 27, 2023</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2023-10-27-tweaking-spark-kafka/">Tweaking Spark Kafka</a></h1>
       <div class="content">
-        Well, I&rsquo;m facing a huge interesting case. I&rsquo;m working at Wallbox where we need to deal with billions of rows every day. Now we need to use Spark for some Kafka filtering and publish the results into different topics according to some rules.
-I won&rsquo;t dig deep into the logic except for performance-related stuff, let&rsquo;s try to increase the processing speed.
-When reading from Kafka you usually get 1 task per partition, so if you have 6 partitions and 48 cores you are not using 87.5 percent of your cluster. That could be adjusted with the following property **minPartitions.**
+        Well, I&rsquo;m facing a hugely interesting case. I&rsquo;m working at Wallbox where we need to deal with billions of rows every day. Now we need to use Spark for some Kafka filtering and publish the results into different topics according to some rules.
+I won&rsquo;t dig deep into the logic except for performance-related stuff. Let&rsquo;s try to increase the processing speed.
+When reading from Kafka, you usually get 1 task per partition, so if you have 6 partitions and 48 cores, you are not using 87.5 percent of your cluster. That could be adjusted with the following property: minPartitions.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2023-10-27-tweaking-spark-kafka/" style="height:28px">
@@ -717,7 +717,7 @@ When reading from Kafka you usually get 1 task per partition, so if you have 6 p
       <h1 class="title"><a href="https://adrianabreu.com/blog/2023-03-20-delta-duplicates/">Duplicates with delta, how can it be?</a></h1>
       <div class="content">
         Long time without writing! On highlights: I left my job at Schwarz IT in December last year, and now I&rsquo;m a full-time employee at Wallbox! I&rsquo;m really happy with my new job, and I&rsquo;ve experienced interesting stuff. This one was just one of these strange cases where you start doubting the compiler.
-Context One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high, we are talking over 2 billion rows per day. So the analytic model doesn&rsquo;t handle that level of granularity. The analyst created a table that will make a window of 5 minutes, select some specific sensors and write there those values as a column. To keep the data consistent they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place.
+Context One of my main tables represents sensor measures from our chargers with millisecond precision. The numbers are quite high; we are talking about over 2 billion rows per day. So the analytic model doesn&rsquo;t handle that level of granularity. The analyst created a table that will make a window of 5 minutes, select some specific sensors and write those values there as columns. To keep the data consistent, they were generating fake rows between sessions, so if a value was missing a synthetic value would be put in place.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2023-03-20-delta-duplicates/" style="height:28px">
@@ -775,8 +775,8 @@ Limitations Does not support Spark Structured Streaming. Does not support UDFs. 
       <h2 class="subtitle is-6 date">July 30, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-30-databricks-cluster-management/">Databricks Cluster Management</a></h1>
       <div class="content">
-        For the last few months, I&rsquo;ve been into ETL optimization. Most of the changes were as dramatic as moving tables from ORC to delta revamping the partition strategy to some as simple as upgrading the runtime version to 10.4 so the ETL starts using low-shuffle merge.
-But at my job, we have a lot of jobs. Each ETL can be easily launched at *30 with different parameters so I wanted to dig into the most effective strategy for it.
+        For the last few months, I&rsquo;ve been into ETL optimization. The changes ranged from things as dramatic as moving tables from ORC to delta and revamping the partition strategy, to some as simple as upgrading the runtime version to 10.4 so the ETL starts using low-shuffle merge.
+But at my job, we have a lot of jobs. Each ETL can easily be launched 30 times with different parameters, so I wanted to dig into the most effective strategy for it.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-07-30-databricks-cluster-management/" style="height:28px">
@@ -800,9 +800,9 @@ But at my job, we have a lot of jobs. Each ETL can be easily launched at *30 wit
       <h2 class="subtitle is-6 date">July 21, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-21-passed-certification/">Associate Spark Developer Certification</a></h1>
       <div class="content">
-        Yesterday I took (and passed with more than 90% yay!) the Associate Spark Developer Certification. And before I forget I want to share my experience:
+        Yesterday I took (and passed with more than 90%, yay!) the Associate Spark Developer Certification. And before I forget, I want to share my experience:
 In general:
-First of all, I needed to install Windows as there was no Linux support for the control software used during the exam. Secondly, you need to disable both the antivirus and the firewall before joining. I didn&rsquo;t disable the antivirus and the technician contacted me as there was a problem with the webcam despite I was able to see myself. It is a controlled window started by the software, not a browser page (I had a good zoom on the example docs they provide, and well not the same on the software window). You can mark the questions for reviewing them later. About the exam:
+First of all, I needed to install Windows as there was no Linux support for the control software used during the exam. Secondly, you need to disable both the antivirus and the firewall before joining. I didn&rsquo;t disable the antivirus and the technician contacted me as there was a problem with the webcam even though I was able to see myself. It is a controlled window started by the software, not a browser page (I had a good zoom on the example docs they provide, and well, not the same in the software window). You can mark the questions for reviewing them later. About the exam:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-07-21-passed-certification/" style="height:28px">
@@ -830,7 +830,7 @@ First of all, I needed to install Windows as there was no Linux support for the 
       <h2 class="subtitle is-6 date">July 1, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-07-01-reading-firebase-data/">Reading firebase data</a></h1>
       <div class="content">
-        Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights, for example in my previous company we used it to detect where the people left at the initial app wizard. (We could measure it).
+        Firebase is a common component nowadays for most mobile apps. And it can provide some useful insights: for example, in my previous company we used it to detect where people left the initial app wizard. (We could measure it).
 It is quite simple to export your data to BigQuery: https://firebase.google.com/docs/projects/bigquery-export
 But maybe your lake is in AWS or Azure. In the next lines, I will try to explain how to load the data in your lake and some improvements we have applied.
 

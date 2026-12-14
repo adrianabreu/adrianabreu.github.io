@@ -10,7 +10,7 @@
 Tracking resource allocation across all applications running on the cluster.
 Monitoring the health of all the nodes.
 
-Inside each node there is a node manager which is responsible for tracking each node health and resources and inform the cluster manager.
+Inside each node there is a node manager, which is responsible for tracking the node&rsquo;s health and resources and informing the cluster manager.
 
 
 
@@ -83,13 +83,13 @@ r
 		
 	
 
-When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:"><meta property='og:title' content='Spark Architecture - Adrián Abreu'>
+When we run a Spark application, we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:"><meta property='og:title' content='Spark Architecture - Adrián Abreu'>
 <meta property='og:description' content='Spark works on top of a cluster supervised by a cluster manager. The latter is responsible for:
 
 Tracking resource allocation across all applications running on the cluster.
 Monitoring the health of all the nodes.
 
-Inside each node there is a node manager which is responsible for tracking each node health and resources and inform the cluster manager.
+Inside each node there is a node manager, which is responsible for tracking the node&rsquo;s health and resources and informing the cluster manager.
 
 
 
@@ -162,7 +162,7 @@ r
 		
 	
 
-When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:'>
+When we run a Spark application, we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2022-06-07-spark-architecture/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='spark'><meta property='article:published_time' content='2022-06-07T17:02:32Z'/><meta property='article:modified_time' content='2022-06-07T17:02:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -782,7 +782,7 @@ img[src$="#r"] {
 <li>Tracking resource allocation across all applications running on the cluster.</li>
 <li>Monitoring the health of all the nodes.</li>
 </ol>
-<p>Inside each node there is a node manager which is responsible for tracking each node health and resources and inform the cluster manager.</p>
+<p>Inside each node there is a node manager, which is responsible for tracking the node&rsquo;s health and resources and informing the cluster manager.</p>
 
 
 
@@ -860,10 +860,10 @@ img[src$="#r"] {
 		</svg>
 	
 </div>
-<p>When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:</p>
+<p>When we run a Spark application, we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:</p>
 <ul>
 <li>A cluster manager works with machines, a spark application works with processes (as both have worker nodes and so on it may be confusing).</li>
-<li>The spark Driver is the <strong>heart</strong> of the application, if it fails, the application will fail too. The driver is responsible for distributing and scheduling all the job across executors.</li>
+<li>The spark Driver is the <strong>heart</strong> of the application; if it fails, the application will fail too. The driver is responsible for distributing and scheduling all the work across executors.</li>
 </ul>
 
 
@@ -913,11 +913,11 @@ img[src$="#r"] {
 <p>There are 3 kinds:</p>
 <ol>
 <li>Cluster Mode: This is the most common way. A user submits a pre-compiled JAR or python script to a cluster manager. The cluster manager then launches the driver process on a node inside the cluster along with the executor processes, so the cluster manager is responsible for maintaining all spark application-related processes.</li>
-<li>Client Mode: It’s the same as the cluster mode but the spark driver remains on the client machine that submitted the application.</li>
+<li>Client Mode: It’s the same as the cluster mode, but the spark driver remains on the client machine that submitted the application.</li>
 <li>Local Mode: Runs the entire spark application on a single machine, achieving parallelism through threads on that single machine. It is a good mode for learning, testing, or experimenting iteratively.</li>
 </ol>
-<p>We talked here about <strong>Executors</strong> what are they? They are JVM machines inside the worker nodes. Each executor will run the code assigned by the driver and report the status of the computation back to it. Inside the executor, we found several cores, as spark parallelizes at two levels, one distributing the load across the workers, the other one inside each executor.</p>
-<p>How does Spark do that? Well, when you create Spark Code (that is you start from a <strong>SparkSession</strong> and perform spark computations) the code is analyzed and then is divided into:</p>
+<p>We talked here about <strong>Executors</strong>: what are they? They are JVM processes inside the worker nodes. Each executor will run the code assigned by the driver and report the status of the computation back to it. Inside the executor, we find several cores, as spark parallelizes at two levels: one distributing the load across the workers, the other one inside each executor.</p>
+<p>How does Spark do that? Well, when you create Spark Code (that is, you start from a <strong>SparkSession</strong> and perform spark computations), the code is analyzed and then is divided into:</p>
 
 
 
@@ -1001,7 +1001,7 @@ img[src$="#r"] {
 		</svg>
 	
 </div>
-<p>So we will have <strong>Tasks</strong> running in our Executors <strong>Cores</strong> (alias <strong>slots</strong> alias <strong>threads</strong> -it is quite confusing that they are called  cores as they are not related to physical cores). We can know the number of cores with <code>sc.defaultParallelism</code></p>
+<p>So we will have <strong>Tasks</strong> running in our Executors <strong>Cores</strong> (alias <strong>slots</strong> alias <strong>threads</strong> -it is quite confusing that they are called cores as they are not related to physical cores). We can know the number of cores with <code>sc.defaultParallelism</code>.</p>
 
     </div>
     

@@ -625,7 +625,7 @@ img[src$="#r"] {
       <div class="content">
         As stated in the structured api section, Spark supports a lot of sources with a lot of options. There is no other goal for this post than to clarify how the most common ones work and how they will be converted to DataFrames.
 First, all the supported sources are listed here: https://spark.apache.org/docs/latest/sql-data-sources.html
-And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical format on open-source data).
+And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical formats for open-source data).
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-06-11-spark-data-sources/" style="height:28px">
@@ -649,8 +649,8 @@ And we can focus on the typical ones: JSON, CSV and Parquet (as those are the ty
       <h2 class="subtitle is-6 date">June 10, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-10-spark-structured-api/">Spark Dataframes</a></h1>
       <div class="content">
-        Spark was initially released for dealing with a particular type of data called RDD. Nowadays we work with abstract structures on top of it, and the following tables summarize them.
-Type Description Advantages Datasets Structured composed of a list of where you can specify your custom class (only Scala) Type-safe operations, support for operations that cannot be expressed otherwise. Dataframes Datasets of type Row (a generic spark type) Allow optimizations and are more flexible SQL tables and views Same as Dataframes but in the scope of databases instead of programming languages Let&rsquo;s dig into the Dataframes. They are a data abstraction for interacting with named columns, those names are defined in a schema.
+        Spark was initially released for dealing with a particular type of data called RDD. Nowadays we work with abstract structures on top of it, and the following table summarizes them.
+Type Description Advantages Datasets Structures composed of a list of T where you can specify your custom class (only Scala) Type-safe operations, support for operations that cannot be expressed otherwise. Dataframes Datasets of type Row (a generic spark type) Allow optimizations and are more flexible SQL tables and views Same as Dataframes but in the scope of databases instead of programming languages Let&rsquo;s dig into the Dataframes. They are a data abstraction for interacting with named columns; those names are defined in a schema.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-06-10-spark-structured-api/" style="height:28px">
@@ -674,8 +674,8 @@ Type Description Advantages Datasets Structured composed of a list of where you 
       <h2 class="subtitle is-6 date">June 8, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-08-spark-execution/">Spark Execution</a></h1>
       <div class="content">
-        Spark provides an api and an engine, that engine is responsible for analyzing the code and performing several optimizations. But how does this work? We can do two kinds of operations with Spark, transformations and actions.
-Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they all are lazily evaluated so, you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately.
+        Spark provides an api and an engine; that engine is responsible for analyzing the code and performing several optimizations. But how does this work? We can do two kinds of operations with Spark: transformations and actions.
+Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they are all lazily evaluated, so you can add new columns, filter rows, or perform some computations that won&rsquo;t be executed immediately.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-06-08-spark-execution/" style="height:28px">
@@ -700,8 +700,8 @@ Transformations are operations on top of the data that modify the data but do no
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-06-07-spark-architecture/">Spark Architecture</a></h1>
       <div class="content">
         Spark works on top of a cluster supervised by a cluster manager. The latter is responsible for:
-Tracking resource allocation across all applications running on the cluster. Monitoring the health of all the nodes. Inside each node there is a node manager which is responsible for tracking each node health and resources and inform the cluster manager.
-C l u s t e r M a n a g e r N N N o o o d d d e e e M M M a a a n n n a a a g g g e e e r r r When we run a Spark application we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:
+Tracking resource allocation across all applications running on the cluster. Monitoring the health of all the nodes. Inside each node there is a node manager, which is responsible for tracking the node&rsquo;s health and resources and informing the cluster manager.
+C l u s t e r M a n a g e r N N N o o o d d d e e e M M M a a a n n n a a a g g g e e e r r r When we run a Spark application, we generate processes inside the cluster where one node will act as a Driver and the rest will be Workers. Here there are two main points:
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-06-07-spark-architecture/" style="height:28px">
@@ -725,9 +725,9 @@ C l u s t e r M a n a g e r N N N o o o d d d e e e M M M a a a n n n a a a g g 
       <h2 class="subtitle is-6 date">May 31, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-05-31-faker-pyspark/">Faker with PySpark</a></h1>
       <div class="content">
-        I’m preparing a small blog post about some tweakings I’ve done for a delta table, but I want to dig into the Spark UI differences before this. As this was done as part of my work I’m reproducing the problem with some generated data.
-I didn’t know about Faker and boy it is really simple and easy.
-In this case, I want to generate a small dataset for a dimension product table including its id, category and price.
+        I’m preparing a small blog post about some tweaks I’ve done for a delta table, but I want to dig into the Spark UI differences before this. As this was done as part of my work I’m reproducing the problem with some generated data.
+I didn’t know about Faker and boy, it is really simple and easy.
+In this case, I want to generate a small dataset for a product dimension table including its id, category and price.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-05-31-faker-pyspark/" style="height:28px">
@@ -744,10 +744,10 @@ In this case, I want to generate a small dataset for a dimension product table i
       <h2 class="subtitle is-6 date">March 21, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-03-21-git-intro/">Git 101</a></h1>
       <div class="content">
-        From time to time I get to the same place, telling some people about git, what it solves and some basic usage.
-Since I&rsquo;ve done it a lot recently I wanted to write down a post and enjoy it.
+        From time to time I end up in the same place: telling some people about git, what it solves and some basic usage.
+Since I&rsquo;ve done it a lot recently, I wanted to write down a post and enjoy it.
 What is git? Git is a gift from the gods for the following use cases:
-My laptop is broke! I need the data there is a whole month of work there!
+My laptop is broken! I need the data, there is a whole month of work there!
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-03-21-git-intro/" style="height:28px">
@@ -771,9 +771,9 @@ My laptop is broke! I need the data there is a whole month of work there!
       <h2 class="subtitle is-6 date">February 7, 2022</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2022-02-07-sbt-tests/">Sbt tests</a></h1>
       <div class="content">
-        Últimamente en el trabajo estoy usando mucho delta para algunas tablas de dimensiones y estas tablas realizan actualizaciones parciales de las filas para replicar la lógica de negocio.
-Esto, nos lleva a varios tests que replican un estado de la tabla y realizan las actualizaciones pertinentes para comprobar todos los flujos y por ende un sobrecoste de ejecución de ese tipo de tests que acaba siendo agotador.
-Una de las soluciones planteadas fue incluir en las builds un parámetro para saltarse el step de ejecución de los tests. Lo cual es legítimo pero al menos para mí, resulta algo arbitrario. Buscando otro consenso llegamos a: en las pull request se ejecutarán todos los tests y en el resto de builds (manuales o automáticas de rama) se excluirán estos tests, para que al hacer pruebas o durante las integraciones de las ramas no estemos acumulando tiempo en tests ya validados.
+        Últimamente, en el trabajo, estoy usando mucho delta para algunas tablas de dimensiones y estas tablas realizan actualizaciones parciales de las filas para replicar la lógica de negocio.
+Esto nos lleva a varios tests que replican un estado de la tabla y realizan las actualizaciones pertinentes para comprobar todos los flujos y, por ende, a un sobrecoste de ejecución de ese tipo de tests que acaba siendo agotador.
+Una de las soluciones planteadas fue incluir en las builds un parámetro para saltarse el step de ejecución de los tests. Lo cual es legítimo, pero, al menos para mí, resulta algo arbitrario. Buscando otro consenso llegamos a: en las pull request se ejecutarán todos los tests y en el resto de builds (manuales o automáticas de rama) se excluirán estos tests, para que al hacer pruebas o durante las integraciones de las ramas no estemos acumulando tiempo en tests ya validados.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2022-02-07-sbt-tests/" style="height:28px">
@@ -797,7 +797,7 @@ Una de las soluciones planteadas fue incluir en las builds un parámetro para sa
       <h2 class="subtitle is-6 date">November 11, 2021</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2021-11-11-multiplying-rows-in-spark/">Multiplying rows in Spark</a></h1>
       <div class="content">
-        Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
+        Earlier this week I checked on a Pull Request that had bothered me since the first time I saw it. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
 And we have an advertising campaign definition like this:
 campaign_id inviter_cash receiver_cash FakeBank001 50 30 FakeBank002 40 20 FakeBank003 30 20 And then our BI team defines the schema they want for their dashboards.
 

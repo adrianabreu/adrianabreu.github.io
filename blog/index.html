@@ -622,8 +622,8 @@ img[src$="#r"] {
       <h2 class="subtitle is-6 date">June 19, 2026</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2026-06-19-mwaa-deferred-tasks/">When deferred tasks stop deferring</a></h1>
       <div class="content">
-        AWS released a hot patch on 3.2.1 fixing the recycle workers. We tested it thoroughly on dev for a week.
-In the meantime I took the astronomer course which was genuinely fun. The curriculum leaned hard into best practices—how to structure DAGs, think about observability, and gradually adopt the new Task SDK without turning every pipeline into a science project. There were some really neat bits around the new trigger API, including a pattern for merging cron schedules so you don&rsquo;t end up with fifteen nearly identical DAGs firing at slightly different minutes. Good stuff.
+        AWS released a hot patch on 3.2.1 fixing the worker recycling. We tested it thoroughly on dev for a week.
+In the meantime, I took the Astronomer course, which was genuinely fun. The curriculum leaned hard into best practices—how to structure DAGs, think about observability, and gradually adopt the new Task SDK without turning every pipeline into a science project. There were some really neat bits around the new trigger API, including a pattern for merging cron schedules so you don&rsquo;t end up with fifteen nearly identical DAGs firing at slightly different minutes. Good stuff.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2026-06-19-mwaa-deferred-tasks/" style="height:28px">
@@ -647,7 +647,7 @@ In the meantime I took the astronomer course which was genuinely fun. The curric
       <h2 class="subtitle is-6 date">June 2, 2026</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2026-06-02-mwaa/">Disappointed with MWAA</a></h1>
       <div class="content">
-        I just signed up for a new course from Astronomer in a few days, and honestly, I think I’ll be trying to convince my company to migrate over to them.
+        I just signed up for a new course from Astronomer that starts in a few days, and honestly, I think I’ll be trying to convince my company to migrate over to them.
 We are currently relying on AWS MWAA (Managed Workflows for Apache Airflow), but boy, this has been quite bad.
 Lately, I’ve been putting a lot of effort into optimizing our setup. I adapted and improved all our existing Airflow code, made a heavy bet on deferred operators, moved our workloads—specifically the non-intense but long-running processes like dbt calls—into ECS, and meticulously prepared our migration to version 3.0.6.
 
@@ -698,9 +698,9 @@ However, I will remain for an extra 3 months since there is a project I want to 
       <h2 class="subtitle is-6 date">January 27, 2026</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2026-01-27-stuck-snowflake-mcp-cursor/">Stuck connecting snowflake integrated mcp and cursor</a></h1>
       <div class="content">
-        Lately I&rsquo;m not exactly enjoying my job. Snowflake steep curve from a data engineer perspective is really hard.
+        Lately I&rsquo;m not exactly enjoying my job. Snowflake&rsquo;s steep learning curve, from a data engineer&rsquo;s perspective, is really hard.
 Yesterday my boss asked me to test the Snowflake integrated MCP from Cursor. He’d been looking into Snowflake OAuth access, so I went to check the resources. Once again—as of January 27th, 2026—the Terraform resource for this still doesn&rsquo;t exist (though the data source does, for some reason).
-For connecting to snowflake you need to define a security integration.
+To connect to snowflake, you need to define a security integration.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2026-01-27-stuck-snowflake-mcp-cursor/" style="height:28px">
@@ -724,9 +724,9 @@ For connecting to snowflake you need to define a security integration.
       <h2 class="subtitle is-6 date">January 14, 2026</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2026-01-14-snowflake-questionable-choices/">Snowflake questionable choices</a></h1>
       <div class="content">
-        I switched jobs all over again. I&rsquo;m working in a data company called Shalion, where we provide insights about retail products online. If you&rsquo;re brave enough to handle Snowflake&rsquo;s quirks, we&rsquo;re hiring&hellip;
-I&rsquo;m working on revamping our permission grant system from permifrost to a terraform managed approach.
-We also decided to embrace a 2 layer permission grant, using Access Roles (AR) and Functional Roles (FR). The former has access to the resources with the typical permissions (SELECT, USAGE, CREATE)&hellip;, while the latter is the one that we assign to people and just groups access roles.
+        I switched jobs once again. I&rsquo;m working at a data company called Shalion, where we provide insights about retail products online. If you&rsquo;re brave enough to handle Snowflake&rsquo;s quirks, we&rsquo;re hiring&hellip;
+I&rsquo;m working on revamping our permission grant system from permifrost to a terraform-managed approach.
+We also decided to embrace a 2-layer permission grant, using Access Roles (AR) and Functional Roles (FR). The former has access to the resources with the typical permissions (SELECT, USAGE, CREATE&hellip;), while the latter is the one that we assign to people, and it just groups access roles.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2026-01-14-snowflake-questionable-choices/" style="height:28px">
@@ -752,7 +752,7 @@ We also decided to embrace a 2 layer permission grant, using Access Roles (AR) a
       <div class="content">
         2025 ha sido un año bastante loco.
 Pasé la mayor parte del año sentando las bases de una startup en el mundo de la seguridad, haciendo frontend, backend, mucho devops y&hellip; poco data.
-Me pilló de lleno la era de la AI y como siempre, el campo ajeno es más verde. Viví la burbuja de v0 y mi trabajo respecto a este, fue bastante miserable. El proyecto a medida que crecía dejaba de ser funcional. Un cambio manual que arreglase el mismo era incompatible.
+Me pilló de lleno la era de la AI y, como siempre, el campo ajeno es más verde. Viví la burbuja de v0 y mi trabajo respecto a este fue bastante miserable. El proyecto, a medida que crecía, dejaba de ser funcional. Un cambio manual que arreglase el mismo era incompatible.
 
         
         <a class="button is-link" href="https://adrianabreu.com/blog/2026-02-13-learn-to-learn-again/" style="height:28px">
@@ -769,7 +769,7 @@ Me pilló de lleno la era de la AI y como siempre, el campo ajeno es más verde.
       <h2 class="subtitle is-6 date">January 13, 2025</h2>
       <h1 class="title"><a href="https://adrianabreu.com/blog/2025-01-13-building-stuff/">I’m Building Stuff – My New Motto</a></h1>
       <div class="content">
-        For the past seven years, I worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.
+        For the past seven years, I&rsquo;ve worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.
 Now that I’m working at a startup, I’ve decided to focus on building things. To start, I revisited one of my older projects: a PDF parser about professor designations in the Canary Islands, where one of my best friends works as a teacher.
 
         

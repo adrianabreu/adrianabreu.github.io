@@ -6,9 +6,9 @@
 
 <title>Developing on windows | Adrián Abreu</title>
 <meta name="description" content="Over the years, I&rsquo;ve been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn&rsquo;t work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I&rsquo;m looking at you, and it hurts).
-I&rsquo;ve tried  Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot."><meta property='og:title' content='Developing on windows - Adrián Abreu'>
+I had tried Windows Subsystem for Linux (WSL) before, but it was quite bad, to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot."><meta property='og:title' content='Developing on windows - Adrián Abreu'>
 <meta property='og:description' content='Over the years, I&rsquo;ve been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn&rsquo;t work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I&rsquo;m looking at you, and it hurts).
-I&rsquo;ve tried  Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.'>
+I had tried Windows Subsystem for Linux (WSL) before, but it was quite bad, to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.'>
 <meta property='og:url' content='https://adrianabreu.com/blog/2024-03-22-developing-on-windows/'>
 <meta property='og:site_name' content='Adrián Abreu'>
 <meta property='og:type' content='article'><meta property='og:image' content='https://www.gravatar.com/avatar/a77b883f262f485b0135c6e352fc6b87?s=256'><meta property='article:section' content='Blog'><meta property='article:tag' content='spark'><meta property='article:tag' content='scala'><meta property='article:published_time' content='2024-03-22T18:06:32Z'/><meta property='article:modified_time' content='2024-03-22T18:06:32Z'/><meta name='twitter:card' content='summary'><meta name='twitter:site' content='@adrianabreudev'><meta name='twitter:creator' content='@adrianabreudev'>
@@ -628,24 +628,24 @@ img[src$="#r"] {
     
     <div class="content">
       <p>Over the years, I&rsquo;ve been using MacOS at work and Ubuntu at home for my development tasks. However, my Lenovo P1 Gen 3 laptop didn&rsquo;t work well with Linux, leading to frequent issues with the camera and graphics (screen flickering, I&rsquo;m looking at you, and it hurts).</p>
-<p>I&rsquo;ve tried  Windows Subsystem for Linux (WSL) but it was quite bad to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.</p>
-<p>Here is my experience preparing my just formatted windows pc to work with scala and spark.</p>
+<p>I had tried Windows Subsystem for Linux (WSL) before, but it was quite bad, to be honest. But as I&rsquo;ve heard of WSL2 and WSLg, I decided to give it another shot.</p>
+<p>Here is my experience preparing my freshly formatted windows pc to work with scala and spark.</p>
 <p>Installing WSL2: Enable WSL2 Feature: Open PowerShell in administrator mode and run the command <code>wsl --install</code>.</p>
 <p>Testing WSLg: Install gedit <code>sudo apt install gedit</code> to test WSLg functionality.</p>
 <p>Let&rsquo;s prepare our environment using sdkman.</p>
 <pre tabindex="0"><code>    sudo apt-get install unzip zip
     curl -s &#34;https://get.sdkman.io&#34; | bash
     source &#34;/home/abreu/.sdkman/bin/sdkman-init.sh&#34;
-</code></pre><p>And let&rsquo;s set  java, scala and spark:</p>
+</code></pre><p>And let&rsquo;s set up java, scala and spark:</p>
 <pre tabindex="0"><code>    sdk install java 11.0.22-zulu
     sdk install scala 2.12.19
     sdk install spark 3.3.4
-</code></pre><p>Cool, time for Intellij!: Use the IntelliJ Toolbox and install dependencies with this super nice script:</p>
+</code></pre><p>Cool, time for IntelliJ! Use the IntelliJ Toolbox and install dependencies with this super nice script:</p>
 <p><code>sudo curl -fsSL https://raw.githubusercontent.com/nagygergo/jetbrains-toolbox-install/master/jetbrains-toolbox.sh | bash</code></p>
-<p>It also required an extra dependency fuse. But I just needed to type: <code>sudo apt install libfuse2</code>.</p>
+<p>It also required an extra dependency, fuse, but I just needed to type: <code>sudo apt install libfuse2</code>.</p>
 <img src="/images/wsl-toolbox.png" class="img-responsive">
 <p>Extra: You can skip docker-desktop and just run dockerd inside WSL.</p>
-<p>I can&rsquo;t literally believe this. In less than 1 hour I had my windows setup working smoothly and with my screen working properly as well as my camera!</p>
+<p>I literally can&rsquo;t believe this. In less than 1 hour, I had my windows setup working smoothly and with my screen working properly as well as my camera!</p>
 <p>Totally recommended.</p>
 
     </div>

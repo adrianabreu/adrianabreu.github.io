@@ -614,7 +614,7 @@ img[src$="#r"] {
     <h1 class="title">I’m Building Stuff – My New Motto</h1>
     
     <div class="content">
-      <p>For the past seven years, I worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.</p>
+      <p>For the past seven years, I&rsquo;ve worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.</p>
 <p>Now that I’m working at a startup, I’ve decided to focus on building things. To start, I revisited one of my older projects: a PDF parser about professor designations in the Canary Islands, where one of my best friends works as a teacher.</p>
 <p>Using gomponents, SQLite, and Echo, I built a simple web app around this parser. And I wanted my friend to use it. So I had a good new challenge: deploying it.</p>
 <p>I took advantage of a great Black Friday deal from <a href="https://www.ovh.com/">OVH</a> to get a VPS. I also had a <a href="https://www.namecheap.com/">Namecheap</a> domain ready to go.</p>
@@ -717,7 +717,7 @@ jobs:
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo $CR_PAT | docker login ghcr.io -u USERNAME --password-stdin
 </span></span></code></pre></div><p>To enable automatic updates for Docker images, add Watchtower. Assign the following label to your services:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">labels</span>:
-</span></span><span style="display:flex;"><span>  - <span style="color:#e6db74">&#34;com.centurylinklab.watchtower.enable=true&#34;</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#e6db74">&#34;com.centurylinklabs.watchtower.enable=true&#34;</span>
 </span></span></code></pre></div><p>Then add the Watchtower service:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">watchtower</span>:
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">image</span>: <span style="color:#ae81ff">containrrr/watchtower</span>
@@ -738,7 +738,7 @@ jobs:
 <h3 id="challenges-with-cloudflare">Challenges with Cloudflare</h3>
 <ol>
 <li>I encountered a loop when enabling Let’s Encrypt. To fix this, I changed the SSL setting in Cloudflare from <em>Flexible</em> to <em>Full</em>.</li>
-<li>TLS challenge didn’t work, so I switched to the HTTP challenge.</li>
+<li>The TLS challenge didn’t work, so I switched to the HTTP challenge.</li>
 </ol>
 <p>Now my service is fully deployed at: <a href="https://profesores.adrianabreu.com">https://profesores.adrianabreu.com</a></p>
 

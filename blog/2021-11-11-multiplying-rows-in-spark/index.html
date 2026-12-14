@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
 <title>Multiplying rows in Spark | Adrián Abreu</title>
-<meta name="description" content="Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
+<meta name="description" content="Earlier this week I checked on a Pull Request that had bothered me since the first time I saw it. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
 And we have an advertising campaign definition like this:
 
 	
@@ -34,7 +34,7 @@ And we have an advertising campaign definition like this:
 	
 
 And then our BI team defines the schema they want for their dashboards."><meta property='og:title' content='Multiplying rows in Spark - Adrián Abreu'>
-<meta property='og:description' content='Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
+<meta property='og:description' content='Earlier this week I checked on a Pull Request that had bothered me since the first time I saw it. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.
 And we have an advertising campaign definition like this:
 
 	
@@ -677,7 +677,7 @@ img[src$="#r"] {
     <h1 class="title">Multiplying rows in Spark</h1>
     
     <div class="content">
-      <p>Earlier this week I checked on a Pull Request that bothered me since I saw it from the first time. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.</p>
+      <p>Earlier this week I checked on a Pull Request that had bothered me since the first time I saw it. Let&rsquo;s say we work for a bank and we are going to give cash to our clients if they get some people to join our bank.</p>
 <p>And we have an advertising campaign definition like this:</p>
 <table>
 	<thead>
@@ -747,7 +747,7 @@ img[src$="#r"] {
 			</tr>
 	</tbody>
 </table>
-<p>And well I saw a code that solved the problem.</p>
+<p>And well, I saw some code that solved the problem.</p>
 <pre tabindex="0"><code>campaignDf
 .drop(&#34;receiver_cash&#34;)
 .withColumn(&#34;type&#34;, lit(&#34;inviter&#34;))
@@ -760,10 +760,11 @@ campaignDf
 .withColumn(&#34;cash&#34;, col(&#34;receiver_cash&#34;))
 .drop(&#34;receiver_cash&#34;)
 )
-</code></pre><p>Well it does what we want but if we don&rsquo;t cache this, Spark will compute the same dataframe twice and it will duplicate efforts and perform poorly. And well, we&rsquo;re not doing anything quite special with any of them, so&hellip; Let&rsquo;s rewrite it.</p>
-<p>We want to multiply our current rows, there is an operation that does it and that&rsquo;s the <code>explode</code>.
+</code></pre><p>Well, it does what we want, but if we don&rsquo;t cache this, Spark will compute the same dataframe twice and it will duplicate efforts and perform poorly. And well, we&rsquo;re not doing anything quite special with any of them, so&hellip; Let&rsquo;s rewrite it.</p>
+<p>We want to multiply our current rows; there is an operation that does it, and that&rsquo;s <code>explode</code>.
 So what we need is to add a column with an array that has both values and explode it.</p>
-<pre tabindex="0"><code class="language-campaignDf.withColumn(&#34;type&#34;," data-lang="campaignDf.withColumn(&#34;type&#34;,"></code></pre><p>So now we have duplicated our rows and have something like this:</p>
+<pre tabindex="0"><code>campaignDf.withColumn(&#34;type&#34;, explode(array(lit(&#34;inviter&#34;), lit(&#34;receiver&#34;))))
+</code></pre><p>So now we have duplicated our rows and have something like this:</p>
 <table>
 	<thead>
 			<tr>
@@ -783,7 +784,7 @@ So what we need is to add a column with an array that has both values and explod
 			<tr>
 					<td>FakeBank001</td>
 					<td>receiver</td>
-					<td>40</td>
+					<td>50</td>
 					<td>30</td>
 			</tr>
 			<tr>
@@ -812,13 +813,13 @@ So what we need is to add a column with an array that has both values and explod
 			</tr>
 	</tbody>
 </table>
-<p>Now what remains is quite straightforward, we just need to pick one column or another based on the type we have and we will get the desired result.</p>
+<p>Now what remains is quite straightforward: we just need to pick one column or another based on the type we have and we will get the desired result.</p>
 <pre tabindex="0"><code>campaignDf
 .withColumn(&#34;cash&#34;, 
-    when( col(&#34;type&#34;) === &#34;Inviter&#34;, col(&#34;inviter_cash&#34;))
-	.when( col(&#34;type&#34;) === &#34;Receiver&#34;, col(&#34;receiver_cash&#34;) )
+    when( col(&#34;type&#34;) === &#34;inviter&#34;, col(&#34;inviter_cash&#34;))
+	.when( col(&#34;type&#34;) === &#34;receiver&#34;, col(&#34;receiver_cash&#34;) )
 ).drop(&#34;inviter_cash&#34;, &#34;receiver_cash&#34;)
-</code></pre><p>And we end with the desired result, computed in one single operation without need for caching or anything like that.</p>
+</code></pre><p>And we end with the desired result, computed in one single operation without the need for caching or anything like that.</p>
 
     </div>
     

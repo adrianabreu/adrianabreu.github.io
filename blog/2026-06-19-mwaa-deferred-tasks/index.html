@@ -621,11 +621,11 @@ img[src$="#r"] {
     <h1 class="title">When deferred tasks stop deferring</h1>
     
     <div class="content">
-      <p>AWS released a hot patch on 3.2.1 fixing the recycle workers. We tested it thoroughly on dev for a week.</p>
-<p>In the meantime I took the astronomer course which was genuinely  fun. The curriculum leaned hard into best practices—how to structure DAGs, think about observability, and gradually adopt the new Task SDK without turning every pipeline into a science project. There were some really neat bits around the new trigger API, including a pattern for merging cron schedules so you don&rsquo;t end up with fifteen nearly identical DAGs firing at slightly different minutes. Good stuff.</p>
+      <p>AWS released a hot patch on 3.2.1 fixing the worker recycling. We tested it thoroughly on dev for a week.</p>
+<p>In the meantime, I took the Astronomer course, which was genuinely fun. The curriculum leaned hard into best practices—how to structure DAGs, think about observability, and gradually adopt the new Task SDK without turning every pipeline into a science project. There were some really neat bits around the new trigger API, including a pattern for merging cron schedules so you don&rsquo;t end up with fifteen nearly identical DAGs firing at slightly different minutes. Good stuff.</p>
 <p>What it didn&rsquo;t prepare me for was the week that followed in production.</p>
 <h2 id="the-setup">The setup</h2>
-<p>We had just upgraded MWAA to Airflow 3.2.1. Night one went smoothly—validation passed, nothing alarming in the logs. Also it came with some advantages: insights on dag versioning showing that some dags were causing version increase. And our average workload went down from 80% to 10%. This probably came from old issues with dags affecting the database.</p>
+<p>We had just upgraded MWAA to Airflow 3.2.1. Night one went smoothly—validation passed, nothing alarming in the logs. It also came with some advantages: insights on dag versioning showed that some dags were causing version increases. And our average workload went down from 80% to 10%. This probably came from old issues with dags affecting the database.</p>
 <p>The next day we re-enabled OpenLineage (matching our pre-upgrade setup) and turned Airbyte sync tasks back on. Around 22:00 UTC, deferred tasks started sitting in <code>deferred</code> forever.</p>
 <h2 id="what-actually-broke">What actually broke</h2>
 <p>Airflow handles deferred tasks through the Triggerer: a single-threaded <code>asyncio</code> loop that polls external systems and fires events when work is done. Under normal load, that loop is fine. Under ours, it wasn&rsquo;t.</p>
