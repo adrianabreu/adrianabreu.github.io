@@ -5,11 +5,11 @@ title = "Stuck connecting snowflake integrated mcp and cursor"
 tags = ["snowflake"]
 +++
 
-Lately I'm not exactly enjoying my job. Snowflake steep curve from a data engineer perspective is really hard.
+Lately I'm not exactly enjoying my job. Snowflake's steep learning curve, from a data engineer's perspective, is really hard.
 
 Yesterday my boss asked me to test the Snowflake integrated MCP from Cursor. He’d been looking into Snowflake OAuth access, so I went to check the resources. Once again—as of January 27th, 2026—the Terraform resource for this still doesn't exist (though the data source does, for some reason).
 
-For connecting to snowflake you need to define a [security integration](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp#set-up-oauth-authentication).
+To connect to snowflake, you need to define a [security integration](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp#set-up-oauth-authentication).
 
 Looks straightforward on paper:
 
@@ -19,13 +19,13 @@ Looks straightforward on paper:
       OAUTH_CLIENT = CUSTOM
       ENABLED = TRUE
       OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
-      OAUTH_REDIRECT_URI = '<uri>>
+      OAUTH_REDIRECT_URI = '<uri>'
 ```
 
-But it’s not. [Cursor uses a fixed redirect URI](https://cursor.com/es/docs/context/mcp#static-oauth-for-remote-servers) `cursor://anysphere.cursor-mcp/oauth/callback`
+But it’s not. [Cursor uses a fixed redirect URI](https://cursor.com/es/docs/context/mcp#static-oauth-for-remote-servers) `cursor://anysphere.cursor-mcp/oauth/callback`.
 
 Snowflake rejects this because the URL must be https (or http if you toggle a specific internal parameter). Snowflake basically won't let you use a custom protocol scheme for the callback.
 
 I’ve written to support and I’ll probably post in the Snowflake community forum.
 
-Update 2026-01-28: Support says that the recommended path is to use a PAT token, after complaining about the 24 hour token duration without a network policy and the failure to log in with it if you are not in the allowed list, their answer is to create a Service User and create PATs from it (current maximum is 15).
+Update 2026-01-28: Support says that the recommended path is to use a PAT token. After I complained about the 24-hour token duration without a network policy, and the failure to log in with it if you are not in the allowed list, their answer was to create a Service User and create PATs from it (current maximum is 15).

@@ -6,9 +6,9 @@ tags = ["spark"]
 +++
 
 Uno de los mayores problemas de rendimiento que podemos encontrar en los datalakes es tener que mover una enorme cantidad de ficheros pequeños, por el overhead que eso representa en las transacciones. 
-Este post de databricks recomienda https://forums.databricks.com/questions/101/what-is-an-optimal-size-for-file-partitions-using.html que se crearán ficheros de 1GB parquet.
+Este post de databricks, https://forums.databricks.com/questions/101/what-is-an-optimal-size-for-file-partitions-using.html, recomienda crear ficheros parquet de 1GB.
 
-Sin embargo mucha gente no sabe cómo detectar esto. Hace poco estuve jugando con un notebook y usando simplemente las herramientas del dbutils pude clasificar los ficheros que tenía en las entidades del datalake en múltiples categorías, así podría estimar cuántos ficheros había en un rango de tiempo.
+Sin embargo, mucha gente no sabe cómo detectar esto. Hace poco estuve jugando con un notebook y usando simplemente las herramientas del dbutils pude clasificar los ficheros que tenía en las entidades del datalake en múltiples categorías, así podría estimar cuántos ficheros había en un rango de tiempo.
 
 Lo que hice fue clasificar los ficheros en tres categorías:
 
@@ -61,9 +61,9 @@ object EntityFilesInfo {
 
 **¡No os olvidéis de poner el path de datalake que corresponda así como la estructura que mejor se ajuste a vuestras entidades!**
 
-Como veis es muy sencillo, nuestra entidad está particionada por días y lo único que hacemos es recorrer cada uno de los path que generamos a partir de un rango temporal. Así, contamos cuántos ficheros hay de cada tipo. Además se hace una pequeña validación para que no haya problemas de encontrar algún path inválido.
+Como veis, es muy sencillo: nuestra entidad está particionada por días y lo único que hacemos es recorrer cada uno de los path que generamos a partir de un rango temporal. Así, contamos cuántos ficheros hay de cada tipo. Además, se hace una pequeña validación para que no haya problemas de encontrar algún path inválido.
 
-Un ejemplo de uso, sería este:
+Un ejemplo de uso sería este:
 
 ```scala
 val entity = "sales"
@@ -89,10 +89,10 @@ val df = spark.sql("select * from sales where datekey = d")
 df
 .withColumn("partition_number",
     (row_number().over(windowSpec) / maxRecordsPerFile).cast("int"))
-.repartition((partitionField ++ Seq(col("partition_number"))):_*)
+.repartition(partitionField, col("partition_number"))
 .drop("partition_number")
 .write
-.partitionBy(partitionField)
+.partitionBy("datekey")
 .mode(Append)
 .format("orc")
 .saveAsTable("salescompacted")
@@ -100,7 +100,7 @@ df
 
 No hay mucho que explicar, seleccionamos los datos y los distribuimos con un row_number y un repartition. Esto nos generará dataframes balanceados que guardaremos en otro sitio.
 
-Es recomendable hacerlo así para validar la integridad de los datos, luego podremos hacer un swap y un
-`msck repair`para dejar la tabla funcionando de nuevo.
+Es recomendable hacerlo así para validar la integridad de los datos; luego podremos hacer un swap y un
+`msck repair` para dejar la tabla funcionando de nuevo.
 
-Igualmente si tenemos delta, podemos hacer un **vacuum** que hará el mantenimiento del datalake automáticamente: https://docs.delta.io/latest/delta-utility.html#vacuum
+Igualmente, si tenemos delta, podemos hacer un **vacuum** que hará el mantenimiento del datalake automáticamente: https://docs.delta.io/latest/delta-utility.html#vacuum

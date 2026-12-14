@@ -9,9 +9,9 @@ Exploring databricks SQL usage
 
 At my company, we adopted databricks SQL for most of our users. Some users have developed applications that use the JDBC connector, some users have built their dashboards, and some users write plain ad-hoc queries.
 
-We wanted to know what they queried, so we tried to use Unity Catalog's insights, but it wasn't enough for our case. We work with IOT and we are interested in what filters they apply within our tables.
+We wanted to know what they queried, so we tried to use Unity Catalog's insights, but it wasn't enough for our case. We work with IoT, and we are interested in which filters they apply within our tables.
 
-So we decided to build a table in our system that used the [query history API](https://docs.databricks.com/api/workspace/queryhistory/list)
+So we decided to build a table in our system that used the [query history API](https://docs.databricks.com/api/workspace/queryhistory/list).
 
 With the following Python script, you can write your query results to a table and then analyze the content of your queries. For example, I'm using regex to get the filters related to a specific column:
 
@@ -30,7 +30,7 @@ end_date = dbutils.widgets.get("end")
 if (start_date == None or start_date == ''):
     start_date = (datetime.strptime(end_date, '%Y-%m-%d') + timedelta(days=-1)).strftime('%Y-%m-%d')
 
-HOST = 
+HOST = "https://<your-workspace>.cloud.databricks.com"
 TOKEN = dbutils.secrets.get('data_engineer', 'adrian_token')
 warehouse = ["XXXX"] # warehouses to include
 

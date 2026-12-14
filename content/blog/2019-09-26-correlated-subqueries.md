@@ -5,11 +5,11 @@ title = "Correlated subqueries"
 tags = ["spark", "sql"]
 +++
 
-Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había "endemoniado" al join considerarlo perjudicial.
+Llevo un par de meses viendo cómo la mayoría de esfuerzos en el proyecto en el que estoy se centran en evitar los joins en las distintas capas de análisis. Aprovechando las capacidades de spark se busca tener las estructuras muy desnormalizadas y se había "endemoniado" al join, considerándolo perjudicial.
 
-Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo a hasta b, se quiere que se "colapsen" los datos de hace 14 días. Será mejor con un ejemplo:
+Tanto es así que llevo un par de días peleando con una pieza de código que me ha sorprendido. Partiendo de una tabla de hechos que agrupa datos para un periodo desde a hasta b, se quiere que se "colapsen" los datos de hace 14 días. Será mejor con un ejemplo:
 
-Si para la tabla actual tenemos los siguientes datos
+Si para la tabla actual tenemos los siguientes datos:
 
 | datekey     | sales  | profit |
 | ----------- | ------ | ------ |
@@ -44,8 +44,8 @@ from (
 
 Esto me rompió absolutamente todos los esquemas. Algunos compañeros lo veían absolutamente normal y otros estaban igual que yo.
 Investigando esta tarde encontré el nombre de este tipo de operación: [correlated subqueries](https://en.wikipedia.org/wiki/Correlated_subquery). 
-Y aquí se explica muy bien, la consulta se evalúa **para cada fila** del conjunto resultante y ya se apunta 
-a que es un método que puede ser lento aunque yo estaba interesado en cómo Spark realizaba este cálculo.
+Y aquí se explica muy bien: la consulta se evalúa **para cada fila** del conjunto resultante y ya se apunta 
+a que es un método que puede ser lento, aunque yo estaba interesado en cómo Spark realizaba este cálculo.
 
 Y me encontré con este pequeño plan de ejecución:
 ```
@@ -78,7 +78,7 @@ from (
     from fact_table
 ) historic
 left join fact_table f
-on historic.datekey_14_ago = f.datekey_14_ago
+on historic.datekey_14_ago = f.datekey
 {{< / highlight >}}
 
 Y esto nos devuelve el siguiente plan de ejecución:
@@ -93,6 +93,6 @@ Project [datekey#1509, sales#1510L, profit#1511, datekey_14_ago#1872, sales#1878
       +- Relation[datekey#1877,sales#1878L,profit#1879] orc
 ```
 
-Como vemos aquí solo se produce un único join y se evita todo tipo de funciones de agrupación que son realmente costosas obteniendo el mismo resultado.
+Como vemos, aquí solo se produce un único join y se evita todo tipo de funciones de agrupación que son realmente costosas obteniendo el mismo resultado.
 
 En definitiva, las correlated subqueries acaban transformándose en joins y su rendimiento puede ser bastante inferior al de realizar la operación de join directamente.

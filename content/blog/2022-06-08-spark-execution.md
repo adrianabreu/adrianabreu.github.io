@@ -6,14 +6,14 @@ tags = ["spark"]
 aliases = ["/spark-certification/2022-06-08-spark-execution/"]
 +++
 
-Spark provides an api and an engine, that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
-We can do two kinds of operations with Spark, transformations and actions. 
+Spark provides an api and an engine; that engine is responsible for analyzing the code and performing several optimizations. But how does this work?
+We can do two kinds of operations with Spark: transformations and actions.
 
-Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they all are lazily evaluated so, you can add new columns, filter rows, or perform some computations that won't be executed immediately. 
+Transformations are operations on top of the data that modify the data but do not yield a result directly, that is because they are all lazily evaluated, so you can add new columns, filter rows, or perform some computations that won't be executed immediately. 
 
 Actions are responsible for triggering computations and delimiting a job (you get a job per action), which means that the workers must perform some action and yield the result back to the driver, for example, triggering a count, collecting the data, or writing the data.
 
-Now that we know that the typical DE code would be like this:
+Now that we know that, the typical DE code would be like this:
 
 1. Read
 2. Select
@@ -22,9 +22,9 @@ Now that we know that the typical DE code would be like this:
 5. Aggregate
 6. Write
 
-And as it does have just one action it would be one job. That job would be subdivided, but how? We need to know when the data must be **shuffled** (interchanged across the nodes) for understanding the bounds of the inner stages.
+And as it has just one action, it would be one job. That job would be subdivided, but how? We need to know when the data must be **shuffled** (interchanged across the nodes) for understanding the bounds of the inner stages.
 
-Spark analyses the code bottom-up and when it faces the groupBy it knows that it is a wide transformation.  That means that some data may be dispersed across several nodes so a shuffle is needed. 
+Spark analyses the code bottom-up, and when it faces the groupBy it knows that it is a wide transformation. That means that some data may be dispersed across several nodes, so a shuffle is needed. 
 
 
 ```goat
@@ -38,7 +38,7 @@ B --> Y       \
            B --+---- W
 ```
 
-As we need to move the data we need two stages.  The group by operation will be subdivided into smaller stages and will delimit the two stages.
+As we need to move the data, we need two stages. The group by operation will be subdivided into smaller steps and will delimit the two stages.
 
 | 1 | read |  |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ As we need to move the data we need two stages.  The group by operation will be 
 | 5 | filter |  |
 | 6 | write |  |
 
-That is, then each piece of data will be considered a **partition** and will be assigned to a task. That's how spark performs the computation and achieves parallelism. But who does this? 
+Then, each piece of data will be considered a **partition** and will be assigned to a task. That's how spark performs the computation and achieves parallelism. But who does this? 
 
 The **Catalyst Optimizer**
 
@@ -71,10 +71,10 @@ It converts the query into a tree which we can call the **unresolved logical pla
 
 That plan is validated against the metadata catalog and it checks that all the columns exist and there are no typos. As a result, we get the **logical plan**.
 
-Then using the engine rules that plan is rewritten as an **optimized logical plan**.
+Then, using the engine rules, that plan is rewritten as an **optimized logical plan**.
 
-That plan can be executed in several ways physically. So we will get a **physical plan** for each way that will be evaluated against a cost model. The best cost model will be the **selected physical plan.**
+That plan can be executed in several ways physically. So we will get a **physical plan** for each way that will be evaluated against a cost model. The plan with the best cost will be the **selected physical plan**.
 
-Usually, that was the end of the cycle but with spark 3.0 there is also a new feature called **Adaptive Query Execution** that allows the code to use runtime statistics and reevaluate the logical plan considering this (for example if there are skew joins).
+That used to be the end of the cycle, but with spark 3.0 there is also a new feature called **Adaptive Query Execution** that allows the code to use runtime statistics and reevaluate the logical plan considering this (for example, if there are skewed joins).
 
 We can get the logical plan programmatically for an execution using the **explain** method on a dataframe call.

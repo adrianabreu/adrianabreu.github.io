@@ -5,11 +5,11 @@ title = "Faker with PySpark"
 tags = ["spark"]
 +++
 
-I’m preparing a small blog post about some tweakings I’ve done for a delta table, but I want to dig into the Spark UI differences before this. As this was done as part of my work I’m reproducing the problem with some generated data. 
+I’m preparing a small blog post about some tweaks I’ve done for a delta table, but I want to dig into the Spark UI differences before this. As this was done as part of my work I’m reproducing the problem with some generated data. 
 
-I didn’t know about [Faker](https://faker.readthedocs.io/en/master/) and _boy_ it is really simple and easy. 
+I didn’t know about [Faker](https://faker.readthedocs.io/en/master/) and _boy_, it is really simple and easy. 
 
-In this case, I want to generate a small dataset for a dimension product table including its id, category and price.
+In this case, I want to generate a small dataset for a product dimension table including its id, category and price.
 
 So I installed the faker library in the Databricks community cluster and started to dig into it. The docs are quite straightforward. I’m starting with the instance and the basic fields like the id.
 
@@ -21,7 +21,7 @@ Faker.seed(0)
 fake.uuid4()
 ```
 
-For the product categories I want to use a small set of categories so  I need a custom provider:
+For the product categories, I want to use a small set of categories, so I need a custom provider:
 
 ```python
 from faker.providers import DynamicProvider
@@ -77,4 +77,4 @@ Aaaand
 
 It's really easy to use and I hope to dig a bit more into it in the future.
 
-If we wanted to add some column to an existing dataframe we could just use an **udf**.
+If we wanted to add some column to an existing dataframe we could just use a **udf**.

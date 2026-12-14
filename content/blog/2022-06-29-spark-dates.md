@@ -6,11 +6,11 @@ tags = ["spark"]
 aliases = ["/spark-certification/2022-06-29-spark-dates/"]
 +++
 
-I can perfectly describe this as the scariest part of the exam. I'm used to working with dates but I'm especially used to suffering from the typical UTC / not UTC / summer time hours difference. 
+I can perfectly describe this as the scariest part of the exam. I'm used to working with dates, but I'm especially used to suffering from the typical UTC / not UTC / summer time hours difference. 
 
 I will try to make some simple exercises for this, the idea would be: 
 
-- We have some sales data and god knows how the business people love to refresh super fast their dashboards on Databricks SQL. So we decided to aggregate at different levels the same KPI, our sales per store. Considering some data as:
+- We have some sales data and god knows how the business people love to refresh their dashboards super fast on Databricks SQL. So we decided to aggregate the same KPI, our sales per store, at different levels. Consider some data like:
 
 ```python
 
@@ -34,17 +34,19 @@ We need to parse that data into a readable date as the first number is an epoch 
 
 ```python
 from pyspark.sql.functions import (from_unixtime, col)
-display(df.withColumn("date_parsed", from_unixtime(col(ts))))
+parsed_date = "date_parsed"
+parsed_df = df.withColumn(parsed_date, from_unixtime(col(ts)))
+display(parsed_df)
 ```
 
-Now we need to perform different aggregations, we want the sum of the amount per store on:
+Now we need to perform different aggregations: we want the sum of the amount per store on:
 
 - Quarter of the year
 - Month
 - Week of the year
 - Day of the year
 
-All those aggregations can be done with Spark, and not only that but Spark has first-level functions for those, making the transformations direct:
+All those aggregations can be done with Spark, and not only that, but Spark has first-level functions for those, making the transformations direct:
 
 ```python
 from pyspark.sql.functions import *
@@ -61,16 +63,16 @@ display(reduce(lambda x,y: x.union(y), dfs))
 | ------ | -------- | ----------- |
 | 2 | 1001 | 31 |
 | 2 | 1002 | 8 |
-| 6 | 1001 | 31
+| 6 | 1001 | 31 |
 | 6 | 1002 | 8 |
 | 26 | 1001 | 31 |
 | 26 | 1002 | 8 |
 | 180 | 1001 | 31 |
 | 180 | 1002 | 8 |
 
-As we can see this part is straightforward, but there is a dark non-mentioned part, which is formatting timestamp and parsing those formats.
+As we can see, this part is straightforward, but there is a dark, unmentioned part, which is formatting timestamps and parsing those formats.
 
-The timestamp has an extended variety of formats, the UTC standard is as:
+Timestamps come in a wide variety of formats; the UTC standard looks like this:
 
 `2022-06-29T19:22:55Z`
 
@@ -78,9 +80,9 @@ This can be translated to:
 
 `YYYY-MM-DDTHH:mm:SS[.f]'Z'`
 
-If we want to parse that kind of ts with spark we have the function _from_utc_timestamp_ which accepts both the column and the format (the format could also be another column).
+If we want to parse that kind of ts with spark, we have the function _from_utc_timestamp_ which accepts both the column and the format (the format could also be another column).
 
-Spark provides an alias for the default format so I can avoid writing all the stuff above and just type "Z" as the UTC format.
+Spark provides an alias for the default format, so I can avoid writing all the stuff above and just type "Z" as the UTC format.
 
 
 ```python

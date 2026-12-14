@@ -12,13 +12,13 @@ tags = ["spark"]
 
  
 ### Cluster: 
-Un cluster no es más que un conjunto de máquinas trabajando de forma coordinada. Un cluster de Spark se compone de nodos. Uno actúa como DRIVER y es el punto de entrada para el código del usuario. Los otros actúan como EXECUTOR que serán los encargados de realizar las operaciones. 
+Un cluster no es más que un conjunto de máquinas trabajando de forma coordinada. Un cluster de Spark se compone de nodos. Uno actúa como DRIVER y es el punto de entrada para el código del usuario. Los otros actúan como EXECUTOR, que serán los encargados de realizar las operaciones. 
     
 
 ### Spark Session: 
 Es el objeto que tenemos para controlar nuestra aplicación de Spark. En Scala la variable "spark" representa este valor. Podemos generar esta sesión de SparkSession a través de un "builder". (Aquí podremos inyectar configuraciones, etcétera).
 
-**Nota**: Spark Session apareció como estándar en Spark 2.0, antes de esto se utilizaba un "Spark Context" que nos permitía solamente crear RDD's. Si queríamos hacer algo con sql había que instanciar un sqlContext, para hive un hiveContext...  Para más información, este artículo lo describe muy bien: https://medium.com/@achilleus/spark-session-10d0d66d1d24 
+**Nota**: Spark Session apareció como estándar en Spark 2.0, antes de esto se utilizaba un "Spark Context" que nos permitía solamente crear RDDs. Si queríamos hacer algo con sql había que instanciar un sqlContext, para hive un hiveContext...  Para más información, este artículo lo describe muy bien: https://medium.com/@achilleus/spark-session-10d0d66d1d24 
 
 
 ## Conceptos de tipos de datos: 
@@ -33,7 +33,7 @@ Son otra representación de datos pero tipados. Como "truco" un dataframe es un 
     
 
 ### RDD: 
-Son la primera aproximación que se hizo para computar datos de forma distribuida. De hecho se puede acceder al rdd de un dataframe. Se desrecomienda su uso por su "fragilidad" y porque la api de DataFrame ya ha igualado a la de RDD. 
+Son la primera aproximación que se hizo para computar datos de forma distribuida. De hecho, se puede acceder al rdd de un dataframe. No se recomienda su uso por su "fragilidad" y porque la api de DataFrame ya ha igualado a la de RDD. 
 
  
 
@@ -41,11 +41,11 @@ Son la primera aproximación que se hizo para computar datos de forma distribuid
  
 
 ### Particiones: 
-A diferencia de una partición de Hive (una carpeta con datos que podemos "esquivar" al hacer consultas) estas particiones son trozos de datos. Una serie de filas que residen en la misma máquina física. Para ajustar el número de particiones disponemos de los métodos repartition y coalesce. La información sobre el impacto que tiene esto puede verse en Conceptos de Ejecución -> Tareas.
+A diferencia de una partición de Hive (una carpeta con datos que podemos "esquivar" al hacer consultas) estas particiones son trozos de datos: una serie de filas que residen en la misma máquina física. Para ajustar el número de particiones disponemos de los métodos repartition y coalesce. La información sobre el impacto que tiene esto puede verse en Conceptos de Ejecución -> Tareas.
     
 
 ### Transformaciones:  
-Son las instrucciones que podemos utilizar para modificar un dataframe. Una transformación no da ningún resultado ya que se evalúa mediante "lazy evaluation", es decir, puedes encadenar operaciones que hasta que no ocurra una "acción", estas transformaciones no se computan. De esta forma, Spark es capaz de organizar las transformaciones para dar el mejor plan de ejecución físico posible y ahorrar la mayor cantidad de "shuffling" (intercambiar datos entre nodos). 
+Son las instrucciones que podemos utilizar para modificar un dataframe. Una transformación no da ningún resultado ya que se evalúa mediante "lazy evaluation", es decir, puedes encadenar operaciones y, hasta que no ocurra una "acción", estas transformaciones no se computan. De esta forma, Spark es capaz de organizar las transformaciones para dar el mejor plan de ejecución físico posible y ahorrar la mayor cantidad de "shuffling" (intercambiar datos entre nodos). 
     
 
 ### Acciones: 

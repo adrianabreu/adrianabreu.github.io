@@ -5,32 +5,32 @@ title = "Exportando los datos de firebase"
 tags = ["spark"]
 +++
 
-Si trabajamos analizando los datos de una aplicación móvil es muy probable que esté integrado algún sistema para trackear los eventos de la app. Y entre ellos, uno de los más conocidos es Firebase.
+Si trabajamos analizando los datos de una aplicación móvil, es muy probable que esté integrado algún sistema para trackear los eventos de la app. Y entre ellos, uno de los más conocidos es Firebase.
 
-Estos eventos contienen mucha información útil y nos permiten por ejemplo saber, un usuario que se ha ido cuánto tiempo ha usado la aplicación o cuántos días han pasado.
+Estos eventos contienen mucha información útil y nos permiten, por ejemplo, saber cuánto tiempo ha usado la aplicación un usuario que se ha ido, o cuántos días han pasado.
 
-O si realmente ha seguido el flujo de acciones que esperábamos (con un diagrama de sankey podríamos ver donde se han ido los usuarios).
+O si realmente ha seguido el flujo de acciones que esperábamos (con un diagrama de sankey podríamos ver dónde se han ido los usuarios).
 
 Pero para ello necesitamos poder consultar estos datos. Simplemente hay que habilitar la exportación de datos de firebase y con ello ya empezaremos a tener los datos disponibles en Big Query.
 
 ¿Pero y cómo los movemos? 
 
-Hay varias opciones para traer los datos a, una idea sería tener una query schedulada en big query que guarde el resultado en un google storage y que luego este lo movamos a nuestro datalake.
+Hay varias opciones para traer los datos. Una idea sería tener una query schedulada en big query que guarde el resultado en un google storage y que luego movamos a nuestro datalake.
 
-Aunque yo estoy probando una un poco más sencilla, el connector de [big query para spark](https://cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example).
+Aunque yo estoy probando una un poco más sencilla: el conector de [big query para spark](https://cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example).
 
 Con esto ya podemos leer los datos. ¿Pero cuándo están los datos? 
 
-La verdad es que esta aproximación parecía un poco de ciencia infusa. Big Query agrupa los eventos en tablas del estilo <dataset_id>.<project_id>.events_20210505
+La verdad es que esta aproximación parecía un poco de ciencia infusa. Big Query agrupa los eventos en tablas del estilo `<project_id>.<dataset_id>.events_20210505`.
 
 Y estas tablas se crean aproximadamente a las 06 UTC.
 
-¿Pero son fijas estas tablas? Por prueba y error se puede ver que no. Pero ahora gracias a las sentencias de dml se puede saber exactamente.
+¿Pero son fijas estas tablas? Por ensayo y error se puede ver que no. Pero ahora gracias a las sentencias de dml se puede saber exactamente.
 
 Con esta query:
 
 ```
- select * from `<dataset_id>.<project_id>`.INFORMATION_SCHEMA.PARTITIONS
+ select * from `<project_id>.<dataset_id>`.INFORMATION_SCHEMA.PARTITIONS
 ```
 
 Podemos ver la información de cuándo se ha modificado cada una de las tablas.

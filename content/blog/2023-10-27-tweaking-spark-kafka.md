@@ -5,21 +5,21 @@ title = "Tweaking Spark Kafka"
 tags = ["spark", "kafka"]
 +++
 
-Well, I'm facing a huge interesting case. I'm working at Wallbox where we need to deal with billions of rows every day. Now we need to use Spark for some Kafka filtering and publish the results into different topics according to some rules.  
+Well, I'm facing a hugely interesting case. I'm working at Wallbox where we need to deal with billions of rows every day. Now we need to use Spark for some Kafka filtering and publish the results into different topics according to some rules.  
 
-I won't dig deep into the logic except for performance-related stuff, let's try to increase the processing speed.
+I won't dig deep into the logic except for performance-related stuff. Let's try to increase the processing speed.
 
-When reading from Kafka you usually get 1 task per partition, so if you have 6 partitions and 48 cores you are not using 87.5 percent of your cluster. That could be adjusted with the following property `**minPartitions`.**
+When reading from Kafka, you usually get 1 task per partition, so if you have 6 partitions and 48 cores, you are not using 87.5 percent of your cluster. That could be adjusted with the following property: **`minPartitions`**.
 
-So we need to set up a multiple of the number of cores we have, let's say that we start with 12 cores and our maximum autoscale is 32 cores. Then we will look for the LCM, setting up 96 tasks.  (By the way databricks doesn't recommend using autoscaling on spark streaming jobs, only with delta tables where they provide enhanced autoscaling)
+So we need to set up a multiple of the number of cores we have; let's say that we start with 12 cores and our maximum autoscale is 32 cores. Then we will look for the LCM, setting up 96 tasks. (By the way, databricks doesn't recommend using autoscaling on spark streaming jobs, only with delta tables where they provide enhanced autoscaling.)
 
-Now what we are interested in is to set up a proper processing pace. If we had a trigger of 5 seconds, all our batches should take at most 5 seconds, or we will end up lagging behind.
+Now, what we are interested in is setting up a proper processing pace. If we had a trigger of 5 seconds, all our batches should take at most 5 seconds, or we will end up lagging behind.
 
 {{< resp-image "/images/batch_times.png" >}}
 
 How can we ensure that we keep a good pace with our batches? By limiting the amount of offsets we process. That's done with another property! `maxOffsetsPerTrigger`. We need to look for a number (that will be shared between all partitions) that allows us to process more data than we need on a normal basis but still keep the batch duration under the proper amount.
 
-This parameter needs a lot of manual adjustment, I look for the cluster metrics, look for the offsets increase, and get a small multiple of it.  For example, let's see this query:
+This parameter needs a lot of manual adjustment: I look at the cluster metrics, look for the offsets increase, and get a small multiple of it. For example, let's see this query:
 
 ```
  Streaming query made progress: {
@@ -89,6 +89,6 @@ This parameter needs a lot of manual adjustment, I look for the cluster metrics,
   }
 ```
 
-I would grab and end offsets - start offsets, sum them, and get a small multiple of it. Then I'll try to reprocess it as much as possible.
+I would grab the end offsets - start offsets, sum them, and get a small multiple of it. Then I'll try to reprocess it as much as possible.
 
-There are more resources about it, I especially suggest watching this Adobe video from the last summit: https://www.youtube.com/watch?v=5RppAH780DM
+There are more resources about it; I especially suggest watching this Adobe video from the last summit: https://www.youtube.com/watch?v=5RppAH780DM

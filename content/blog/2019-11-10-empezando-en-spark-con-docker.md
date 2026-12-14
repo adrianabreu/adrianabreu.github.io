@@ -16,7 +16,7 @@ https://medium.com/@singhpraveen2010/install-apache-spark-and-configure-with-jup
 
 Se me ha hecho cuesta arriba el poder conectar un notebook de jupyter y utilizar Scala. Entre configurar el apache toree para poder usar scala en los notebooks y algún error luego en spark al usarlo desde IntelliJ, me he acabado rindiendo. 
 
-*Nota del autor:* Como disclaimer esto ocurre probablemente porque estoy en Manjaro y mi versión de Scala es incompatible. Esta clase de problemas en su día las solucionaba fijando una versión, sin embargo, creo que teniendo una herramienta tan potente como es Docker estoy reinventando la rueda para un problema ya resuelto. Además de que voy a probarlo también en un windows para ver que es una solución agnóstica al SO.
+*Nota del autor:* Como disclaimer esto ocurre probablemente porque estoy en Manjaro y mi versión de Scala es incompatible. Esta clase de problemas en su día los solucionaba fijando una versión; sin embargo, creo que teniendo una herramienta tan potente como es Docker estoy reinventando la rueda para un problema ya resuelto. Además, voy a probarlo también en un Windows para ver que es una solución agnóstica al SO.
  
 
 No voy a profundizar en nada de docker, simplemente podemos verlo como una "virtualización ligera" que se alimenta de imágenes para ejecutar procesos. Para el caso de configurar Spark con Jupyter  podemos utilizar esta imagen de docker para nuestro propósito: https://hub.docker.com/r/jupyter/all-spark-notebook/ 
@@ -29,7 +29,7 @@ Tras ejecutar el comando `docker pull jupyter/all-spark-notebook` y descargar lo
 
  
 
-Ya solo nos quedaría arrancar el proceso. Para esto tenemos que mapear tres puertos del entorno de docker a nuestra máquina. Esto se hace en el propio comando de arranque 
+Ya solo nos quedaría arrancar el proceso. Para esto tenemos que mapear dos puertos del entorno de docker a nuestra máquina. Esto se hace en el propio comando de arranque:
 
  
 
@@ -38,13 +38,13 @@ Ya solo nos quedaría arrancar el proceso. Para esto tenemos que mapear tres pue
 {{< resp-image "/images/spark-sample/runwithports.png" >}}
  
 
-Si copiamos la url que nos aparece, haremos el token de forma automática y podremos acceder a los notebooks y ejecutar comandos de scala: 
+Si copiamos la url que nos aparece, usaremos el token de forma automática y podremos acceder a los notebooks y ejecutar comandos de scala: 
 
  
 {{< resp-image "/images/spark-sample/jupyter.png" >}}
 
  
-Y además en el puerto 4040 tendremos la spark ui para revisar nuestras ejecuciones:  
+Y además, en el puerto 4040, tendremos la spark ui para revisar nuestras ejecuciones:  
 
  
 {{< resp-image "/images/spark-sample/sparkui.png" >}}
@@ -57,7 +57,7 @@ Con esto, ya podemos practicar con Spark sin  afectar a la configuración que te
 
 De forma opcional, vamos a montar un directorio en docker y vamos a ejecutar un job en Spark utilizando el comando spark-submit. 
 
-Lo primero, es que si estamos en Windows debemos compartir nuestro disco con docker, simplemente vamos a Settings -> Shared Drives y habilitamos el disco. 
+Lo primero es que, si estamos en Windows, debemos compartir nuestro disco con docker: simplemente vamos a Settings -> Shared Drives y habilitamos el disco. 
 
 {{< resp-image "/images/spark-sample/sharingdrives.png" >}}
 
@@ -70,7 +70,7 @@ Y en el notebook de jupyter abrimos una terminal para validarlo:
 
 {{< resp-image "/images/spark-sample/mounttable.png" >}}
 
-Ahora que ya tenemos esto, la idea es ver cómo sería un entorno "productivo" de Spark, más allá de los notebooks y mandar un spark job utilizando el punto de entrada de spark submit.  
+Ahora que ya tenemos esto, la idea es ver cómo sería un entorno "productivo" de Spark, más allá de los notebooks, y mandar un spark job utilizando el punto de entrada de spark submit.  
 
  
 Nuestro programa no hará gran cosa, solo se trata de una aplicación de Scala que genera 500 números y los cuenta según sean múltiplos de 3 o no.  (No hay que centrarse en el código). La parte más importante es que necesitamos mandar un assembly jar. Es decir, un jar que contiene sus dependencias. Todo esto está documentado por Spark aquí:  https://spark.apache.org/docs/latest/submitting-applications.html 
@@ -98,14 +98,14 @@ Ahora utilizaremos el comando de spark-submit para mandar el job.
 
  
 
-Et voilá! 
+Et voilà! 
 
 {{< resp-image "/images/spark-sample/sparksubmit.png" >}}
 
 
 ## FAQ:
 
-Si hay algún error con puertos y al intentar rearrancar la imagen de docker aparece que los puertos están en uso, basta con hacer un docker ps -a copiar el container id y hacer un docker kill containerid.  
+Si hay algún error con puertos y al intentar rearrancar la imagen de docker aparece que los puertos están en uso, basta con hacer un docker ps -a, copiar el container id y hacer un docker kill containerid.  
 
  
 

@@ -5,9 +5,9 @@ title = "The horrible azure devops ui"
 tags = ["azure"]
 +++
 
-**Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI still is horrible**.
+**Disclaimer: I read the docs, I know this is just complaining and not giving feedback, but man, this UI is still horrible**.
 
-So... Let's put into situation, there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn't work. 
+So... Let's set the scene: there was a connection update between devops and bitbucket and suddenly most of our pipelines stopped working. They told me to change the connection in the yaml file and that didn't work. 
 
 I know that there are three parts involved in a pipeline for sure:
 
@@ -17,19 +17,19 @@ I know that there are three parts involved in a pipeline for sure:
 
 So... I started looking at the pipeline in devops. And ok, this has been there for ages, but I hadn't needed to touch it for ages too, so let's see.
 
-From a pipeline click on edit.
+From a pipeline, click on edit.
 
 ![Edit Pipeline](/images/devops-ui/edit-pipeline.png)
 
-Then on the 3 dots at right and go to triggers.
+Then click on the 3 dots on the right and go to triggers.
 
 ![Trigger section](/images/devops-ui/trigger_section.png)
 
-And important note about this section, I came to this after my pull request build not being triggered. I just deleted all the webhooks on the bitbucket side and discovered that you can recreate them from this section. A yellow display will appear and you can regenerate the connection. 
+An important note about this section: I came to this after my pull request build wasn't being triggered. I just deleted all the webhooks on the bitbucket side and discovered that you can recreate them from this section. A yellow display will appear and you can regenerate the connection. 
 
-So now click on the yaml tab on the left and go for "get sources" under pipeline, and voilá! You can change the connection that was being used for your repo!
+So now click on the yaml tab on the left and go for "get sources" under pipeline, and voilà! You can change the connection that was being used for your repo!
 
 ![Yaml Section](/images/devops-ui/yaml_section.png)
 
-And please, microsoft, make it easier. I know this is not the normal case, but contextual submenus with no direct options are never good.
+And please, Microsoft, make it easier. I know this is not the normal case, but contextual submenus with no direct options are never good.
 

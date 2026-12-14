@@ -5,7 +5,7 @@ title = "Jugando con Data Factory"
 tags = ["azure"]
 +++
 
-Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory, sólo lo había usado para algunas migraciones de datos.
+Sorprendentemente, hasta ahora, no había tenido la posibilidad de trabajar con data factory; solo lo había usado para algunas migraciones de datos.
 
 Sin embargo, tras estabilizar un proyecto y consolidar su nueva etapa, necesitábamos simplificar la solución implementada para migrar datos.
 
@@ -23,21 +23,21 @@ Este proceso nos permitía trabajar con dos versiones del proyecto en lo que hac
 
 Pues toda esta arquitectura se ha simplificado en: **Data Factory.**
 
-![Arquitectura actual](/images/data-factory/simplified-architecture.png)
+![Arquitectura simplificada](/images/data-factory/simplified-architecture.png)
 
-Lo primero que teníamos que resolver era el renombrado del fichero. Al final desde la propia API de hadoop se puede realizar este renombrado sin atacar directamente a la implementación por debajo.
+Lo primero que teníamos que resolver era el renombrado del fichero. Al final, desde la propia API de hadoop se puede realizar este renombrado sin atacar directamente a la implementación por debajo.
 
 Ahora, tenemos que construir nuestra pipeline de data factory. 
 
 Lo primero que haremos será configurar los linked services, en nuestro caso son tres:
 
 1. El storage del que vamos a extraer los ficheros.
-2. El sftp al que queremos atacar. Como curiosidad este servicio requiere de un "Integration Runtime" que actuará de puente para esta tarea. Yo he configurado una máquina en West Europe con los parámetros por defecto.
-3. El key vault del que queremos recuperar la contraseña. (¡No nos olvidemos de dar permisos de acceso a los secretos a la aplicación de data factory en el azure active directory!) y le ponemos los datos por ahora de manera estática.
+2. El sftp al que queremos atacar. Como curiosidad, este servicio requiere de un "Integration Runtime" que actuará de puente para esta tarea. Yo he configurado una máquina en West Europe con los parámetros por defecto.
+3. El key vault del que queremos recuperar la contraseña (¡no nos olvidemos de dar permisos de acceso a los secretos a la aplicación de data factory en el azure active directory!), y le ponemos los datos por ahora de manera estática.
 
 La configuración de los mismos es muy visual y no requiere nada en especial.
 
-Configuramos dos datasets, uno de origen asociado al storage que reciba dos parámetros y que usaremos para discriminar el path del fichero.
+Configuramos dos datasets: uno de origen asociado al storage, que reciba dos parámetros y que usaremos para discriminar el path del fichero.
 
 ```json
 {
@@ -75,9 +75,9 @@ Configuramos dos datasets, uno de origen asociado al storage que reciba dos par�
 }
 ```
 
-Y otro de sink. Sin parámetros.
+Y otro de sink, sin parámetros.
 
-Configuramos la activity de copy data con ambos y estaría casi todo, nos falta saber qué fichero queremos leer. Marcamos la opción en el source de 'File path in dataset' y nos dedicamos a configurar dos parámetros para la pipeline que usaremos aquí.
+Configuramos la activity de copy data con ambos y estaría casi todo; nos falta saber qué fichero queremos leer. Marcamos la opción en el source de 'File path in dataset' y nos dedicamos a configurar dos parámetros para la pipeline que usaremos aquí.
 
 ```json
         "parameters": {
@@ -99,19 +99,19 @@ sourceName - @trigger().outputs.body.fileName
 
 Ahora configuraremos el blob trigger. Añadimos un sufijo para que no nos molesten los otros ficheros (incluyendo el primer fichero que escribiremos desde spark previo al renombrado):
 
-![Arquitectura actual](/images/data-factory/trigger-conf.png)
+![Configuración del trigger](/images/data-factory/trigger-conf.png)
 
 
-Ya tenemos nuestra pipeline en marcha, si subimos un fichero podremos monitorizar cómo este se envía al ftp.
+Ya tenemos nuestra pipeline en marcha: si subimos un fichero podremos monitorizar cómo este se envía al ftp.
 
 
-Sin embargo, antes comenté que dependiendo del fichero tenía que usar unas credenciales u otras. Y aquí es donde la cosa se complica
+Sin embargo, antes comenté que dependiendo del fichero tenía que usar unas credenciales u otras. Y aquí es donde la cosa se complica.
 
-Para que entendamos el problema, quiero que el fichero que acabe en **PL_POC.csv.gz** coja las credenciales asociadas a "PL". De tal manera que haya un usuario por país en un modelo internacional.
+Para que entendamos el problema, quiero que el fichero que acabe en **PL_POC.csv.gz** coja las credenciales asociadas a "PL", de tal manera que haya un usuario por país en un modelo internacional.
 
-Así que necesitamos hacer dos cosas, primero tenemos que parametrizar el linked service del ftp para que acepte parámetros, y segundo, tenemos que buscar las credenciales que corresponden.
+Así que necesitamos hacer dos cosas: primero tenemos que parametrizar el linked service del ftp para que acepte parámetros, y segundo, tenemos que buscar las credenciales que corresponden.
 
-Para lo primero tenemos que hacer uso de las dynamic properties de los linked services, cuyo problema es que solo se puede hacer directamente desde el json, no tiene ayuda visual como el resto. Dejo aquí un json de ejemplo:
+Para lo primero, tenemos que hacer uso de las dynamic properties de los linked services, cuyo problema es que solo se puede hacer directamente desde el json, no tiene ayuda visual como el resto. Dejo aquí un json de ejemplo:
 
 ```json
 {
@@ -144,13 +144,13 @@ Para lo primero tenemos que hacer uso de las dynamic properties de los linked se
     }
 }
 ```
-Como vemos declaramos un parámetro en la sección de parameters y lo referenciamos usando el **@linkedService()**
+Como vemos, declaramos un parámetro en la sección de parameters y lo referenciamos usando el **@linkedService()**.
 
 Ahora podemos ponerle un parámetro a nuestro dataset de sink y pasárselo al linked service:
 
 ![Linked Service Param in Sink](/images/data-factory/linkedservice-param.png)
 
-Ahora viene el momento de extraer la información del nombre del fichero, en este caso tenemos que jugar con las funciones disponibles: length, sub, y substring. 
+Ahora viene el momento de extraer la información del nombre del fichero. En este caso tenemos que jugar con las funciones disponibles: length, sub, y substring. 
 
 ```
 Ejemplo:  Stock_RU_POC.csv.gz
@@ -183,15 +183,15 @@ Ahora en el output del filter tenemos solo los elementos que han pasado el crite
 
 ```
 
-Como vemos en el resultado del filtro tenemos acceso a un objeto que tiene un valor numérico con el número de resultados que han pasado el filtro.
+Como vemos, en el resultado del filtro tenemos acceso a un objeto que tiene un valor numérico con el número de resultados que han pasado el filtro.
 
-Ahora podemos añadir un if que se encargue de validar de que haya un resultado, quedando así la pipeline:
+Ahora podemos añadir un if que se encargue de validar que haya un resultado, quedando así la pipeline:
 
 ![Pipeline Final](/images/data-factory/pipeline-final.png)
 
-Ahora, como último paso me he encontrado con una degradación del rendimiento, en la solución creada en Azure Batch el tiempo estimado para enviar 2GB era de ~30 minutos. En mi primera prueba, he acabado tardando 2 horas aproximadamente.
+Ahora, como último paso, me he encontrado con una degradación del rendimiento: en la solución creada en Azure Batch el tiempo estimado para enviar 2GB era de ~30 minutos. En mi primera prueba, he acabado tardando 2 horas aproximadamente.
 
-Hay una sección dedicada a esto en la documentación de microsoft. Básicamente monitorizando la actividad me di cuenta de que el problema estaba en el sink write, y recurriendo a esta guía de microsoft moví el integration runtime de región a East US, donde estaba alojado el sftp de destino.
+Hay una sección dedicada a esto en la documentación de microsoft. Básicamente, monitorizando la actividad me di cuenta de que el problema estaba en el sink write, y recurriendo a esta guía de microsoft moví el integration runtime de región a East US, donde estaba alojado el sftp de destino.
 
 ¿El resultado? Un tiempo de 25 minutos, mejor que en mi solución del batch.
 

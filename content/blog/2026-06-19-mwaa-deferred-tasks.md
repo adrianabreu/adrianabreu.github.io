@@ -5,15 +5,15 @@ title = "When deferred tasks stop deferring"
 tags = ["airflow"]
 +++
 
-AWS released a hot patch on 3.2.1 fixing the recycle workers. We tested it thoroughly on dev for a week.
+AWS released a hot patch on 3.2.1 fixing the worker recycling. We tested it thoroughly on dev for a week.
 
-In the meantime I took the astronomer course which was genuinely  fun. The curriculum leaned hard into best practices—how to structure DAGs, think about observability, and gradually adopt the new Task SDK without turning every pipeline into a science project. There were some really neat bits around the new trigger API, including a pattern for merging cron schedules so you don't end up with fifteen nearly identical DAGs firing at slightly different minutes. Good stuff.
+In the meantime, I took the Astronomer course, which was genuinely fun. The curriculum leaned hard into best practices—how to structure DAGs, think about observability, and gradually adopt the new Task SDK without turning every pipeline into a science project. There were some really neat bits around the new trigger API, including a pattern for merging cron schedules so you don't end up with fifteen nearly identical DAGs firing at slightly different minutes. Good stuff.
 
 What it didn't prepare me for was the week that followed in production.
 
 ## The setup
 
-We had just upgraded MWAA to Airflow 3.2.1. Night one went smoothly—validation passed, nothing alarming in the logs. Also it came with some advantages: insights on dag versioning showing that some dags were causing version increase. And our average workload went down from 80% to 10%. This probably came from old issues with dags affecting the database.
+We had just upgraded MWAA to Airflow 3.2.1. Night one went smoothly—validation passed, nothing alarming in the logs. It also came with some advantages: insights on dag versioning showed that some dags were causing version increases. And our average workload went down from 80% to 10%. This probably came from old issues with dags affecting the database.
 
 The next day we re-enabled OpenLineage (matching our pre-upgrade setup) and turned Airbyte sync tasks back on. Around 22:00 UTC, deferred tasks started sitting in `deferred` forever.
 

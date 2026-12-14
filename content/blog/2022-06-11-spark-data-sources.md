@@ -10,11 +10,11 @@ As stated in the [structured api section](/blog/2022-06-10-spark-structured-api)
 
 First, all the supported sources are listed here: https://spark.apache.org/docs/latest/sql-data-sources.html
 
-And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical format on open-source data).
+And we can focus on the typical ones: JSON, CSV and Parquet (as those are the typical formats for open-source data).
 
-There are two main options available to almost all datasources, the mode and the schema. This mode performs different functions if it is for read or write. For reading it allows us to choose a strategy for dealing with malformed data. We could abort the read (FAILFAST), ignore them or put them under some specific path. And for writing it allows us to specify what to do when there is data in the destination path: Overwrite all data? Append Only?.
+There are two main options available to almost all datasources: the mode and the schema. The mode performs different functions if it is for read or write. For reading, it allows us to choose a strategy for dealing with malformed data. We could abort the read (FAILFAST), ignore the malformed records or put them under some specific path. And for writing, it allows us to specify what to do when there is data in the destination path: Overwrite all data? Append only?
 
-The schema allows us to specify before-hand how the data should be. And while we can infer the schema from the files, there is a cost on it, let's review it.
+The schema allows us to specify beforehand how the data should be. And while we can infer the schema from the files, there is a cost to it. Let's review it.
 
 I'm using [Databricks Community](https://community.cloud.databricks.com/?) with the sample dataset `dbfs:/databricks-datasets/amazon/users/part-r-00000-f8d9888b-ba9e-47bb-9501-a877f2574b3c.csv`.
 
@@ -27,7 +27,7 @@ res0: org.apache.spark.sql.DataFrame = [user: string]
 Command took 6.74 seconds
 ```
 
-As we can see there is a Spark Job triggered, why? Because we need to infer the schema of the file. So there is a job for the driver to infer the schema of the files list. If we get into the execution plan it shows it clearly:
+As we can see, there is a Spark Job triggered. Why? Because we need to infer the schema of the file. So there is a job for the driver to infer the schema of the files list. If we get into the execution plan it shows it clearly:
 
 ```
 == Physical Plan ==
@@ -51,7 +51,7 @@ Input [1]: [value#433]
 Arguments: 1
 ```
 
-On the other hand if we specify the schema there is no job generated:
+On the other hand, if we specify the schema, there is no job generated:
 
 ```
 from pyspark.sql.types import (StructType, StructField, StringType)
@@ -66,13 +66,13 @@ Out[2]: DataFrame[user: string]
 Command took 0.52 seconds 
 ```
 
-Also if there was a folder it would be extra jobs for listing all the files, checking the existence and it would have to read them all for generating a common schema. The overhead seems small but if you specify a folder with CSV or Jsons, the time can increase exponentially. 
+Also, if there was a folder, there would be extra jobs for listing all the files and checking their existence, and it would have to read them all to generate a common schema. The overhead seems small, but if you specify a folder with CSV or JSON files, the time can increase exponentially. 
 
-When we read a folder, each file will be a partition and it will be processed by an executor. We cannot read the same file with multiple executors at the same time but we could avoid reading the files entirely if the file is "splittable" (like Parquet files that are delimited in chunks).
+When we read a folder, each file will be a partition and it will be processed by an executor. We cannot read the same file with multiple executors at the same time, unless the file is "splittable" (like Parquet files that are delimited in chunks).
 
-As 1 file matches 1 partition, when we write 1 partition will be 1 file. If we write the data directly we will end up with a lot of files that will impact the performance of another job reading them. (For each file there is the overhead we mentioned before). We will need to balance the partitions using repartition or coalesce in our dataframe.
+As 1 file matches 1 partition, when we write, 1 partition will be 1 file. If we write the data directly, we will end up with a lot of files that will impact the performance of another job reading them. (For each file there is the overhead we mentioned before). We will need to balance the partitions using repartition or coalesce in our dataframe.
 
-Also there are two write options for it:
-1. partitionBy: allows us to order the files in folder by the given columns. Those folders will respect the hive style format `/field=value/`. And they will represent the value for all the files internally. That will allow to skip a lot of data when looking for certain values (typically there is a date_key value). 
-2. bucketing: this will make data with the same bucket_id value to be on the same physical partition. For example for one given day all the sales of each store could be together so the readers will avoid shuffling when they want to perform computations on it. If we partitioned each days sales by store we may end up with a lot of directories that would cause overhead on the storage systems.
+Also, there are two write options for it:
+1. partitionBy: allows us to organize the files in folders by the given columns. Those folders will respect the hive style format `/field=value/`. And they will represent the value for all the files internally. That will allow us to skip a lot of data when looking for certain values (typically there is a date_key value). 
+2. bucketing: this will put data with the same bucket_id value on the same physical partition. For example, for one given day, all the sales of each store could be together, so the readers will avoid shuffling when they want to perform computations on it. If we partitioned each day's sales by store, we may end up with a lot of directories that would cause overhead on the storage systems.
 

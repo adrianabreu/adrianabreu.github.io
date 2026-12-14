@@ -6,9 +6,9 @@ tags = ["spark"]
 aliases = ["/spark-certification/2022-06-19-spark-udf-udaf/", "/spark-certification/2022-06-19-spark-udf-udaf"]
 +++
 
-Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library or so on. For that, we have the UDF, which accepts and returns one or more columns.
+Sometimes we need to execute arbitrary Scala code on Spark. We may need to use an external library and so on. For that, we have the UDF, which accepts and returns one or more columns.
 
-When we have a function we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine so there's a little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result to the JVM.
+When we have a function, we need to register it on Spark so we can use it on our worker machines. If you are using Scala or Java, the udf can run inside the Java Virtual Machine, so there's little extra penalty. But from Python, there is an extra penalty as Spark needs to start a Python process on the worker, serialize the data from JVM to Python, run the function and then serialize the result back to the JVM.
 
 ```goat 
   +--------+                                                             
@@ -25,7 +25,7 @@ val power3udf = udf(power3(_:Double): Double)
 df.select(power3udf(col("myColumn"))).show
 ```
 
-But we can also register them as Spark SQL functions making them available to all languages. That means we can register our Scala udf functions in Spark and then use it in our Python Code.
+But we can also register them as Spark SQL functions, making them available to all languages. That means we can register our Scala udf functions in Spark and then use them in our Python code.
 
 ```
 
@@ -33,12 +33,12 @@ spark.udf.register("power3", power3(_: Double): Double)
 udfExampleDF.selectExpr("power3(myColumn)").show
 ```
 
-Here we are defining the return type which is not necessary but is a best practice. If the actual return type doesn't align with the specifications it will return a null instead of failing.
+Here we are defining the return type, which is not necessary but is a best practice. If the actual return type doesn't align with the specifications, it will return a null instead of failing.
 
 
 ## UDAF
 
-When dealing with aggregations we can also define functions to compute calculations over groups of input data. UDAF is only available on Scala and Java and is much more complicated than UDF. (please be aware that there are udaf for datasets and dataframes).
+When dealing with aggregations, we can also define functions to compute calculations over groups of input data. UDAF is only available on Scala and Java and is much more complicated than UDF. (Please be aware that there are UDAFs for both datasets and dataframes.)
 
 First, we need to extend a base class known as **Aggregator**, and define three components:
 
@@ -46,13 +46,13 @@ First, we need to extend a base class known as **Aggregator**, and define three 
 - BUFFER type
 - OUT type
 
-Then we need to define the operations if it was a fold map operation, we need to define the initial value (aka method zero), the merge value, and the reduce value. 
+Then we need to define the operations as if it was a fold map operation: we need to define the initial value (aka method zero), the merge value, and the reduce value. 
 
 The reduced value will go through a finish method.
 
 The example in the scala documentation is quite simplistic and I wanted to do something with complex types. 
 
-Here is sample data which provides a list of ints for each given row. We are writing an udf for performing an element-wise sum of those lists.
+Here is sample data which provides a list of ints for each given row. We are writing a udaf for performing an element-wise sum of those lists.
 
 ```scala
 import spark.implicits._
@@ -64,13 +64,13 @@ val input: Seq[(Int, Seq[Int])] = Seq(
 input.toDF("id","tickets")
 ```
 
-Let's register our elementwise sum, we need to extend the aggregator base class from `org.apache.spark.sql.expressions.Aggregator`
+To register our element-wise sum, we need to extend the aggregator base class from `org.apache.spark.sql.expressions.Aggregator`.
 
 So we know that:
 
 - IN will be a Seq of INT.
-- BUFF  will be also a Seq of INT
-- Out will be a Seq of INT.
+- BUFFER will also be a Seq of INT.
+- OUT will be a Seq of INT.
 
 ```scala
 import org.apache.spark.sql.{Encoder, Encoders, SparkSession}
@@ -102,9 +102,9 @@ object ElementWiseArraySum extends Aggregator[Seq[Int], Seq[Int], Seq[Int]] {
 spark.udf.register("elementWiseSum", functions.udaf(ElementWiseArraySum))
 ```
 
-The most complicated part to understand is the ExpressionEncoder. We need to provide an encoder for moving the data between the JVM and Spark. There are a series of encoders defined in the Encoder package but those are just primitive Scala types. We need to define an ExpressionEncoder for more complex types or a product type if we are talking about a case class.
+The most complicated part to understand is the ExpressionEncoder. We need to provide an encoder for moving the data between the JVM and Spark. There is a series of encoders defined in the Encoders object, but those are just for primitive Scala types. We need to define an ExpressionEncoder for more complex types or a product type if we are talking about a case class.
 
-Now we can use our udf:
+Now we can use our udaf:
 
 ```scala
 

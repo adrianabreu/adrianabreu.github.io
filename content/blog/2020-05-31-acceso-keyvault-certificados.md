@@ -76,6 +76,6 @@ Y este es el resultado:
 
 {{< resp-image "/images/acceso-keyvault/5.png" >}}
 
-Voilá.
+Voilà.
 
-Espero que esto os haya servido :) Para cualquier duda o sugerencia podéis contactarme por twitter o email.
+Espero que esto os haya servido :) Para cualquier duda o sugerencia, podéis contactarme por twitter o email.

@@ -4,7 +4,7 @@ date = "2025-01-13T20:07:32Z"
 title = "I’m Building Stuff – My New Motto"
 +++
 
-For the past seven years, I worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.
+For the past seven years, I've worked in data, and I have mixed feelings about it. I still believe data is the most important part of any app, but it’s meaningless without the app itself.
 
 Now that I’m working at a startup, I’ve decided to focus on building things. To start, I revisited one of my older projects: a PDF parser about professor designations in the Canary Islands, where one of my best friends works as a teacher.
 
@@ -166,7 +166,7 @@ To enable automatic updates for Docker images, add Watchtower. Assign the follow
 
 ```yaml
 labels:
-  - "com.centurylinklab.watchtower.enable=true"
+  - "com.centurylinklabs.watchtower.enable=true"
 ```  
 
 Then add the Watchtower service:  
@@ -194,7 +194,7 @@ Traefik’s documentation is excellent and covers these configurations in detail
 
 ### Challenges with Cloudflare  
 1. I encountered a loop when enabling Let’s Encrypt. To fix this, I changed the SSL setting in Cloudflare from *Flexible* to *Full*.  
-2. TLS challenge didn’t work, so I switched to the HTTP challenge.  
+2. The TLS challenge didn’t work, so I switched to the HTTP challenge.  
 
 
 
